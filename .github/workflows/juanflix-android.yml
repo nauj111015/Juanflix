@@ -82,3 +82,38 @@ jobs:
           name: juanflix-${{ matrix.target }}-${{ github.run_number }}
           path: android/app/build/outputs/apk/release/*.apk
           retention-days: 30
+
+  # Publishes both APKs on the Releases page, with fixed names, so the family
+  # can always use .../releases/latest/download/juanflix-celular.apk (or -tv).
+  release:
+    name: 📦 Publicar descargas
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: 📥 Download APKs
+        uses: actions/download-artifact@v4
+        with:
+          path: apks
+
+      - name: 🏷️ Rename
+        run: |
+          mkdir -p out
+          cp apks/juanflix-celular-*/*.apk out/juanflix-celular.apk
+          cp apks/juanflix-tv-*/*.apk out/juanflix-tv.apk
+          ls -la out
+
+      - name: 🚀 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: juanflix-${{ github.run_number }}
+          name: JuanFlix ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          body: |
+            📱 Celular: juanflix-celular.apk
+            📺 TV (Fire Stick / Chromecast): juanflix-tv.apk
+          files: |
+            out/juanflix-celular.apk
+            out/juanflix-tv.apk
