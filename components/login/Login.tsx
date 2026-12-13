@@ -1,4 +1,4 @@
-import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import axios from "axios";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useNavigation } from "expo-router";
@@ -23,7 +23,6 @@ import { HeaderButton } from "@/components/common/HeaderButton";
 import { HeaderIcon } from "@/components/common/HeaderIcon";
 import { Input } from "@/components/common/Input";
 import { Text } from "@/components/common/Text";
-import JellyfinServerDiscovery from "@/components/JellyfinServerDiscovery";
 import { QuickConnectCodeModal } from "@/components/login/QuickConnectCodeModal";
 import { PreviousServersList } from "@/components/PreviousServersList";
 import { CustomHeaderSheet } from "@/components/settings/CustomHeaderSheet";
@@ -573,72 +572,21 @@ export const Login: React.FC = () => {
                 }}
                 source={require("@/assets/images/icon-ios-plain.png")}
               />
-              <Text className='text-3xl font-bold'>Streamyfin</Text>
-              <Text className='text-neutral-500'>
-                {t("server.enter_url_to_jellyfin_server")}
-              </Text>
-              <Input
-                testID='login-server-url'
-                aria-label={t("server.server_url")}
-                placeholder={t("server.server_url_placeholder")}
-                onChangeText={setServerURL}
-                value={serverURL}
-                keyboardType='url'
-                returnKeyType='done'
-                autoCapitalize='none'
-                textContentType='URL'
-                maxLength={500}
-              />
+              <Text className='text-3xl font-bold'>JuanFlix</Text>
+              {/* JuanFlix: one server only. This screen shows only when the
+                  automatic connection failed (no signal) or after "change
+                  server", so it offers a retry and the saved accounts. */}
               <Button
                 testID='login-connect'
                 loading={loadingServerCheck}
                 disabled={loadingServerCheck}
                 onPress={async () => {
-                  await handleConnect(serverURL, connectHeaders);
+                  await handleConnect(DEFAULT_SERVER_URL);
                 }}
                 className='w-full grow'
               >
                 {t("server.connect_button")}
               </Button>
-
-              {/* Servers behind an access gateway need their headers before
-                  the very first request, so they are configured here. */}
-              <TouchableOpacity
-                onPress={openHeaderSheet}
-                className='flex flex-row items-center justify-between py-3'
-                activeOpacity={0.7}
-              >
-                <Text className='text-purple-600'>
-                  {t("custom_headers.advanced_title")}
-                </Text>
-                <View className='flex flex-row items-center'>
-                  <Text className='text-xs text-neutral-400 mr-1'>
-                    {usableHeaders.length > 0
-                      ? t("custom_headers.header_count", {
-                          count: usableHeaders.length,
-                        })
-                      : t("custom_headers.source_none")}
-                  </Text>
-                  <Ionicons
-                    name='chevron-forward'
-                    size={18}
-                    color={Colors.primary}
-                  />
-                </View>
-              </TouchableOpacity>
-
-              {/* The headers above belong to the URL that was typed with them.
-                  A server picked from a list connects with its own saved ones —
-                  passing these would overwrite them. */}
-              <JellyfinServerDiscovery
-                onServerSelect={async (server) => {
-                  setServerURL(server.address);
-                  if (server.serverName) {
-                    setServerName(server.serverName);
-                  }
-                  await handleConnect(server.address);
-                }}
-              />
               <PreviousServersList
                 onServerSelect={async (s) => {
                   await handleConnect(s.address);
