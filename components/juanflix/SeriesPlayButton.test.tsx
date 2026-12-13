@@ -1,3 +1,4 @@
+import type { BaseItemDto } from "@jellyfin/sdk/lib/generated-client/models";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { SeriesPlayButton } from "./SeriesPlayButton";
 
@@ -12,11 +13,16 @@ jest.mock("react-i18next", () => ({
   }),
 }));
 
-const episode = (id: string, s: number, e: number, userData = {}) => ({
+const episode = (
+  id: string,
+  s: number,
+  e: number,
+  userData: Partial<NonNullable<BaseItemDto["UserData"]>> = {},
+): BaseItemDto => ({
   Id: id,
   ParentIndexNumber: s,
   IndexNumber: e,
-  UserData: userData,
+  UserData: userData as BaseItemDto["UserData"],
 });
 
 describe("SeriesPlayButton", () => {
