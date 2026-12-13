@@ -25,18 +25,16 @@ import { Input } from "@/components/common/Input";
 import { Text } from "@/components/common/Text";
 import { QuickConnectCodeModal } from "@/components/login/QuickConnectCodeModal";
 import { PreviousServersList } from "@/components/PreviousServersList";
-import { CustomHeaderSheet } from "@/components/settings/CustomHeaderSheet";
 import { Colors } from "@/constants/Colors";
 import { DEFAULT_SERVER_URL } from "@/constants/JuanFlix";
 import { QUICK_CONNECT_BROWSER_REOPEN_DELAY_MS } from "@/constants/QuickConnect";
-import { useGlobalModal } from "@/providers/GlobalModalProvider";
 import {
   apiAtom,
   pendingAccountSaveAtom,
   useJellyfin,
   userAtom,
 } from "@/providers/JellyfinProvider";
-import { type CustomHeader, usableCustomHeaders } from "@/utils/customHeaders";
+import type { CustomHeader } from "@/utils/customHeaders";
 import {
   checkJellyfinServer,
   ServerTooOldError,
@@ -106,7 +104,6 @@ export const Login: React.FC = () => {
 
   const [loadingServerCheck, setLoadingServerCheck] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
-  const [serverURL, setServerURL] = useState<string>(_apiUrl || "");
   const [serverName, setServerName] = useState<string>("");
   const [credentials, setCredentials] = useState<{
     username: string;
@@ -115,26 +112,6 @@ export const Login: React.FC = () => {
     username: _username || "",
     password: _password || "",
   });
-
-  // Custom proxy auth headers entered before connecting. Passing `undefined`
-  // keeps whatever is already saved for the server (see checkJellyfinServer),
-  // so half-filled rows — a preset added but not typed into — can never
-  // overwrite a saved server's working headers. Clearing them is done from
-  // Settings → Network.
-  const [pendingHeaders, setPendingHeaders] = useState<CustomHeader[]>([]);
-  const usableHeaders = usableCustomHeaders(pendingHeaders);
-  const connectHeaders = usableHeaders.length > 0 ? usableHeaders : undefined;
-
-  const { showModal, hideModal } = useGlobalModal();
-  const openHeaderSheet = useCallback(() => {
-    showModal(
-      <CustomHeaderSheet
-        initialHeaders={pendingHeaders}
-        onChange={setPendingHeaders}
-        onClose={hideModal}
-      />,
-    );
-  }, [pendingHeaders, showModal, hideModal]);
 
   // Quick Connect code shown in the in-app sheet while polling for authorization
   const [quickConnectCode, setQuickConnectCode] = useState<string | null>(null);

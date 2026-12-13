@@ -8,7 +8,6 @@ import { RouteErrorBoundary } from "@/components/RouteErrorBoundary";
 import { TabsIndexGate } from "@/components/TabsIndexGate";
 import type { TVNavBarTab } from "@/components/tv/TVNavBar";
 import { TVNavBar } from "@/components/tv/TVNavBar";
-import { Colors } from "@/constants/Colors";
 import useRouter from "@/hooks/useAppRouter";
 import {
   isAtTabRoot,
@@ -32,6 +31,9 @@ const MiniPlayerBar = Platform.isTV
 const MusicPlaybackEngine = Platform.isTV
   ? () => null
   : require("@/components/music/MusicPlaybackEngine").MusicPlaybackEngine;
+const ProfilePicker = Platform.isTV
+  ? () => null
+  : require("@/components/juanflix/ProfilePicker").ProfilePicker;
 
 // Catches a crash in this layout or a nested one before it reaches the root
 // boundary. The fallback replaces the whole navigator, tab bar included, and
@@ -134,9 +136,9 @@ function NativeTabsLayout() {
       <SystemBars hidden={false} style='light' />
       <NativeTabs
         sidebarAdaptable={false}
-        backgroundColor='#121212'
-        tintColor={Platform.isTV ? "#FFFFFF" : Colors.primary}
-        indicatorColor='#392c3b'
+        backgroundColor='#000000'
+        tintColor='#FFFFFF'
+        indicatorColor='#2A2A2A'
       >
         <NativeTabs.Trigger
           name='(home)'
@@ -230,6 +232,8 @@ function NativeTabsLayout() {
       </NativeTabs>
       <MiniPlayerBar />
       <MusicPlaybackEngine />
+      {/* Last, so it covers the tab bar too. */}
+      <ProfilePicker />
     </View>
   );
 }

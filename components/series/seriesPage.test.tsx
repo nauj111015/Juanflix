@@ -55,6 +55,9 @@ jest.mock("@/components/series/SeriesHeader", () => {
   };
 });
 jest.mock("@/components/series/NextUp", () => ({ NextUp: () => null }));
+jest.mock("@/components/juanflix/SeriesPlayButton", () => ({
+  SeriesPlayButton: () => null,
+}));
 jest.mock("@/components/series/SeasonPicker", () => ({
   SeasonPicker: () => null,
   seasonIndexAtom: jest.requireActual("jotai").atom({}),

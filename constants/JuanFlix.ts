@@ -10,3 +10,18 @@ export const INTRO_FADE_IN_MS = 450;
 export const INTRO_PLAY_SLIDE_MS = 400;
 export const INTRO_HOLD_MS = 450;
 export const INTRO_ZOOM_MS = 550;
+
+/** Profile tile colours on "Who's watching?", picked by the tile's position. */
+export const PROFILE_COLORS = [
+  "#E50914",
+  "#2B7DE9",
+  "#F5C518",
+  "#2EB872",
+  "#8E44AD",
+] as const;
+
+/** How many recently added titles the home hero picks its title from. */
+export const HERO_CANDIDATE_COUNT = 10;
+
+/** Home hero poster height as a share of its width (posters are 2:3). */
+export const HERO_ASPECT = 1.4;

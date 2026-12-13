@@ -1,4 +1,4 @@
-import { useAtomValue } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import { Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -7,6 +7,7 @@ import { ListItem } from "@/components/list/ListItem";
 import { CustomLinksGroup } from "@/components/more/CustomLinksGroup";
 import useRouter from "@/hooks/useAppRouter";
 import { userAtom } from "@/providers/JellyfinProvider";
+import { profilePickerOpenAtom } from "@/utils/atoms/profilePicker";
 import { useSettings } from "@/utils/atoms/settings";
 
 /**
@@ -19,6 +20,7 @@ export const MoreMenu: React.FC = () => {
   const insets = useSafeAreaInsets();
   const { settings } = useSettings();
   const user = useAtomValue(userAtom);
+  const openProfilePicker = useSetAtom(profilePickerOpenAtom);
 
   const showWatchlists =
     Boolean(settings?.streamyStatsServerUrl) && !settings?.hideWatchlistsTab;
@@ -35,6 +37,16 @@ export const MoreMenu: React.FC = () => {
         className='p-4 flex flex-col gap-y-4'
         style={{ paddingTop: Platform.OS === "android" ? 10 : 0 }}
       >
+        <ListGroup>
+          <ListItem
+            icon='person-circle'
+            title={user?.Name ?? ""}
+            value={t("juanflix.switch_profile")}
+            showArrow
+            onPress={() => openProfilePicker(true)}
+          />
+        </ListGroup>
+
         <ListGroup title={t("more.your_media")}>
           <ListItem
             icon='heart'

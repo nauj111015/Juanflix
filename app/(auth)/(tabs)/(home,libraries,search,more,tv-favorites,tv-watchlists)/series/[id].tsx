@@ -17,6 +17,7 @@ import {
 import { HeaderIcon } from "@/components/common/HeaderIcon";
 import { Image } from "@/components/common/ServerImage";
 import { DownloadItems } from "@/components/DownloadItem";
+import { SeriesPlayButton } from "@/components/juanflix/SeriesPlayButton";
 import { ParallaxScrollView } from "@/components/ParallaxPage";
 import { SimilarItems } from "@/components/SimilarItems";
 import { NextUp } from "@/components/series/NextUp";
@@ -243,6 +244,9 @@ const page: React.FC = () => {
       >
         <View className='flex flex-col pt-4'>
           <SeriesHeader item={item} />
+          {allEpisodes && allEpisodes.length > 0 && (
+            <SeriesPlayButton episodes={allEpisodes} isOffline={isOffline} />
+          )}
           {!isOffline && (
             <View className='mb-4'>
               <NextUp seriesId={seriesId} />

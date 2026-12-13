@@ -1220,7 +1220,8 @@
     "library": "Bibliotecas",
     "custom_links": "Enlaces personalizados",
     "favorites": "Favoritos",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "more": "Mi JuanFlix"
   },
   "music": {
     "title": "Música",
@@ -1487,5 +1488,20 @@
     "play_now": "Reproducir ahora",
     "refresh_group": "Actualizar grupo",
     "close": "Cerrar"
+  },
+  "juanflix": {
+    "who_is_watching": "¿Quién está viendo?",
+    "add_profile": "Agregar perfil",
+    "switch_profile": "Cambiar perfil",
+    "close": "Cerrar",
+    "username": "Usuario",
+    "password": "Contraseña",
+    "sign_in": "Entrar",
+    "add_profile_failed": "No se pudo entrar con ese usuario y contraseña.",
+    "play": "Reproducir",
+    "resume": "Continuar",
+    "more_info": "Más info",
+    "play_episode": "Reproducir T{{season}}:E{{episode}}",
+    "resume_episode": "Continuar T{{season}}:E{{episode}}"
   }
 }

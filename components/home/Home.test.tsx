@@ -38,6 +38,9 @@ jest.mock(
   "@/providers/DownloadProvider",
   () => jest.requireActual("@/test-utils/appProviders").downloadModule,
 );
+jest.mock("@/components/juanflix/JuanFlixHero", () => ({
+  JuanFlixHero: () => null,
+}));
 jest.mock("@/providers/IntroSheetProvider", () => ({
   useIntroSheet: () => ({ showIntro: () => {} }),
 }));

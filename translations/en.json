@@ -44,7 +44,6 @@
     "connect_button": "Connect",
     "previous_servers": "Previous servers",
     "clear_button": "Clear all",
-    "server_url": "Server URL",
     "swipe_to_remove": "Swipe to remove",
     "search_for_local_servers": "Search for local servers",
     "searching": "Searching...",
@@ -228,7 +227,6 @@
         "user_info_title": "User info",
         "user": "User",
         "server": "Server",
-        "token": "Token",
         "app_version": "App version"
       },
       "quick_connect": {
@@ -1317,7 +1315,7 @@
     "custom_links": "Custom links",
     "favorites": "Favorites",
     "settings": "Settings",
-    "more": "More"
+    "more": "My JuanFlix"
   },
   "more": {
     "your_media": "Your media"
@@ -1637,8 +1635,7 @@
     "hide_value": "Hide value",
     "enabled": "Enabled",
     "header_count_one": "{{count}} header",
-    "header_count_other": "{{count}} headers",
-    "header_count": "{{count}} headers"
+    "header_count_other": "{{count}} headers"
   },
   "syncplay": {
     "pause": "Pause",
@@ -1716,5 +1713,20 @@
     "play_now": "Play now",
     "refresh_group": "Refresh group",
     "close": "Close"
+  },
+  "juanflix": {
+    "who_is_watching": "Who's watching?",
+    "add_profile": "Add profile",
+    "switch_profile": "Switch profile",
+    "close": "Close",
+    "username": "User name",
+    "password": "Password",
+    "sign_in": "Sign in",
+    "add_profile_failed": "Could not sign in with that user name and password.",
+    "play": "Play",
+    "resume": "Resume",
+    "more_info": "More info",
+    "play_episode": "Play S{{season}}:E{{episode}}",
+    "resume_episode": "Resume S{{season}}:E{{episode}}"
   }
 }
