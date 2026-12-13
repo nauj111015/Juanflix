@@ -763,6 +763,18 @@ describe("loading the settings", () => {
     store.set(settingsAtom, null);
   });
 
+  // JuanFlix: movies open sideways; the old stored default moves once.
+  test("moves a stored follow-the-phone orientation to landscape once", async () => {
+    storage.set(SETTINGS_KEY, JSON.stringify({ defaultVideoOrientation: 0 }));
+
+    await renderHook(() => useSettings());
+
+    expect(JSON.parse(storage.getString(SETTINGS_KEY) ?? "{}")).toEqual({
+      defaultVideoOrientation: 5,
+      juanflixLandscapeDefault: true,
+    });
+  });
+
   // An earlier build seeded the plugin's keys into the settings, which belong
   // to the device, and every account signed in after found them there.
   test("drops a key the plugin seeded and keeps one the user typed", async () => {

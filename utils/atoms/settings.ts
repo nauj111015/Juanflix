@@ -720,7 +720,8 @@ export const defaultValues: Settings = {
   subtitlesOnMute: true,
   subtitlesOnMuteAllowRestart: false,
   showHomeTitles: true,
-  defaultVideoOrientation: ScreenOrientation.OrientationLock.DEFAULT,
+  // JuanFlix: movies open sideways, as on Netflix.
+  defaultVideoOrientation: ScreenOrientation.OrientationLock.LANDSCAPE,
   forwardSkipTime: 30,
   rewindSkipTime: 10,
   showCustomMenuLinks: false,
@@ -949,6 +950,19 @@ const loadSettings = (): Partial<Settings> => {
   }
   if ("showTVHeroCarousel" in stored) {
     delete stored.showTVHeroCarousel;
+    changed = true;
+  }
+
+  // JuanFlix: movies open sideways. An install that stored the old
+  // follow-the-phone default is moved once, so a later choice stays.
+  const juanflix = stored as Record<string, unknown>;
+  if (
+    juanflix.juanflixLandscapeDefault !== true &&
+    stored.defaultVideoOrientation === ScreenOrientation.OrientationLock.DEFAULT
+  ) {
+    stored.defaultVideoOrientation =
+      ScreenOrientation.OrientationLock.LANDSCAPE;
+    juanflix.juanflixLandscapeDefault = true;
     changed = true;
   }
 
