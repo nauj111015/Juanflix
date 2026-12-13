@@ -150,3 +150,9 @@ export const ADAPTIVE_PROBE_MAX_DELAY_MS = 30 * 60_000;
 export const ADAPTIVE_RETRY_AFTER_FAILURE_MS = 30_000;
 export const ADAPTIVE_PROBE_CACHE_SHARE = 0.8;
 export const ADAPTIVE_STEP_UP_MARGIN = 1.5;
+
+/**
+ * JuanFlix: the most Auto streams at over mobile data, in bit/s — 1080p at a
+ * good quality. Wi-Fi keeps whatever the link measures.
+ */
+export const CELLULAR_MAX_BITRATE = 8_000_000;

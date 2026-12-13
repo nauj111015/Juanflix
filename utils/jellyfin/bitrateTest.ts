@@ -11,6 +11,7 @@ import {
   BITRATE_TEST_CACHE_CONTROL,
   BITRATE_TEST_PATH,
   BITRATE_TESTS,
+  CELLULAR_MAX_BITRATE,
   MAX_DETECTED_BITRATE,
 } from "@/constants/Bitrate";
 import { getJellyfinHeadersForUrl } from "@/utils/customHeaders";
@@ -453,6 +454,14 @@ const resolveDetection = async (
   return detect(api, net, options, !linkInUse);
 };
 
+/** Over mobile data a stream stays at {@link CELLULAR_MAX_BITRATE} at most. */
+export const capForMobileData = async (bitrate: number): Promise<number> => {
+  const net = await currentNetwork().catch(() => "");
+  return net.startsWith("cellular|")
+    ? Math.min(bitrate, CELLULAR_MAX_BITRATE)
+    : bitrate;
+};
+
 /**
  * The bitrate to stream at from `api`'s server on the network the device is
  * on, measured again once that network's last detection is older than the
@@ -478,9 +487,11 @@ export const detectBitrate = (
     force,
     options,
     context.linkInUse === true,
-  ).finally(() => {
-    inProgress.delete(api.basePath);
-  });
+  )
+    .then(capForMobileData)
+    .finally(() => {
+      inProgress.delete(api.basePath);
+    });
   inProgress.set(api.basePath, detection);
   return detection;
 };

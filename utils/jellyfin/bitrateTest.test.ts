@@ -966,6 +966,23 @@ const onCellular = (generation: string) => {
 };
 
 describe("a detection on mobile data", () => {
+  // JuanFlix: Wi-Fi gets what the link carries, mobile data 1080p at most.
+  test("streams at 8 Mb/s at most however fast the link", async () => {
+    answerEndpoint(false);
+    mockAnswers.push(...bodiesAt(100, 100, 100));
+    onCellular("5g");
+
+    await expect(detectBitrate(api)).resolves.toBe(8_000_000);
+  });
+
+  test("is not capped on Wi-Fi", async () => {
+    answerEndpoint(false);
+    mockAnswers.push(...bodiesAt(100, 100, 100));
+    joinNetwork("wifi", "192.168.1.50");
+
+    await expect(detectBitrate(api)).resolves.toBe(70_000_000);
+  });
+
   // Mobile data has no address in NetInfo: 5G and 3G read as one network.
   test("is measured again on another generation", async () => {
     answerEndpoint(false);
