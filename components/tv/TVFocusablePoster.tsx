@@ -49,7 +49,7 @@ export const TVFocusablePoster: React.FC<TVFocusablePosterProps> = ({
       useNativeDriver: true,
     }).start();
 
-  const shadowColor = glowColor === "white" ? "#ffffff" : "#a855f7";
+  const shadowColor = glowColor === "white" ? "#ffffff" : "#F0464E";
 
   return (
     <Pressable

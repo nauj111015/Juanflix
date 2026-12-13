@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Streamyfin",
+    "name": "JuanFlix",
     "slug": "streamyfin",
     "version": "0.56.0",
     "orientation": "default",
@@ -44,7 +44,7 @@
         "monochromeImage": "./assets/images/icon-android-themed.png",
         "backgroundColor": "#2E2E2E"
       },
-      "package": "com.fredrikburmester.streamyfin",
+      "package": "cl.juanflix.app",
       "permissions": [
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",

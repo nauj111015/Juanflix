@@ -122,10 +122,10 @@
       "disable": "Desactivar carrusel destacado"
     },
     "intro": {
-      "welcome_to_streamyfin": "Bienvenido a Streamyfin",
+      "welcome_to_streamyfin": "Bienvenido a JuanFlix",
       "a_free_and_open_source_client_for_jellyfin": "Un cliente gratuito y de código abierto para Jellyfin.",
       "features_title": "Características",
-      "features_description": "Streamyfin tiene muchas características y funciona con otro software. Las encontrarás en el menú de configuración:",
+      "features_description": "JuanFlix tiene muchas características y funciona con otro software. Las encontrarás en el menú de configuración:",
       "seerr_feature_description": "Conéctate a tu servidor de Seerr y solicita películas directamente desde la app.",
       "downloads_feature_title": "Descargas",
       "downloads_feature_description": "Descarga películas y series para ver sin conexión. Usa el método por defecto o el servidor optimizado para descargar archivos en segundo plano.",
@@ -890,7 +890,7 @@
     "still_watching": "¿Sigues ahí?",
     "error": "Error",
     "failed_to_get_stream_url": "Error al obtener la URL del Steam",
-    "unsupported_item_type": "Streamyfin no puede reproducir este tipo de elemento",
+    "unsupported_item_type": "JuanFlix no puede reproducir este tipo de elemento",
     "an_error_occurred_while_playing_the_video": "Ha ocurrido un error al reproducir el vídeo. Comprueba los registros en la configuración.",
     "client_error": "Error del cliente",
     "could_not_create_stream_for_chromecast": "No se pudo crear el Steam para Chromecast",
@@ -1361,7 +1361,7 @@
     "pairing_tv_connecting": "La TV se está conectando a tu cuenta",
     "error_title": "Error de autorización",
     "error_invalid_qr": "Código QR no válido. Escanea el código de emparejamiento de la TV.",
-    "error_old_tv": "Esta TV usa una versión antigua de Streamyfin. Actualízala y vuelve a intentarlo.",
+    "error_old_tv": "Esta TV usa una versión antigua de JuanFlix. Actualízala y vuelve a intentarlo.",
     "error_code_not_waiting": "Este código no está en espera en {{server}}. Comprueba que la TV usa el mismo servidor que este teléfono y vuelve a iniciar la conexión rápida en la TV.",
     "error_quick_connect_disabled": "La conexión rápida está desactivada en {{server}}. Un administrador puede activarla en el panel de control del servidor.",
     "error_other_server": "Esta TV se está conectando a otro servidor, {{server}}. Inicia sesión en ese servidor en esta aplicación y vuelve a escanear.",
@@ -1374,10 +1374,10 @@
   "pairing": {
     "pair_with_phone": "Emparejar con el teléfono",
     "pair_with_phone_title": "Iniciar sesión en la TV",
-    "scan_quick_connect": "Escanea el código QR con la aplicación Streamyfin o la cámara de tu teléfono.",
+    "scan_quick_connect": "Escanea el código QR con la aplicación JuanFlix o la cámara de tu teléfono.",
     "code_expired": "Este código ha caducado.",
     "get_new_code": "Obtener un código nuevo",
-    "scan_with_app": "Escanea el código QR con la aplicación Streamyfin en tu teléfono.",
+    "scan_with_app": "Escanea el código QR con la aplicación JuanFlix en tu teléfono.",
     "account_that_approves": "La cuenta que aprueba el código",
     "logging_in": "Iniciando sesión...",
     "logging_in_description": "Conectando con tu servidor"

@@ -37,7 +37,7 @@ export function SyncPlayButton({ items, title }: Props) {
       <Ionicons
         name={group ? "people" : "people-outline"}
         size={24}
-        color={group ? "#c084fc" : "white"}
+        color={group ? "#FF7A80" : "white"}
       />
     </HeaderButton>
   );

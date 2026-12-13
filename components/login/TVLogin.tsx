@@ -8,6 +8,7 @@ import { Alert, View } from "react-native";
 import { useMMKVString } from "react-native-mmkv";
 import { toast } from "sonner-native";
 import { Text } from "@/components/common/Text";
+import { DEFAULT_SERVER_URL } from "@/constants/JuanFlix";
 import { useScaledTVTypography } from "@/constants/TVTypography";
 import { useTVMenuKeyInterception } from "@/hooks/useTVBackPress";
 import { apiAtom, useJellyfin, userAtom } from "@/providers/JellyfinProvider";
@@ -244,6 +245,15 @@ export const TVLogin: React.FC = () => {
     },
     [setServer, setSelectedTVServer],
   );
+
+  // JuanFlix: with no server picked yet, connect to the family server once,
+  // which lands on its user list. "Change server" still reaches the list.
+  const autoConnectTriedRef = useRef(false);
+  useEffect(() => {
+    if (autoConnectTriedRef.current || selectedTVServer || _apiUrl) return;
+    autoConnectTriedRef.current = true;
+    handleConnect(DEFAULT_SERVER_URL);
+  }, [selectedTVServer, _apiUrl, handleConnect]);
 
   // Handle selecting an existing server
   const handleServerSelect = (server: SavedServer) => {

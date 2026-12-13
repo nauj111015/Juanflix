@@ -18,7 +18,7 @@ interface Props {
   onQueueDragChange?: (dragging: boolean) => void;
 }
 
-const PLAYING = "#c084fc";
+const PLAYING = "#FF7A80";
 const SECONDARY = "#9899A1";
 
 /**

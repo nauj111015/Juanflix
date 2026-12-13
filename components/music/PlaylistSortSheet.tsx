@@ -130,7 +130,7 @@ export const PlaylistSortSheet: React.FC<Props> = ({
                   <Ionicons
                     name={option.icon as any}
                     size={22}
-                    color={isSelected ? "#9334E9" : "#fff"}
+                    color={isSelected ? "#E50914" : "#fff"}
                   />
                   <Text
                     className={`ml-4 text-base flex-1 ${isSelected ? "text-purple-500 font-medium" : "text-white"}`}
@@ -144,12 +144,12 @@ export const PlaylistSortSheet: React.FC<Props> = ({
                           sortOrder === "Ascending" ? "arrow-up" : "arrow-down"
                         }
                         size={18}
-                        color='#9334E9'
+                        color='#E50914'
                       />
                       <Ionicons
                         name='checkmark'
                         size={22}
-                        color='#9334E9'
+                        color='#E50914'
                         style={{ marginLeft: 8 }}
                       />
                     </View>

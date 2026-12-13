@@ -28,6 +28,7 @@ import { QuickConnectCodeModal } from "@/components/login/QuickConnectCodeModal"
 import { PreviousServersList } from "@/components/PreviousServersList";
 import { CustomHeaderSheet } from "@/components/settings/CustomHeaderSheet";
 import { Colors } from "@/constants/Colors";
+import { DEFAULT_SERVER_URL } from "@/constants/JuanFlix";
 import { QUICK_CONNECT_BROWSER_REOPEN_DELAY_MS } from "@/constants/QuickConnect";
 import { useGlobalModal } from "@/providers/GlobalModalProvider";
 import {
@@ -319,6 +320,16 @@ export const Login: React.FC = () => {
     },
     [setServer],
   );
+
+  // JuanFlix: connect to the family server once, so the screen opens on the
+  // user name and password. Only once per visit, so "change server" still
+  // leaves the server list on screen.
+  const autoConnectTriedRef = useRef(false);
+  useEffect(() => {
+    if (autoConnectTriedRef.current || api?.basePath || _apiUrl) return;
+    autoConnectTriedRef.current = true;
+    handleConnect(DEFAULT_SERVER_URL);
+  }, [api?.basePath, _apiUrl, handleConnect]);
 
   // One start at a time, and only the latest counts, as on TV: closing the
   // sheet while a new code is on its way leaves that start behind.
