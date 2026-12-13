@@ -20,6 +20,7 @@ import { OfflineProgressSync } from "@/components/OfflineProgressSync";
 import { PendingAccountSaveModal } from "@/components/PendingAccountSaveModal";
 import { SeerrAutoLogin } from "@/components/seerr/SeerrAutoLogin";
 import { SyncPlayPlaybackBridge } from "@/components/syncplay/SyncPlayPlaybackBridge";
+import { JuanFlixIntro } from "@/components/JuanFlixIntro";
 import { ActionSheetInsets } from "@/hooks/useActionSheet";
 import { enableTVMenuKeyInterception } from "@/hooks/useTVBackHandler";
 import i18n from "@/i18n";
@@ -244,6 +245,7 @@ function RootLayout() {
           </I18nextProvider>
         </ActionSheetProvider>
       </JotaiProvider>
+      <JuanFlixIntro />
     </GestureHandlerRootView>
   );
 }
