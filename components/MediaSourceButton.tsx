@@ -19,6 +19,7 @@ import {
 import type { ThemeColors } from "@/hooks/useImageColorsReturn";
 import { useSettings } from "@/utils/atoms/settings";
 import { withAlpha } from "@/utils/color";
+import { subtitleForAudio } from "@/utils/juanflix/autoSubtitles";
 import { rememberSeriesTrackFromRow } from "@/utils/seriesTrackMemory";
 import { SUBTITLES_OFF } from "@/utils/subtitles/subtitleIndex";
 import { buildAudioMenu, buildSubtitleMenu } from "@/utils/subtitles/trackMenu";
@@ -152,8 +153,18 @@ export const MediaSourceButton: React.FC<Props> = ({
           value: row.index,
           selected: row.selected,
           onPress: () => {
+            // JuanFlix: the subtitles follow, as on Netflix.
+            const followed = subtitleForAudio(
+              selectedOptions.mediaSource?.MediaStreams,
+              row.index,
+            );
             setSelectedOptions(
-              (prev) => prev && { ...prev, audioIndex: row.index },
+              (prev) =>
+                prev && {
+                  ...prev,
+                  audioIndex: row.index,
+                  ...(followed !== null && { subtitleIndex: followed }),
+                },
             );
             rememberSeriesTrackFromRow({
               item,
@@ -161,6 +172,15 @@ export const MediaSourceButton: React.FC<Props> = ({
               row,
               settings,
             });
+            const subtitleRow = subtitleRows.find((r) => r.index === followed);
+            if (followed !== null && subtitleRow) {
+              rememberSeriesTrackFromRow({
+                item,
+                kind: "subtitle",
+                row: subtitleRow,
+                settings,
+              });
+            }
           },
         })),
       });

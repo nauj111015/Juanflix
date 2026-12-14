@@ -18,7 +18,12 @@ import { SubtitlePlaybackMode } from "@jellyfin/sdk/lib/generated-client";
 import type { Bitrate } from "@/components/BitrateSelector";
 import { AUTO_BITRATE } from "@/utils/bitrate";
 import { closestLanguageMatches, langEq } from "@/utils/jellyfin/subtitleUtils";
+import {
+  JUANFLIX_LANGUAGE,
+  subtitleForAudio,
+} from "@/utils/juanflix/autoSubtitles";
 import { getSeriesTrackMemory } from "@/utils/seriesTrackMemory";
+import { SUBTITLES_OFF } from "@/utils/subtitles/subtitleIndex";
 import { type Settings } from "../atoms/settings";
 import {
   AudioStreamRanker,
@@ -395,6 +400,22 @@ export function getDefaultPlaySettings(
         subtitleLanguageCode,
       );
     }
+  }
+
+  // JuanFlix: subtitles follow the audio, as on Netflix. A deliberate pick
+  // carried over (subtitles off, or another language's full track) stays.
+  const chosenSubtitle = streams.find(
+    (s) => s.Type === "Subtitle" && s.Index === subtitleIndex,
+  );
+  const keepsChoice = matchedPreviousSubtitle
+    ? subtitleIndex === SUBTITLES_OFF ||
+      (chosenSubtitle !== undefined &&
+        !chosenSubtitle.IsForced &&
+        !langEq(chosenSubtitle.Language, JUANFLIX_LANGUAGE))
+    : false;
+  if (!keepsChoice) {
+    const followed = subtitleForAudio(streams, audioIndex);
+    if (followed !== null) subtitleIndex = followed;
   }
 
   return {

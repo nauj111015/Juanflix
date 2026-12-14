@@ -73,6 +73,7 @@ import {
   audioDisplayTitle,
   tagOriginalAudioTrack,
 } from "@/utils/jellyfin/trackLabel";
+import { subtitleForAudio } from "@/utils/juanflix/autoSubtitles";
 import { rememberSeriesTrackFromRow } from "@/utils/seriesTrackMemory";
 import { savedSubtitleFiles } from "@/utils/subtitles/savedSubtitles";
 import { isLocalSubtitleIndex } from "@/utils/subtitles/subtitleIndex";
@@ -143,6 +144,7 @@ export const VideoProvider: React.FC<{
   // mpv lists only the file's own audio; the external streams Jellyfin lists
   // ahead of them never reach it.
   const fileAudio = allAudio.filter((s) => !s.IsExternal);
+  const allSubsAndAudio = mediaSource?.MediaStreams ?? [];
 
   const isTranscoding = Boolean(mediaSource?.TranscodingUrl);
 
@@ -381,12 +383,22 @@ export const VideoProvider: React.FC<{
           mpvIndex: mpvId ?? -1,
           setTrack: () => {
             rememberRef.current("audio", row);
+            // JuanFlix: the subtitles follow the audio, as on Netflix.
+            const followed = subtitleForAudio(allSubsAndAudio, row.index);
+            const followedSub =
+              followed !== null && followed !== currentSubtitleIndex
+                ? subs.find((sub) => sub.index === followed)
+                : undefined;
             if (row.requiresReload || mpvId === undefined) {
-              replacePlayer({ audioIndex: String(row.index) });
+              replacePlayer({
+                audioIndex: String(row.index),
+                ...(followedSub && { subtitleIndex: String(followed) }),
+              });
               return;
             }
             playerControls.setAudioTrack(mpvId);
             router.setParams({ audioIndex: String(row.index) });
+            followedSub?.setTrack();
           },
         };
       });
