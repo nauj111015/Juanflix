@@ -3,7 +3,7 @@
  * family only types a user name and a password; the server list stays
  * reachable through "change server" for anything else.
  */
-export const DEFAULT_SERVER_URL = "https://juanflix.duckdns.org";
+export const DEFAULT_SERVER_URL = "https://juanflix.cl";
 
 /** The opening animation, step by step (components/JuanFlixIntro.tsx). */
 export const INTRO_FADE_IN_MS = 450;
