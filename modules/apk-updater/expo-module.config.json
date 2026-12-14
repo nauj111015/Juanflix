@@ -1,0 +1,8 @@
+{
+  "name": "apk-updater",
+  "version": "1.0.0",
+  "platforms": ["android"],
+  "android": {
+    "modules": ["expo.modules.apkupdater.ApkUpdaterModule"]
+  }
+}

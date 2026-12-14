@@ -1727,6 +1727,12 @@
     "resume": "Resume",
     "more_info": "More info",
     "play_episode": "Play S{{season}}:E{{episode}}",
-    "resume_episode": "Resume S{{season}}:E{{episode}}"
+    "resume_episode": "Resume S{{season}}:E{{episode}}",
+    "update_title": "A new version of JuanFlix",
+    "update_body": "Update now to get the latest improvements. Android will ask you to confirm the install.",
+    "update_now": "Update",
+    "update_later": "Not now",
+    "update_downloading": "Downloading… {{percent}}%",
+    "update_failed": "The update could not be downloaded. Try again later."
   }
 }

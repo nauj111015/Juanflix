@@ -1502,6 +1502,12 @@
     "resume": "Continuar",
     "more_info": "Más info",
     "play_episode": "Reproducir T{{season}}:E{{episode}}",
-    "resume_episode": "Continuar T{{season}}:E{{episode}}"
+    "resume_episode": "Continuar T{{season}}:E{{episode}}",
+    "update_title": "Hay una nueva versión de JuanFlix",
+    "update_body": "Actualiza para tener las últimas mejoras. Android te va a pedir que confirmes la instalación.",
+    "update_now": "Actualizar",
+    "update_later": "Ahora no",
+    "update_downloading": "Descargando… {{percent}}%",
+    "update_failed": "No se pudo descargar la actualización. Inténtalo más tarde."
   }
 }

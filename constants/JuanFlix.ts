@@ -25,3 +25,7 @@ export const HERO_CANDIDATE_COUNT = 10;
 
 /** Home hero poster height as a share of its width (posters are 2:3). */
 export const HERO_ASPECT = 1.4;
+
+/** Where the app looks for a newer build of itself (components/juanflix/UpdatePrompt.tsx). */
+export const JUANFLIX_RELEASES_API =
+  "https://api.github.com/repos/nauj111015/Juanflix/releases/latest";

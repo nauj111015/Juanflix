@@ -34,6 +34,9 @@ const MusicPlaybackEngine = Platform.isTV
 const ProfilePicker = Platform.isTV
   ? () => null
   : require("@/components/juanflix/ProfilePicker").ProfilePicker;
+const UpdatePrompt = Platform.isTV
+  ? () => null
+  : require("@/components/juanflix/UpdatePrompt").UpdatePrompt;
 
 // Catches a crash in this layout or a nested one before it reaches the root
 // boundary. The fallback replaces the whole navigator, tab bar included, and
@@ -234,6 +237,7 @@ function NativeTabsLayout() {
       <MusicPlaybackEngine />
       {/* Last, so it covers the tab bar too. */}
       <ProfilePicker />
+      <UpdatePrompt />
     </View>
   );
 }
