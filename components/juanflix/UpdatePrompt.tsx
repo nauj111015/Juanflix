@@ -19,7 +19,7 @@ import { getVersionInfo } from "@/utils/version";
 
 const TAG_PREFIX = "juanflix-";
 
-type Release = { number: number; apkUrl: string };
+export type Release = { number: number; apkUrl: string };
 
 // Once per app process: asked again at the next launch, never mid-session.
 let checkedThisLaunch = false;
@@ -44,6 +44,30 @@ export const findNewerRelease = (
 };
 
 /**
+ * The release this build should offer, at most once per launch: null on iOS,
+ * without the native updater, on a local build or when this build is newest.
+ * Shared by the phone prompt and the TV check (TVUpdateCheck).
+ */
+export const fetchNewerRelease = async (): Promise<Release | null> => {
+  if (checkedThisLaunch || Platform.OS !== "android") return null;
+  if (!isApkUpdaterAvailable()) return null;
+  const currentRun = Number(getVersionInfo().runNumber);
+  // A local or dev build has no release number to compare.
+  if (!Number.isFinite(currentRun) || currentRun <= 0) return null;
+  checkedThisLaunch = true;
+  const apkName = Platform.isTV ? "juanflix-tv.apk" : "juanflix-celular.apk";
+  try {
+    const r = await fetch(JUANFLIX_RELEASES_API, {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (!r.ok) return null;
+    return findNewerRelease(await r.json(), currentRun, apkName);
+  } catch {
+    return null;
+  }
+};
+
+/**
  * JuanFlix: offers the newest release at launch and installs it from here.
  * Android asks the user to confirm the install; nothing outside the Play
  * Store can skip that.
@@ -54,21 +78,7 @@ export const UpdatePrompt: React.FC = () => {
   const [percent, setPercent] = useState<number | null>(null);
 
   useEffect(() => {
-    if (checkedThisLaunch || Platform.OS !== "android") return;
-    if (!isApkUpdaterAvailable()) return;
-    const currentRun = Number(getVersionInfo().runNumber);
-    // A local or dev build has no release number to compare.
-    if (!Number.isFinite(currentRun) || currentRun <= 0) return;
-    checkedThisLaunch = true;
-    const apkName = Platform.isTV ? "juanflix-tv.apk" : "juanflix-celular.apk";
-    fetch(JUANFLIX_RELEASES_API, {
-      headers: { Accept: "application/vnd.github+json" },
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((json) => {
-        if (json) setRelease(findNewerRelease(json, currentRun, apkName));
-      })
-      .catch(() => {});
+    fetchNewerRelease().then(setRelease);
   }, []);
 
   const update = async () => {

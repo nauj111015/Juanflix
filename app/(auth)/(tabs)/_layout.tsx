@@ -34,8 +34,9 @@ const MusicPlaybackEngine = Platform.isTV
 const ProfilePicker = Platform.isTV
   ? () => null
   : require("@/components/juanflix/ProfilePicker").ProfilePicker;
+// The TV offers updates through a navigation modal: RN's Modal breaks focus.
 const UpdatePrompt = Platform.isTV
-  ? () => null
+  ? require("@/components/juanflix/TVUpdateCheck").TVUpdateCheck
   : require("@/components/juanflix/UpdatePrompt").UpdatePrompt;
 
 // Catches a crash in this layout or a nested one before it reaches the root

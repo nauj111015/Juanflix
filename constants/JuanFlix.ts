@@ -29,3 +29,10 @@ export const HERO_ASPECT = 1.4;
 /** Where the app looks for a newer build of itself (components/juanflix/UpdatePrompt.tsx). */
 export const JUANFLIX_RELEASES_API =
   "https://api.github.com/repos/nauj111015/Juanflix/releases/latest";
+
+/**
+ * How long the TV waits after launch before offering an update: Home takes
+ * the initial focus once per sign-in, and a modal pushed before that would
+ * lose its focus to the screen under it.
+ */
+export const TV_UPDATE_CHECK_DELAY_MS = 5000;
