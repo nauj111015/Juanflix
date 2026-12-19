@@ -19,12 +19,7 @@ import {
 
 const EIGHT_MBPS = { key: "1080p", value: 8_000_000 };
 
-const CAPS = [
-  "Max",
-  "1080p",
-  "720p",
-  "480p",
-];
+const CAPS = ["Max", "1080p", "720p", "480p"];
 
 describe("the qualities", () => {
   // Auto first in the shared table changed what its first entry meant for
@@ -142,7 +137,9 @@ describe("bitrateLabel", () => {
   });
 
   test("names the other qualities by their key", () => {
-    expect(bitrateLabel(t, MAX_BITRATE)).toBe("translated:juanflix.quality_max");
+    expect(bitrateLabel(t, MAX_BITRATE)).toBe(
+      "translated:juanflix.quality_max",
+    );
     expect(bitrateLabel(t, EIGHT_MBPS)).toBe("1080p");
   });
 });

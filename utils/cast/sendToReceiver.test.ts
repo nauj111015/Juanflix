@@ -153,10 +153,7 @@ test("uses the quality of the receiver the session is on, not the one the press 
     id: "session-2",
     device: { deviceId: "device-b", modelName: null },
   } as never;
-  withQuality(
-    { cast: "720p" },
-    { "device-a": "1080p", "device-b": "480p" },
-  );
+  withQuality({ cast: "720p" }, { "device-a": "1080p", "device-b": "480p" });
 
   await sendToReceiver(deps, play, livingRoom, () => false);
 
