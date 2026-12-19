@@ -202,11 +202,11 @@ describe("the default quality", () => {
   });
 
   test("keeps a fixed quality", () => {
-    settings({ defaultBitrate: { key: "8 Mb/s", value: 8_000_000 } });
+    settings({ defaultBitrate: { key: "1080p", value: 8_000_000 } });
 
     runStorageMigrations(store);
 
-    expect(storedQuality()).toEqual({ key: "8 Mb/s", value: 8_000_000 });
+    expect(storedQuality()).toEqual({ key: "1080p", value: 8_000_000 });
   });
 
   // The plugin's Max is a default without a value, which the app now reads as

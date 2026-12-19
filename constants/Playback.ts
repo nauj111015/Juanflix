@@ -72,13 +72,26 @@ export type Bitrate = {
  */
 export const BITRATES: Bitrate[] = [
   { key: MAX_BITRATE_KEY, value: undefined },
-  { key: "8 Mb/s", value: 8_000_000 },
-  { key: "4 Mb/s", value: 4_000_000 },
-  { key: "2 Mb/s", value: 2_000_000 },
-  { key: "1 Mb/s", value: 1_000_000 },
-  { key: "500 Kb/s", value: 500_000 },
-  { key: "250 Kb/s", value: 250_000 },
+  // JuanFlix names the caps by the picture they give, not by their bitrate.
+  // Jellyfin picks the transcode's width from the bitrate
+  // (ResolutionNormalizer): up to 2.5 Mb/s is 1280 wide, up to 950 Kb/s 720.
+  { key: "1080p", value: 8_000_000 },
+  { key: "720p", value: 2_500_000 },
+  { key: "480p", value: 950_000 },
 ];
+
+/**
+ * JuanFlix: the caps before they were named by resolution, and the one each
+ * becomes in a stored setting, by its bitrate.
+ */
+export const LEGACY_BITRATE_KEYS: Record<string, string> = {
+  "8 Mb/s": "1080p",
+  "4 Mb/s": "1080p",
+  "2 Mb/s": "720p",
+  "1 Mb/s": "480p",
+  "500 Kb/s": "480p",
+  "250 Kb/s": "480p",
+};
 
 /**
  * How long, in ms, a volume step a server sent keeps being the starting point

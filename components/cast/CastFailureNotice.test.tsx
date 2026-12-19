@@ -186,7 +186,7 @@ test("a video the receiver fails on says so and offers to play it here", async (
 test("play here plays the video here where the receiver was to start it", async () => {
   getDefaultStore().set(
     effectiveSettingsAtom as never,
-    { defaultBitrate: { key: "8 Mb/s", value: 8_000_000 } } as never,
+    { defaultBitrate: { key: "1080p", value: 8_000_000 } } as never,
   );
   await render(<CastFailureNotice />);
   await receiverFailsOn();

@@ -1484,7 +1484,7 @@ describe("direct player quality", () => {
 
   // What Live TV asks for, whatever the default quality.
   test("asks for no cap under Max", async () => {
-    mockSettings.defaultBitrate = { key: "8 Mb/s", value: 8_000_000 };
+    mockSettings.defaultBitrate = { key: "1080p", value: 8_000_000 };
     mockParams.bitrateValue = "max";
 
     await openPlayer();
@@ -1495,7 +1495,7 @@ describe("direct player quality", () => {
   // A Play command from another client, or a Top Shelf or TV recommendation
   // tile where the native player is off, opens the route with no quality.
   test("asks for the default quality when the route names none", async () => {
-    mockSettings.defaultBitrate = { key: "8 Mb/s", value: 8_000_000 };
+    mockSettings.defaultBitrate = { key: "1080p", value: 8_000_000 };
 
     await openPlayer();
 
@@ -1521,7 +1521,7 @@ describe("direct player quality", () => {
   // A Play command from another client opens a channel with no quality: it
   // played at the default, where every other way in plays it uncapped.
   test("asks for no cap for live television whose route names no quality", async () => {
-    mockSettings.defaultBitrate = { key: "8 Mb/s", value: 8_000_000 };
+    mockSettings.defaultBitrate = { key: "1080p", value: 8_000_000 };
     api.mock.onGet(/\/Items\/item-1/).reply(200, {
       Id: "item-1",
       Type: "TvChannel",
@@ -1536,7 +1536,7 @@ describe("direct player quality", () => {
   // default quality there, and the live channel came back capped at it.
   test("keeps live television uncapped when a track change asks for another stream", async () => {
     stubReactNative({ isTV: true });
-    mockSettings.defaultBitrate = { key: "8 Mb/s", value: 8_000_000 };
+    mockSettings.defaultBitrate = { key: "1080p", value: 8_000_000 };
     api.mock.onGet(/\/Items\/item-1/).reply(200, {
       Id: "item-1",
       Type: "TvChannel",
@@ -1560,7 +1560,7 @@ describe("direct player quality", () => {
   test("keeps live television uncapped when its audio track asks for another stream", async () => {
     stubReactNative({ isTV: true });
     mockTranscodingUrl = "/videos/item-1/master.m3u8";
-    mockSettings.defaultBitrate = { key: "8 Mb/s", value: 8_000_000 };
+    mockSettings.defaultBitrate = { key: "1080p", value: 8_000_000 };
     api.mock.onGet(/\/Items\/item-1/).reply(200, {
       Id: "item-1",
       Type: "TvChannel",

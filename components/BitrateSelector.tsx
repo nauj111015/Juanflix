@@ -46,14 +46,14 @@ export const BitrateSelector: React.FC<Props> = ({
       {
         options: BITRATES.map((bitrate) => ({
           type: "radio" as const,
-          label: bitrate.key,
+          label: bitrateLabel(t, bitrate),
           value: bitrate,
           selected: bitrate.key === selected?.key,
           onPress: () => onChange(bitrate),
         })),
       },
     ],
-    [selected, onChange],
+    [selected, onChange, t],
   );
 
   const handleOptionSelect = (optionId: string) => {
@@ -72,7 +72,9 @@ export const BitrateSelector: React.FC<Props> = ({
         onPress={() => setOpen(true)}
       >
         <Text numberOfLines={1}>
-          {BITRATES.find((b) => b.key === selected?.key)?.key}
+          {selected && BITRATES.some((b) => b.key === selected.key)
+            ? bitrateLabel(t, selected)
+            : null}
         </Text>
       </TouchableOpacity>
     </View>

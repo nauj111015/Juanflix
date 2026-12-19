@@ -78,12 +78,9 @@ describe("buildTrackMenus", () => {
     expect(quality.map((entry) => entry.label)).toEqual([
       "Auto",
       "Max",
-      "8 Mb/s",
-      "4 Mb/s",
-      "2 Mb/s",
-      "1 Mb/s",
-      "500 Kb/s",
-      "250 Kb/s",
+      "1080p",
+      "720p",
+      "480p",
     ]);
     expect(quality.filter((entry) => entry.selected)).toEqual([
       expect.objectContaining({ label: "Max", jellyfinIndex: -1 }),

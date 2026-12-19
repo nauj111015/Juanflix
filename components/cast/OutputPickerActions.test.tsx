@@ -644,7 +644,7 @@ test("continue here plays at the effective default quality", async () => {
   getDefaultStore().set(
     effectiveSettingsAtom as never,
     {
-      defaultBitrate: { key: "4 Mb/s", value: 4_000_000 },
+      defaultBitrate: { key: "720p", value: 2_500_000 },
     } as never,
   );
   mockCast.mediaStatus = receiverPlaying({
@@ -656,7 +656,7 @@ test("continue here plays at the effective default quality", async () => {
   await continueHereFromTheSheet();
 
   expect(mockPlayMedia).toHaveBeenCalledWith(
-    expect.objectContaining({ bitrateValue: 4_000_000 }),
+    expect.objectContaining({ bitrateValue: 2_500_000 }),
     expect.anything(),
   );
 });

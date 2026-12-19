@@ -306,7 +306,7 @@ describe("the native player's quality", () => {
   });
 
   test("plays live television that names no quality uncapped under a fixed default", async () => {
-    await build(undefined, { key: "4 Mb/s", value: 4_000_000 }, CHANNEL);
+    await build(undefined, { key: "720p", value: 2_500_000 }, CHANNEL);
 
     expect(askedBitrate()).toBeUndefined();
   });
@@ -380,15 +380,12 @@ describe("the native player's quality", () => {
         selected: false,
       }),
       expect.objectContaining({
-        label: "8 Mb/s",
+        label: "1080p",
         jellyfinIndex: 8_000_000,
         selected: false,
       }),
-      expect.objectContaining({ label: "4 Mb/s", selected: false }),
-      expect.objectContaining({ label: "2 Mb/s", selected: false }),
-      expect.objectContaining({ label: "1 Mb/s", selected: false }),
-      expect.objectContaining({ label: "500 Kb/s", selected: false }),
-      expect.objectContaining({ label: "250 Kb/s", selected: false }),
+      expect.objectContaining({ label: "720p", selected: false }),
+      expect.objectContaining({ label: "480p", selected: false }),
     ]);
   });
 
@@ -469,12 +466,12 @@ describe("the native player's quality, when the request names none", () => {
   });
 
   test("is the default one when it is a fixed quality", async () => {
-    const built = await build({ key: "8 Mb/s", value: 8_000_000 });
+    const built = await build({ key: "1080p", value: 8_000_000 });
 
     expect(mockDetectBitrate).not.toHaveBeenCalled();
     expect(askedBitrate()).toBe(8_000_000);
     expect(built?.config.tracks?.quality?.[2]).toEqual(
-      expect.objectContaining({ label: "8 Mb/s", selected: true }),
+      expect.objectContaining({ label: "1080p", selected: true }),
     );
   });
 

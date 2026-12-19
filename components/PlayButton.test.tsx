@@ -129,8 +129,8 @@ jest.mock("@/utils/atoms/primaryColor", () => ({
 const mockSettings = {
   showResumeDialog: true,
   remotePlaybackQuality: {
-    byKind: { cast: "4 Mb/s" },
-    byTarget: { "device-b": "2 Mb/s" },
+    byKind: { cast: "720p" },
+    byTarget: { "device-b": "480p" },
     known: [],
   },
 };
@@ -358,13 +358,13 @@ test("a press plays on the connected target", async () => {
 // The item page's quality is this device's: a cast plays at the remote quality.
 test("PlayButton sends the remote quality", async () => {
   const localQuality = {
-    bitrate: { key: "1 Mb/s", value: 1_000_000 },
+    bitrate: { key: "480p", value: 950_000 },
   } as never;
   await render(<PlayButton item={item} selectedOptions={localQuality} />);
   await act(async () =>
     fireEvent.press(screen.getByLabelText("accessibility.play_button")),
   );
-  expect(await castSession()).toMatchObject({ maxBitrate: 4_000_000 });
+  expect(await castSession()).toMatchObject({ maxBitrate: 2_500_000 });
 });
 
 test("a long press offers to play here", async () => {
@@ -504,13 +504,13 @@ test("a press waiting for the receiver plays at the quality saved meanwhile", as
         ...mockSettings,
         remotePlaybackQuality: {
           ...mockSettings.remotePlaybackQuality,
-          byTarget: { "device-a": "1 Mb/s" },
+          byTarget: { "device-a": "480p" },
         },
       } as never,
     ),
   );
   await act(async () => emitTarget(connectedTo(mockSalon)));
-  expect(await castSession()).toMatchObject({ maxBitrate: 1_000_000 });
+  expect(await castSession()).toMatchObject({ maxBitrate: 950_000 });
 });
 
 // The settings page shows the admin's quality: the receiver gets that one, whatever the user had saved.
@@ -520,7 +520,7 @@ test("a remote quality the admin locked is the one the receiver gets", async () 
     {
       ...mockSettings,
       remotePlaybackQuality: {
-        byKind: { cast: "1 Mb/s" },
+        byKind: { cast: "480p" },
         byTarget: {},
         known: [],
       },
@@ -528,7 +528,7 @@ test("a remote quality the admin locked is the one the receiver gets", async () 
   );
   await render(<PlayButton item={item} selectedOptions={selectedOptions} />);
   await press();
-  expect(await castSession()).toMatchObject({ maxBitrate: 1_000_000 });
+  expect(await castSession()).toMatchObject({ maxBitrate: 950_000 });
 });
 
 // A switch while the press waits is the user's own choice of output: the press plays there, which the
@@ -551,7 +551,7 @@ test("a press waiting for one receiver plays on the one the output switched to",
   expect(jest.mocked(castToJellyfinReceiver).mock.calls[0][0]).toEqual({
     id: "client-of-session-bedroom",
   });
-  expect(await castSession()).toMatchObject({ maxBitrate: 2_000_000 });
+  expect(await castSession()).toMatchObject({ maxBitrate: 950_000 });
 });
 
 // One wait at a time: a second press while it runs adds no second load.

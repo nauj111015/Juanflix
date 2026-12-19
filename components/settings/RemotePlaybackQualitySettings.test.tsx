@@ -116,19 +116,19 @@ test("a remote quality the admin locked takes no change here", async () => {
   mockPluginSettings = {
     remotePlaybackQuality: {
       locked: true,
-      value: { ...mockQuality, byKind: { cast: "1 Mb/s" } },
+      value: { ...mockQuality, byKind: { cast: "1080p" } },
     },
   };
   await render(<RemotePlaybackQualitySettings />);
   expect(screen.getByText("Disabled by admin")).toBeTruthy();
   expect(
     screen.getByLabelText(
-      "home.settings.remote_quality.chromecast / 1 Mb/s (selected)",
+      "home.settings.remote_quality.chromecast / 1080p (selected)",
     ),
   ).toBeTruthy();
   await act(async () =>
     fireEvent.press(
-      screen.getByLabelText("home.settings.remote_quality.chromecast / 2 Mb/s"),
+      screen.getByLabelText("home.settings.remote_quality.chromecast / 480p"),
     ),
   );
   expect(mockUpdateSettings).not.toHaveBeenCalled();
@@ -138,7 +138,7 @@ test("when locked, ListItem and PlatformDropdown receive disabled={true}", async
   mockPluginSettings = {
     remotePlaybackQuality: {
       locked: true,
-      value: { ...mockQuality, byKind: { cast: "1 Mb/s" } },
+      value: { ...mockQuality, byKind: { cast: "1080p" } },
     },
   };
   const listItemSpy = jest.spyOn(ListItemModule, "ListItem");
@@ -165,7 +165,7 @@ test("when locked, ListItem and PlatformDropdown receive disabled={true}", async
 
 // Several receivers can share a quality: each control names its receiver, not only what it is set to.
 test("each quality control names its receiver and its quality to screen readers", async () => {
-  stored({ ...mockQuality, byTarget: { "device-b": "2 Mb/s" } });
+  stored({ ...mockQuality, byTarget: { "device-b": "480p" } });
   await render(<RemotePlaybackQualitySettings />);
   expect(
     screen.getByLabelText("home.settings.remote_quality.chromecast").props
@@ -175,7 +175,7 @@ test("each quality control names its receiver and its quality to screen readers"
     text: "home.settings.remote_quality.same_as_chromecast",
   });
   expect(screen.getByLabelText("Bedroom").props.accessibilityValue).toEqual({
-    text: "2 Mb/s",
+    text: "480p",
   });
 });
 
@@ -209,7 +209,7 @@ test("tells that Auto stays under a ceiling on a Chromecast stick", async () => 
 
 // Rule of 30/10: Auto is the cast's default, and a choice like the others.
 test("Auto leads the qualities and can be picked again", async () => {
-  stored({ ...mockQuality, byKind: { cast: "2 Mb/s" } });
+  stored({ ...mockQuality, byKind: { cast: "480p" } });
   await render(<RemotePlaybackQualitySettings />);
   const chromecast = screen
     .getAllByLabelText(/^home\.settings\.remote_quality\.chromecast \/ /)
@@ -217,7 +217,7 @@ test("Auto leads the qualities and can be picked again", async () => {
   expect(chromecast[0]).toBe(
     "home.settings.remote_quality.chromecast / item_card.quality_auto",
   );
-  expect(chromecast).toContain("home.settings.remote_quality.chromecast / Max");
+  expect(chromecast).toContain("home.settings.remote_quality.chromecast / juanflix.quality_max");
   await act(async () =>
     fireEvent.press(
       screen.getByLabelText(
@@ -234,24 +234,24 @@ test("a quality for Chromecast caps every receiver of that kind", async () => {
   await render(<RemotePlaybackQualitySettings />);
   await act(async () =>
     fireEvent.press(
-      screen.getByLabelText("home.settings.remote_quality.chromecast / 4 Mb/s"),
+      screen.getByLabelText("home.settings.remote_quality.chromecast / 720p"),
     ),
   );
   expect(mockUpdateSettings).toHaveBeenCalledWith({
-    remotePlaybackQuality: { ...mockQuality, byKind: { cast: "4 Mb/s" } },
+    remotePlaybackQuality: { ...mockQuality, byKind: { cast: "720p" } },
   });
 });
 
 test("a receiver takes its own quality, and goes back to Chromecast's", async () => {
-  stored({ ...mockQuality, byTarget: { "device-b": "1 Mb/s" } });
+  stored({ ...mockQuality, byTarget: { "device-b": "1080p" } });
   await render(<RemotePlaybackQualitySettings />);
   await act(async () =>
-    fireEvent.press(screen.getByLabelText("Salon / 2 Mb/s")),
+    fireEvent.press(screen.getByLabelText("Salon / 480p")),
   );
   expect(mockUpdateSettings).toHaveBeenLastCalledWith({
     remotePlaybackQuality: {
       ...mockQuality,
-      byTarget: { "device-b": "1 Mb/s", "device-a": "2 Mb/s" },
+      byTarget: { "device-b": "1080p", "device-a": "480p" },
     },
   });
   await act(async () =>
@@ -283,15 +283,15 @@ test("a receiver can be forgotten", async () => {
 test.each([
   [
     "home.settings.remote_quality.chromecast",
-    "4 Mb/s",
+    "720p",
     (quality: RemotePlaybackQuality) =>
-      setKindQuality(quality, "cast", "4 Mb/s"),
+      setKindQuality(quality, "cast", "720p"),
   ],
   [
     "Salon",
-    "2 Mb/s",
+    "480p",
     (quality: RemotePlaybackQuality) =>
-      setTargetQuality(quality, "device-a", "2 Mb/s"),
+      setTargetQuality(quality, "device-a", "480p"),
   ],
   [
     "Salon",

@@ -101,7 +101,7 @@ describe("stepping down", () => {
     });
     auto.state(7_000, true, true);
 
-    expect(auto.check(9_100)).toEqual({ kind: "stepDown", cap: 4 * MB });
+    expect(auto.check(9_100)).toEqual({ kind: "stepDown", cap: 2.5 * MB });
   });
 
   test("follow the caps when the cache held, as the link is not what stalled", () => {
@@ -110,7 +110,7 @@ describe("stepping down", () => {
     ticks(auto, 7_000, [9, 9, 9, 9, 9, 9]);
     auto.state(12_500, true, true);
 
-    expect(auto.check(14_600)).toEqual({ kind: "stepDown", cap: 4 * MB });
+    expect(auto.check(14_600)).toEqual({ kind: "stepDown", cap: 2.5 * MB });
   });
 
   test("count nothing during the grace that follows a start", () => {

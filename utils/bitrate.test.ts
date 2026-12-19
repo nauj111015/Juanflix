@@ -17,16 +17,13 @@ import {
   withDefaultBitrate,
 } from "./bitrate";
 
-const EIGHT_MBPS = { key: "8 Mb/s", value: 8_000_000 };
+const EIGHT_MBPS = { key: "1080p", value: 8_000_000 };
 
 const CAPS = [
   "Max",
-  "8 Mb/s",
-  "4 Mb/s",
-  "2 Mb/s",
-  "1 Mb/s",
-  "500 Kb/s",
-  "250 Kb/s",
+  "1080p",
+  "720p",
+  "480p",
 ];
 
 describe("the qualities", () => {
@@ -97,7 +94,7 @@ describe("a playback that names no quality", () => {
   test("leaves a quality that is named as it is", () => {
     expect(withDefaultBitrate("max", AUTO_BITRATE)).toBe("max");
     expect(withDefaultBitrate("auto", MAX_BITRATE)).toBe("auto");
-    expect(withDefaultBitrate(4_000_000, AUTO_BITRATE)).toBe(4_000_000);
+    expect(withDefaultBitrate(2_500_000, AUTO_BITRATE)).toBe(2_500_000);
   });
 
   // The players' quality menus read the route: one that names no quality
@@ -106,7 +103,7 @@ describe("a playback that names no quality", () => {
     const options = playerQualityOptions(
       ((key: string) => key) as never,
       undefined,
-      { key: "4 Mb/s", value: 4_000_000 },
+      { key: "720p", value: 2_500_000 },
       { Type: "TvChannel" },
     );
 
@@ -145,8 +142,8 @@ describe("bitrateLabel", () => {
   });
 
   test("names the other qualities by their key", () => {
-    expect(bitrateLabel(t, MAX_BITRATE)).toBe("Max");
-    expect(bitrateLabel(t, EIGHT_MBPS)).toBe("8 Mb/s");
+    expect(bitrateLabel(t, MAX_BITRATE)).toBe("translated:juanflix.quality_max");
+    expect(bitrateLabel(t, EIGHT_MBPS)).toBe("1080p");
   });
 });
 
@@ -163,7 +160,7 @@ describe("liveTvBitrateRequest", () => {
   });
 
   test("keeps a bitrate picked by hand for live television", () => {
-    expect(liveTvBitrateRequest(channel, 4_000_000)).toBe(4_000_000);
+    expect(liveTvBitrateRequest(channel, 2_500_000)).toBe(2_500_000);
   });
 
   test("leaves anything but live television as it is", () => {

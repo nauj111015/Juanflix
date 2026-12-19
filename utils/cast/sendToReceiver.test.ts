@@ -100,7 +100,7 @@ beforeEach(() => {
     effectiveSettingsAtom as never,
     {
       remotePlaybackQuality: {
-        byKind: { cast: "4 Mb/s" },
+        byKind: { cast: "720p" },
         byTarget: {},
         known: [],
       },
@@ -142,7 +142,7 @@ const withQuality = (
 test("uses the receiver's quality", async () => {
   await sendToReceiver(deps, play, livingRoom, () => false);
 
-  expect(await sentBitrate()).toBe(4_000_000);
+  expect(await sentBitrate()).toBe(2_500_000);
   expect(mockDetectBitrate).not.toHaveBeenCalled();
 });
 
@@ -154,13 +154,13 @@ test("uses the quality of the receiver the session is on, not the one the press 
     device: { deviceId: "device-b", modelName: null },
   } as never;
   withQuality(
-    { cast: "4 Mb/s" },
-    { "device-a": "8 Mb/s", "device-b": "2 Mb/s" },
+    { cast: "720p" },
+    { "device-a": "1080p", "device-b": "480p" },
   );
 
   await sendToReceiver(deps, play, livingRoom, () => false);
 
-  expect(await sentBitrate()).toBe(2_000_000);
+  expect(await sentBitrate()).toBe(950_000);
 });
 
 // Rule of 30/10: Auto is the cast's default. The receiver knows no Auto: it is handed what the link measured.
@@ -174,7 +174,7 @@ describe("Auto on the receiver", () => {
   });
 
   test("is measured when picked for the receiver", async () => {
-    withQuality({ cast: "4 Mb/s" }, { "device-a": "Auto" });
+    withQuality({ cast: "720p" }, { "device-a": "Auto" });
     await sendToReceiver(deps, play, livingRoom, () => false);
 
     expect(await sentBitrate()).toBe(12_000_000);
@@ -244,7 +244,7 @@ describe("Auto on a Chromecast stick", () => {
 
   // A quality picked by hand passes the ceiling.
   test("keeps a bitrate above the ceiling picked for the receiver", async () => {
-    withQuality({}, { "device-a": "8 Mb/s" });
+    withQuality({}, { "device-a": "1080p" });
     onModel("Chromecast");
     await sendToReceiver(deps, play, livingRoom, () => false);
 
@@ -296,7 +296,7 @@ describe("live TV on the receiver", () => {
   });
 
   test("keeps a bitrate picked by hand", async () => {
-    withQuality({ cast: "8 Mb/s" });
+    withQuality({ cast: "1080p" });
     await sendToReceiver(deps, channel, livingRoom, () => false);
 
     expect(await sentBitrate()).toBe(8_000_000);

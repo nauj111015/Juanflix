@@ -775,6 +775,23 @@ describe("loading the settings", () => {
     });
   });
 
+  // JuanFlix named the caps by bitrate before naming them by resolution.
+  test("moves a quality stored by bitrate to its resolution", async () => {
+    storage.set(
+      SETTINGS_KEY,
+      JSON.stringify({
+        defaultBitrate: { key: "4 Mb/s", value: 4_000_000 },
+        juanflixLandscapeDefault: true,
+      }),
+    );
+
+    await renderHook(() => useSettings());
+
+    expect(
+      JSON.parse(storage.getString(SETTINGS_KEY) ?? "{}").defaultBitrate,
+    ).toEqual({ key: "1080p", value: 8_000_000 });
+  });
+
   // An earlier build seeded the plugin's keys into the settings, which belong
   // to the device, and every account signed in after found them there.
   test("drops a key the plugin seeded and keeps one the user typed", async () => {
@@ -805,8 +822,8 @@ describe("loading the settings", () => {
       SETTINGS_KEY,
       JSON.stringify({
         remotePlaybackQuality: {
-          byKind: { cast: { key: "8 Mb/s" } },
-          byTarget: { "device-a": "4 Mb/s", "device-b": 8 },
+          byKind: { cast: { key: "1080p" } },
+          byTarget: { "device-a": "720p", "device-b": 8 },
           known: [{ id: "device-a", name: "Living room", kind: "cast" }],
         },
       }),
@@ -816,7 +833,7 @@ describe("loading the settings", () => {
 
     const expected = {
       byKind: {},
-      byTarget: { "device-a": "4 Mb/s" },
+      byTarget: { "device-a": "720p" },
       known: [{ id: "device-a", name: "Living room", kind: "cast" }],
     };
     expect(store.get(settingsAtom)?.remotePlaybackQuality).toEqual(expected);
@@ -899,7 +916,7 @@ describe("the default quality", () => {
     } as unknown as PluginLockableSettings);
 
     expect(effectiveQuality()).toEqual(
-      expect.objectContaining({ key: "8 Mb/s", value: 8_000_000 }),
+      expect.objectContaining({ key: "1080p", value: 8_000_000 }),
     );
   });
 
@@ -951,14 +968,14 @@ describe("a remote quality the admin locked", () => {
     store.set(pluginSettingsAtom, {
       remotePlaybackQuality: {
         locked: true,
-        value: { byKind: { cast: "4 Mb/s" } },
+        value: { byKind: { cast: "720p" } },
       },
     } as never);
 
     const quality = store.get(effectiveSettingsAtom).remotePlaybackQuality;
 
     expect(quality).toEqual({
-      byKind: { cast: "4 Mb/s" },
+      byKind: { cast: "720p" },
       byTarget: {},
       known: [],
     });
@@ -975,8 +992,8 @@ describe("a remote quality the admin locked", () => {
   test.each([
     [
       "some subfields",
-      { byKind: { cast: "4 Mb/s" }, byTarget: null, known: null },
-      { byKind: { cast: "4 Mb/s" }, byTarget: {}, known: [] },
+      { byKind: { cast: "720p" }, byTarget: null, known: null },
+      { byKind: { cast: "720p" }, byTarget: {}, known: [] },
     ],
     [
       "all subfields",
@@ -985,7 +1002,7 @@ describe("a remote quality the admin locked", () => {
     ],
     [
       "wrong-typed subfields",
-      { byKind: ["cast"], byTarget: "4 Mb/s", known: { cast: "4 Mb/s" } },
+      { byKind: ["cast"], byTarget: "720p", known: { cast: "720p" } },
       { byKind: {}, byTarget: {}, known: [] },
     ],
     // The settings page shows a quality it does not offer by its key: a value
@@ -993,11 +1010,11 @@ describe("a remote quality the admin locked", () => {
     [
       "entries of byKind and byTarget",
       {
-        byKind: { cast: { key: "8 Mb/s", value: 8_000_000 } },
-        byTarget: { "device-a": "4 Mb/s", "device-b": 4_000_000 },
+        byKind: { cast: { key: "1080p", value: 8_000_000 } },
+        byTarget: { "device-a": "720p", "device-b": 2_500_000 },
         known: [],
       },
-      { byKind: {}, byTarget: { "device-a": "4 Mb/s" }, known: [] },
+      { byKind: {}, byTarget: { "device-a": "720p" }, known: [] },
     ],
     // The settings page reads every entry's id and shows its name: one null, or
     // a name React cannot render, hid the whole section.
@@ -1043,7 +1060,7 @@ describe("a remote quality that is not an object at all", () => {
   // bitrate read. Locked, it is replaced by no quality at all.
   test.each([
     ["an array", []],
-    ["a string", "4 Mb/s"],
+    ["a string", "720p"],
     ["null", null],
   ])(
     "locked %s coerces to no quality instead of throwing",
@@ -1076,12 +1093,12 @@ describe("a remote quality that is not an object at all", () => {
   // the receiver qualities the user chose, which the junk would overwrite.
   test.each([
     ["an array", []],
-    ["a string", "4 Mb/s"],
+    ["a string", "720p"],
     ["null", null],
   ])("unlocked %s leaves the user's own receivers alone", async (_l, junk) => {
     const userQuality = {
       byKind: {},
-      byTarget: { "device-a": "8 Mb/s" },
+      byTarget: { "device-a": "1080p" },
       known: [{ id: "device-a", name: "Living room", kind: "cast" as const }],
     };
     const migrated = await fetchPluginSettings({

@@ -25,10 +25,10 @@ const bedroom: RemoteTarget = { ...salon, id: "device-b", name: "Bedroom" };
 test("aKnownTargetOverridesItsKind", () => {
   const quality = {
     ...NO_REMOTE_QUALITY,
-    byKind: { cast: "8 Mb/s" },
-    byTarget: { "device-a": "2 Mb/s" },
+    byKind: { cast: "1080p" },
+    byTarget: { "device-a": "480p" },
   };
-  expect(bitrateRequestFor(salon, quality)).toBe(2_000_000);
+  expect(bitrateRequestFor(salon, quality)).toBe(950_000);
   expect(bitrateRequestFor(bedroom, quality)).toBe(8_000_000);
 });
 
@@ -36,9 +36,9 @@ test("theKindAppliesToAnUnknownTarget", () => {
   expect(
     bitrateRequestFor(salon, {
       ...NO_REMOTE_QUALITY,
-      byKind: { cast: "4 Mb/s" },
+      byKind: { cast: "720p" },
     }),
-  ).toBe(4_000_000);
+  ).toBe(2_500_000);
 });
 
 // Auto is the cast's default (rule of 30/10): what the link to the server measures.
@@ -68,7 +68,7 @@ test("maxMeansNoCap", () => {
   expect(
     bitrateRequestFor(salon, {
       ...NO_REMOTE_QUALITY,
-      byKind: { cast: "4 Mb/s" },
+      byKind: { cast: "720p" },
       byTarget: { "device-a": "Max" },
     }),
   ).toBe("max");
@@ -96,7 +96,7 @@ test("theKnownTargetsStayCapped", () => {
       id: `device-${index}`,
       name: `Receiver ${index}`,
     });
-    if (index === 0) quality = setTargetQuality(quality, "device-0", "1 Mb/s");
+    if (index === 0) quality = setTargetQuality(quality, "device-0", "480p");
   }
   expect(quality.known).toHaveLength(REMOTE_QUALITY_KNOWN_TARGETS_MAX);
   // The oldest leaves the list, its quality with it.
@@ -108,9 +108,9 @@ test("a target's own quality can go back to its kind's", () => {
   const set = setTargetQuality(
     rememberTarget(NO_REMOTE_QUALITY, salon),
     "device-a",
-    "2 Mb/s",
+    "480p",
   );
-  expect(set.byTarget).toEqual({ "device-a": "2 Mb/s" });
+  expect(set.byTarget).toEqual({ "device-a": "480p" });
   expect(setTargetQuality(set, "device-a", undefined).byTarget).toEqual({});
 });
 
@@ -118,7 +118,7 @@ test("a forgotten target leaves the list with its quality", () => {
   const quality = setTargetQuality(
     rememberTarget(rememberTarget(NO_REMOTE_QUALITY, salon), bedroom),
     "device-a",
-    "2 Mb/s",
+    "480p",
   );
   const forgotten = forgetTarget(quality, "device-a");
   expect(forgotten.known.map((known) => known.id)).toEqual(["device-b"]);
@@ -126,8 +126,8 @@ test("a forgotten target leaves the list with its quality", () => {
 });
 
 test("the kind's quality is set by key", () => {
-  expect(setKindQuality(NO_REMOTE_QUALITY, "cast", "4 Mb/s").byKind).toEqual({
-    cast: "4 Mb/s",
+  expect(setKindQuality(NO_REMOTE_QUALITY, "cast", "720p").byKind).toEqual({
+    cast: "720p",
   });
 });
 

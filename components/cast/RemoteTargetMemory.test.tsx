@@ -112,16 +112,16 @@ test("a connection seen before the settings load waits for them", async () => {
   const bedroom = { id: "device-b", name: "Bedroom", kind: "cast" };
   await act(async () =>
     stored({
-      byKind: { cast: "4 Mb/s" },
-      byTarget: { "device-b": "2 Mb/s" },
+      byKind: { cast: "720p" },
+      byTarget: { "device-b": "480p" },
       known: [bedroom],
     }),
   );
   expect(beforeTheLoad).toBe(0);
   expect(mockUpdateSettings).toHaveBeenCalledWith({
     remotePlaybackQuality: {
-      byKind: { cast: "4 Mb/s" },
-      byTarget: { "device-b": "2 Mb/s" },
+      byKind: { cast: "720p" },
+      byTarget: { "device-b": "480p" },
       known: [{ id: "device-a", name: "Salon", kind: "cast" }, bedroom],
     },
   });

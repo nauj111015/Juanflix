@@ -143,5 +143,9 @@ export const toDownloadBitrate = (bitrate: Bitrate): Bitrate =>
   isAutoBitrate(bitrate) ? MAX_BITRATE : bitrate;
 
 /** The other qualities are named by their key, the same in every language. */
-export const bitrateLabel = (t: TFunction, bitrate: Bitrate): string =>
-  isAutoBitrate(bitrate) ? t("item_card.quality_auto") : bitrate.key;
+export const bitrateLabel = (t: TFunction, bitrate: Bitrate): string => {
+  if (isAutoBitrate(bitrate)) return t("item_card.quality_auto");
+  // JuanFlix: Max is the file as it is, 4K when the file is.
+  if (bitrate.key === MAX_BITRATE_KEY) return t("juanflix.quality_max");
+  return bitrate.key;
+};

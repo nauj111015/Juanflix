@@ -27,7 +27,7 @@ import {
   DEFAULT_MUSIC_NORMALIZATION_MODE,
   type MusicNormalizationMode,
 } from "@/constants/Music";
-import type { Bitrate } from "@/constants/Playback";
+import { type Bitrate, LEGACY_BITRATE_KEYS } from "@/constants/Playback";
 import { REDACTED_PLACEHOLDER } from "@/constants/Privacy";
 import {
   DEFAULT_STILL_WATCHING_PRESET,
@@ -964,6 +964,18 @@ const loadSettings = (): Partial<Settings> => {
       ScreenOrientation.OrientationLock.LANDSCAPE;
     juanflix.juanflixLandscapeDefault = true;
     changed = true;
+  }
+
+  // JuanFlix: the caps are named by resolution now; a stored one keeps its
+  // place by bitrate (constants/Playback.ts).
+  const storedBitrate = stored.defaultBitrate as Bitrate | undefined;
+  const renamed = storedBitrate && LEGACY_BITRATE_KEYS[storedBitrate.key];
+  if (renamed) {
+    const match = PLAYBACK_BITRATES.find((b) => b.key === renamed);
+    if (match) {
+      stored.defaultBitrate = match;
+      changed = true;
+    }
   }
 
   // The episode cap became jellyfin-web 12's "Still watching?" presets, and

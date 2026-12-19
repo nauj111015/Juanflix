@@ -235,16 +235,13 @@ describe("DownloadSingleItem", () => {
     await render(<DownloadSingleItem item={MOVIE} />);
 
     const bitrates = screen
-      .getAllByText(/^(Max|\d+ [MK]b\/s)$/)
+      .getAllByText(/^(juanflix\.quality_max|\d+p)$/)
       .map((option) => option.props.children);
     expect(bitrates).toEqual([
-      "Max",
-      "8 Mb/s",
-      "4 Mb/s",
-      "2 Mb/s",
-      "1 Mb/s",
-      "500 Kb/s",
-      "250 Kb/s",
+      "juanflix.quality_max",
+      "1080p",
+      "720p",
+      "480p",
     ]);
   });
 
@@ -852,21 +849,21 @@ describe("the quality of a download", () => {
 
     // The sheet lists its qualities as it renders, as the test above reads them: Auto is none of them.
     const qualities = screen
-      .getAllByText(/^(Auto|item_card\.quality_auto|Max|\d+ [MK]b\/s)$/)
+      .getAllByText(/^(Auto|item_card\.quality_auto|juanflix\.quality_max|\d+p)$/)
       .map((option) => option.props.children);
-    expect(qualities).toContain("Max");
+    expect(qualities).toContain("juanflix.quality_max");
     expect(qualities).not.toContain("Auto");
     expect(qualities).not.toContain("item_card.quality_auto");
   });
 
   test("keeps a fixed default quality", async () => {
-    mockSettings = { defaultBitrate: { key: "4 Mb/s", value: 4_000_000 } };
+    mockSettings = { defaultBitrate: { key: "720p", value: 2_500_000 } };
     await render(<DownloadSingleItem item={MOVIE} />);
 
     await confirmDownload();
 
     expect(getDownloadStreamUrl).toHaveBeenCalledWith(
-      expect.objectContaining({ maxStreamingBitrate: 4_000_000 }),
+      expect.objectContaining({ maxStreamingBitrate: 2_500_000 }),
     );
   });
 });
