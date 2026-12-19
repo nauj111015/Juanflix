@@ -237,12 +237,7 @@ describe("DownloadSingleItem", () => {
     const bitrates = screen
       .getAllByText(/^(juanflix\.quality_max|\d+p)$/)
       .map((option) => option.props.children);
-    expect(bitrates).toEqual([
-      "juanflix.quality_max",
-      "1080p",
-      "720p",
-      "480p",
-    ]);
+    expect(bitrates).toEqual(["juanflix.quality_max", "1080p", "720p", "480p"]);
   });
 
   test("draws the ring of a download in progress filled to its progress", async () => {
@@ -849,7 +844,9 @@ describe("the quality of a download", () => {
 
     // The sheet lists its qualities as it renders, as the test above reads them: Auto is none of them.
     const qualities = screen
-      .getAllByText(/^(Auto|item_card\.quality_auto|juanflix\.quality_max|\d+p)$/)
+      .getAllByText(
+        /^(Auto|item_card\.quality_auto|juanflix\.quality_max|\d+p)$/,
+      )
       .map((option) => option.props.children);
     expect(qualities).toContain("juanflix.quality_max");
     expect(qualities).not.toContain("Auto");

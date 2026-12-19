@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { Text } from "@/components/common/Text";
 import { useScaledTVTypography } from "@/constants/TVTypography";
+import { videoLabel } from "@/utils/juanflix/videoLabel";
 import { scaleSize } from "@/utils/scaleSize";
 
 export interface TVTechnicalDetailsProps {
@@ -49,8 +50,7 @@ export const TVTechnicalDetails: React.FC<TVTechnicalDetailsProps> = React.memo(
                 {t("common.video")}
               </Text>
               <Text style={{ fontSize: typography.body, color: "#FFFFFF" }}>
-                {videoStream.DisplayTitle ||
-                  `${videoStream.Codec?.toUpperCase()} ${videoStream.Width}x${videoStream.Height}`}
+                {videoLabel(videoStream)}
               </Text>
             </View>
           )}

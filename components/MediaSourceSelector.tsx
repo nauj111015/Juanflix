@@ -5,6 +5,7 @@ import type {
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, TouchableOpacity, View } from "react-native";
+import { mediaSourceLabel } from "@/utils/juanflix/videoLabel";
 import { Text } from "./common/Text";
 import { type OptionGroup, PlatformDropdown } from "./PlatformDropdown";
 
@@ -24,20 +25,11 @@ export const MediaSourceSelector: React.FC<Props> = ({
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
 
-  const getDisplayName = useCallback((source: MediaSourceInfo) => {
-    const videoStream = source.MediaStreams?.find((x) => x.Type === "Video");
-    if (videoStream?.DisplayTitle) {
-      return videoStream.DisplayTitle;
-    }
-
-    // Fallback to source name
-    if (source.Name) {
-      return source.Name;
-    }
-
-    // Last resort fallback
-    return `Source ${source.Id}`;
-  }, []);
+  const sourceCount = item.MediaSources?.length ?? 1;
+  const getDisplayName = useCallback(
+    (source: MediaSourceInfo) => mediaSourceLabel(source, sourceCount),
+    [sourceCount],
+  );
 
   const selectedName = useMemo(() => {
     if (!selected) return "";

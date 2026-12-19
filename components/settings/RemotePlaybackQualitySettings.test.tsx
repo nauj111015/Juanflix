@@ -217,7 +217,9 @@ test("Auto leads the qualities and can be picked again", async () => {
   expect(chromecast[0]).toBe(
     "home.settings.remote_quality.chromecast / item_card.quality_auto",
   );
-  expect(chromecast).toContain("home.settings.remote_quality.chromecast / juanflix.quality_max");
+  expect(chromecast).toContain(
+    "home.settings.remote_quality.chromecast / juanflix.quality_max",
+  );
   await act(async () =>
     fireEvent.press(
       screen.getByLabelText(
@@ -245,9 +247,7 @@ test("a quality for Chromecast caps every receiver of that kind", async () => {
 test("a receiver takes its own quality, and goes back to Chromecast's", async () => {
   stored({ ...mockQuality, byTarget: { "device-b": "1080p" } });
   await render(<RemotePlaybackQualitySettings />);
-  await act(async () =>
-    fireEvent.press(screen.getByLabelText("Salon / 480p")),
-  );
+  await act(async () => fireEvent.press(screen.getByLabelText("Salon / 480p")));
   expect(mockUpdateSettings).toHaveBeenLastCalledWith({
     remotePlaybackQuality: {
       ...mockQuality,
@@ -284,8 +284,7 @@ test.each([
   [
     "home.settings.remote_quality.chromecast",
     "720p",
-    (quality: RemotePlaybackQuality) =>
-      setKindQuality(quality, "cast", "720p"),
+    (quality: RemotePlaybackQuality) => setKindQuality(quality, "cast", "720p"),
   ],
   [
     "Salon",

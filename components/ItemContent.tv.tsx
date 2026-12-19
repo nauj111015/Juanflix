@@ -84,6 +84,7 @@ import {
 import { isPlayableItem } from "@/utils/jellyfin/media/isPlayableItem";
 import { getPlayingRunTimeTicks } from "@/utils/jellyfin/mediaSourceVersion";
 import { streamLanguageName } from "@/utils/jellyfin/trackLabel";
+import { mediaSourceLabel } from "@/utils/juanflix/videoLabel";
 import { scaleSize } from "@/utils/scaleSize";
 import { rememberSeriesTrackFromRow } from "@/utils/seriesTrackMemory";
 import { savedSubtitleFiles } from "@/utils/subtitles/savedSubtitles";
@@ -420,11 +421,7 @@ export const ItemContentTV: React.FC<ItemContentTVProps> = React.memo(
     // Media source options for selector
     const mediaSourceOptions: TVOptionItem<MediaSourceInfo>[] = useMemo(() => {
       return mediaSources.map((source) => {
-        const videoStream = source.MediaStreams?.find(
-          (s) => s.Type === "Video",
-        );
-        const displayName =
-          videoStream?.DisplayTitle || source.Name || `Source ${source.Id}`;
+        const displayName = mediaSourceLabel(source, mediaSources.length);
         return {
           label: displayName,
           value: source,
@@ -586,9 +583,8 @@ export const ItemContentTV: React.FC<ItemContentTVProps> = React.memo(
     const selectedMediaSourceLabel = useMemo(() => {
       const source = selectedOptions?.mediaSource;
       if (!source) return t("item_card.video");
-      const videoStream = source.MediaStreams?.find((s) => s.Type === "Video");
-      return videoStream?.DisplayTitle || source.Name || t("item_card.video");
-    }, [selectedOptions?.mediaSource, t]);
+      return mediaSourceLabel(source, mediaSources.length);
+    }, [selectedOptions?.mediaSource, mediaSources.length, t]);
 
     const selectedQualityLabel = useMemo(
       () =>

@@ -20,6 +20,7 @@ import type { ThemeColors } from "@/hooks/useImageColorsReturn";
 import { useSettings } from "@/utils/atoms/settings";
 import { withAlpha } from "@/utils/color";
 import { subtitleForAudio } from "@/utils/juanflix/autoSubtitles";
+import { mediaSourceLabel } from "@/utils/juanflix/videoLabel";
 import { rememberSeriesTrackFromRow } from "@/utils/seriesTrackMemory";
 import { SUBTITLES_OFF } from "@/utils/subtitles/subtitleIndex";
 import { buildAudioMenu, buildSubtitleMenu } from "@/utils/subtitles/trackMenu";
@@ -72,12 +73,11 @@ export const MediaSourceButton: React.FC<Props> = ({
     });
   }, [item, setSelectedOptions]);
 
-  const getMediaSourceDisplayName = useCallback((source: MediaSourceInfo) => {
-    const videoStream = source.MediaStreams?.find((x) => x.Type === "Video");
-    if (source.Name) return source.Name;
-    if (videoStream?.DisplayTitle) return videoStream.DisplayTitle;
-    return `Source ${source.Id}`;
-  }, []);
+  const sourceCount = item?.MediaSources?.length ?? 1;
+  const getMediaSourceDisplayName = useCallback(
+    (source: MediaSourceInfo) => mediaSourceLabel(source, sourceCount),
+    [sourceCount],
+  );
 
   const trackLabel = useCallback(
     (s: MediaStream) => s.DisplayTitle || `${t("common.track")} ${s.Index}`,
