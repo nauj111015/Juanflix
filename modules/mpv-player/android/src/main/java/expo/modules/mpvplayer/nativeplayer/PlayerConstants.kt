@@ -7,7 +7,7 @@ object PlayerConstants {
     val SLEEP_TIMER_PRESET_MINUTES = listOf(15, 30, 45, 60, 90, 120)
     val SPEED_PRESETS = listOf(0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0)
 
-    const val AUTO_HIDE_DELAY_MS = 4000L
+    const val AUTO_HIDE_DELAY_MS = 3000L
     /** A group Unpause closer to the decoder than this plays without seeking. Same value as iOS. */
     const val SYNC_PLAY_UNPAUSE_SEEK_TOLERANCE_SEC = 0.1
     const val MENU_AUTO_HIDE_DELAY_MS = 15000L

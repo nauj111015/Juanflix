@@ -697,7 +697,9 @@ class PlayerViewModel : PlayerEngine.Delegate {
     }
 
     private fun canAutoHide(): Boolean {
-        return isPlaying && !isScrubbing && !isBuffering && !showSyncPlayQueue && !showEpisodeList && !showTechnicalInfo && !showSubtitleSearch && tvMenuRoute.isEmpty() && !showExitConfirmation && errorMessage == null
+        // JuanFlix: a buffering flag the engine never cleared kept the controls up
+        // for the whole film; the spinner has its own layer, so they hide anyway.
+        return isPlaying && !isScrubbing && !showSyncPlayQueue && !showEpisodeList && !showTechnicalInfo && !showSubtitleSearch && tvMenuRoute.isEmpty() && !showExitConfirmation && errorMessage == null
     }
 
     private fun revealUnlockButton() {
