@@ -143,6 +143,8 @@ class SubtitleStyleRecord : Record {
     @Field var scale: Double? = null
     @Field var renderScaleMultiplier: Double = 1.0
     @Field var scaleLocked: Boolean = false
+    /** JuanFlix: no subtitle sync rows in the menus. */
+    @Field var syncHidden: Boolean = false
     @Field var marginY: Int? = null
     @Field var alignX: String? = null
     @Field var alignY: String? = null

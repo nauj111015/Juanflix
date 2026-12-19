@@ -250,6 +250,7 @@ class PlayerViewModel : PlayerEngine.Delegate {
     var subtitleScale by mutableDoubleStateOf(1.0)
         private set
     var subtitleScaleLocked by mutableStateOf(false)
+    var subtitleSyncHidden by mutableStateOf(false)
         private set
     var subtitlesAtTop by mutableStateOf(false)
         private set
@@ -525,6 +526,7 @@ class PlayerViewModel : PlayerEngine.Delegate {
         subtitleScale = config.subtitleStyle?.scale ?: 1.0
         subtitleScaleMultiplier = config.subtitleStyle?.renderScaleMultiplier ?: 1.0
         subtitleScaleLocked = config.subtitleStyle?.scaleLocked ?: false
+        subtitleSyncHidden = config.subtitleStyle?.syncHidden ?: false
         subtitlesAtTop = config.subtitleStyle?.alignY == "top"
         subtitleMarginY = config.subtitleStyle?.marginY
         // The engine skips a load of the stream it plays (an audio or subtitle change), so the

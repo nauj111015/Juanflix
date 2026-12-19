@@ -343,7 +343,7 @@ private fun SubtitlesRootMenu(viewModel: PlayerViewModel) {
 
         // Subtitle delay is an mpv-only engine call — hidden on the Media3
         // engine, where there is no equivalent.
-        if (viewModel.isMpvEngine) {
+        if (viewModel.isMpvEngine && !viewModel.subtitleSyncHidden) {
             item {
                 TvSubmenuRow(
                     label = viewModel.str("subtitleSync", "Subtitle sync"),

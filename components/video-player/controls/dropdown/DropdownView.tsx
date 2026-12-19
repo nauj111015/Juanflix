@@ -5,6 +5,7 @@ import {
   BottomSheetModal,
 } from "@gorhom/bottom-sheet";
 import { useLocalSearchParams } from "expo-router";
+import { useAtomValue } from "jotai";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -27,6 +28,7 @@ import {
 import { PLAYBACK_SPEEDS } from "@/components/PlaybackSpeedSelector";
 import useRouter from "@/hooks/useAppRouter";
 import { useOfflineMode } from "@/providers/OfflineModeProvider";
+import { userAtom } from "@/utils/atoms/api";
 import { useSettings } from "@/utils/atoms/settings";
 import { playerQualityOptions } from "@/utils/bitrate";
 import { resolveRouteTrackIndexes } from "@/utils/directPlayer/routeTrackIndexes";
@@ -234,6 +236,9 @@ const DropdownView = ({
   const router = useRouter();
   const isOffline = useOfflineMode();
   const { t } = useTranslation();
+  // JuanFlix: the subtitle size and sync are for the admin.
+  const subtitleTools =
+    useAtomValue(userAtom)?.Policy?.IsAdministrator === true;
 
   const { subtitleIndex, audioIndex, bitrateValue, playbackPosition } =
     useLocalSearchParams<{
@@ -346,22 +351,23 @@ const DropdownView = ({
     }
 
     // Subtitle Scale Section
-    groups.push({
-      title: t("player.menu.subtitle_scale"),
-      options: [
-        {
-          type: "action" as const,
-          label:
-            Platform.OS === "android"
-              ? `${settings.subtitleSize.toFixed(1)}×`
-              : `${t("player.menu.subtitle_scale")}: ${settings.subtitleSize.toFixed(1)}×`,
-          disabled: pluginSettings?.subtitleSize?.locked,
-          onPress: openSubtitleScale,
-        },
-      ],
-    });
+    if (subtitleTools)
+      groups.push({
+        title: t("player.menu.subtitle_scale"),
+        options: [
+          {
+            type: "action" as const,
+            label:
+              Platform.OS === "android"
+                ? `${settings.subtitleSize.toFixed(1)}×`
+                : `${t("player.menu.subtitle_scale")}: ${settings.subtitleSize.toFixed(1)}×`,
+            disabled: pluginSettings?.subtitleSize?.locked,
+            onPress: openSubtitleScale,
+          },
+        ],
+      });
 
-    if (onSubtitleDelayChange) {
+    if (subtitleTools && onSubtitleDelayChange) {
       groups.push({
         title: t("player.subtitle_sync"),
         options: SUBTITLE_SYNC_OFFSETS.map((seconds) => ({
@@ -431,6 +437,7 @@ const DropdownView = ({
     selected.audioIndex,
     settings.subtitleSize,
     pluginSettings?.subtitleSize?.locked,
+    subtitleTools,
     openSubtitleScale,
     playbackSpeed,
     setPlaybackSpeed,

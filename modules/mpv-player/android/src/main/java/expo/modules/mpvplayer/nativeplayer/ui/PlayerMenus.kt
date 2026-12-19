@@ -287,7 +287,7 @@ fun SubtitleMenu(
                 HorizontalDivider()
             }
 
-            if (viewModel.capabilities.decoderSettings) {
+            if (viewModel.capabilities.decoderSettings && !viewModel.subtitleSyncHidden) {
                 // Subtitle Sync
                 Text(
                     text = viewModel.strings.get("subtitleSync", "Subtitle Sync"),

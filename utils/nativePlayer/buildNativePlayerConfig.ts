@@ -435,6 +435,8 @@ export async function buildNativePlayerConfig(params: {
   userId: string | undefined;
   settings: Settings;
   subtitleSizeLocked?: boolean;
+  /** JuanFlix: no subtitle size or sync in the player's menus. */
+  subtitleToolsHidden?: boolean;
   req: PlayRequest;
   getDownloadedItemById: (id: string) => DownloadedItem | undefined;
   strings: NativePlayerStrings;
@@ -725,12 +727,15 @@ export async function buildNativePlayerConfig(params: {
     }),
     subtitleStyle: {
       ...buildSubtitleStyle(settings, {
-        scaleLocked: params.subtitleSizeLocked === true,
+        scaleLocked:
+          params.subtitleSizeLocked === true ||
+          params.subtitleToolsHidden === true,
         marginY:
           settings.subtitleMarginY === undefined
             ? undefined
             : getEffectiveSubtitleMarginY(settings.subtitleMarginY),
       }),
+      syncHidden: params.subtitleToolsHidden === true,
       renderScaleMultiplier:
         Platform.OS === "android"
           ? // Per-ENGINE calibration — the same value getEffectiveSubtitleScale

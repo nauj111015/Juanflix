@@ -1,6 +1,8 @@
 import { act, render } from "@testing-library/react-native";
+import { getDefaultStore } from "jotai";
 import type { OptionGroup } from "@/components/PlatformDropdown";
 import { router } from "@/test-utils/expoRouter";
+import { userAtom } from "@/utils/atoms/api";
 import DropdownView from "./DropdownView";
 
 let mockParams: Record<string, string> = {};
@@ -71,6 +73,20 @@ const checked = (title: string) =>
 beforeEach(() => {
   mockGroups = [];
   mockSubtitleDelay = 0;
+  // JuanFlix shows the subtitle size and sync to the admin only.
+  getDefaultStore().set(userAtom, {
+    Policy: { IsAdministrator: true },
+  } as never);
+});
+
+test("JuanFlix: hides the subtitle size and sync from other users", async () => {
+  getDefaultStore().set(userAtom, {
+    Policy: { IsAdministrator: false },
+  } as never);
+  await render(<DropdownView />);
+  const titles = mockGroups.map((g) => g.title);
+  expect(titles).not.toContain("player.menu.subtitle_scale");
+  expect(titles).not.toContain("player.subtitle_sync");
 });
 
 // A download opens with blank track params, so the menu checked no audio row

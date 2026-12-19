@@ -1375,6 +1375,9 @@ const NativePlayerProviderInner: React.FC<{
         settings: currentSettings,
         subtitleSizeLocked:
           pluginSettingsRef.current?.subtitleSize?.locked === true,
+        // JuanFlix: the subtitle size and sync are for the admin; everyone
+        // else gets subtitles that just play.
+        subtitleToolsHidden: userRef.current?.Policy?.IsAdministrator !== true,
         req: serverReq,
         getDownloadedItemById: downloadUtils.getDownloadedItemById,
         strings: buildNativePlayerStrings(t),

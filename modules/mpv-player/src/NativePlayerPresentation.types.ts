@@ -188,6 +188,8 @@ export type NativePlayerSubtitleStyle = {
   /** Platform calibration applied natively before surface compensation. */
   renderScaleMultiplier?: number;
   scaleLocked?: boolean;
+  /** JuanFlix: no subtitle sync rows in the menus. */
+  syncHidden?: boolean;
   marginY?: number;
   alignX?: "left" | "center" | "right";
   alignY?: "top" | "center" | "bottom";
