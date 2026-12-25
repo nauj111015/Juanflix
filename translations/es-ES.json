@@ -1509,6 +1509,7 @@
     "update_later": "Ahora no",
     "update_downloading": "Descargando… {{percent}}%",
     "update_failed": "No se pudo descargar la actualización. Inténtalo más tarde.",
-    "quality_max": "4K · Original"
+    "quality_max": "4K · Original",
+    "trailer_close": "Cerrar tráiler"
   }
 }

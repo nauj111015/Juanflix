@@ -1734,6 +1734,7 @@
     "update_later": "Not now",
     "update_downloading": "Downloading… {{percent}}%",
     "update_failed": "The update could not be downloaded. Try again later.",
-    "quality_max": "4K · Original"
+    "quality_max": "4K · Original",
+    "trailer_close": "Close trailer"
   }
 }

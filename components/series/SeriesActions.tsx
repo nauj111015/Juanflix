@@ -1,5 +1,5 @@
 import type { BaseItemDto } from "@jellyfin/sdk/lib/generated-client";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Alert,
@@ -9,6 +9,8 @@ import {
   type ViewProps,
 } from "react-native";
 import { HeaderIcon } from "@/components/common/HeaderIcon";
+import { TrailerPlayer } from "@/components/juanflix/TrailerPlayer";
+import { youtubeId } from "@/utils/juanflix/youtube";
 import type { MovieDetails, TvDetails } from "@/utils/seerr/types";
 
 interface Props extends ViewProps {
@@ -17,6 +19,7 @@ interface Props extends ViewProps {
 
 export const ItemActions = ({ item, ...props }: Props) => {
   const { t } = useTranslation();
+  const [playing, setPlaying] = useState<string | null>(null);
   const trailerLink = useMemo(() => {
     if ("RemoteTrailers" in item && item.RemoteTrailers?.[0]?.Url) {
       return item.RemoteTrailers[0].Url;
@@ -35,6 +38,13 @@ export const ItemActions = ({ item, ...props }: Props) => {
       return;
     }
 
+    // JuanFlix: a YouTube trailer plays in the app; anything else still opens outside.
+    const id = youtubeId(trailerLink);
+    if (id) {
+      setPlaying(id);
+      return;
+    }
+
     try {
       await Linking.openURL(trailerLink);
     } catch (err) {
@@ -49,6 +59,7 @@ export const ItemActions = ({ item, ...props }: Props) => {
           <HeaderIcon name='trailer' />
         </TouchableOpacity>
       )}
+      <TrailerPlayer videoId={playing} onClose={() => setPlaying(null)} />
     </View>
   );
 };
