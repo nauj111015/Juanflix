@@ -2,6 +2,7 @@ import type { Api, Jellyfin } from "@jellyfin/sdk";
 import type { AuthenticationResult } from "@jellyfin/sdk/lib/generated-client/models";
 import axios, { type InternalAxiosRequestConfig } from "axios";
 import { getJellyfinHeaders, isUrlForBaseUrl } from "@/utils/customHeaders";
+import { cleanStreamTitles } from "@/utils/juanflix/cleanStreamTitles";
 import { ACCEPT_LANGUAGE_HEADER, getAcceptLanguage } from "./acceptLanguage";
 
 /**
@@ -94,6 +95,13 @@ export function createApiWithCustomHeaders(
       config.headers.set(key, value);
     }
     return config;
+  });
+
+  // JuanFlix: track titles lose the release site's address once, here.
+  api.axiosInstance.interceptors.response.use((response) => {
+    if (isForServer(response.config, serverUrl))
+      cleanStreamTitles(response.data);
+    return response;
   });
 
   return api;
