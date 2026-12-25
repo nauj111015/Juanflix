@@ -467,6 +467,8 @@ export type Settings = {
   streamyStatsSeriesRecommendations?: boolean;
   streamyStatsPromotedWatchlists?: boolean;
   downloadQuality?: DownloadOption;
+  /** JuanFlix: delete a download once it has been watched to the end. */
+  deleteWatchedDownloads?: boolean;
   /** iOS only: show a Lock Screen / Dynamic Island Live Activity while a download runs. */
   showDownloadLiveActivity: boolean;
   defaultBitrate?: Bitrate;
@@ -697,6 +699,7 @@ export const defaultValues: Settings = {
   streamyStatsSeriesRecommendations: false,
   streamyStatsPromotedWatchlists: false,
   downloadQuality: DownloadOptions[0],
+  deleteWatchedDownloads: false,
   showDownloadLiveActivity: true,
   defaultBitrate: AUTO_BITRATE,
   remotePlaybackQuality: NO_REMOTE_QUALITY,

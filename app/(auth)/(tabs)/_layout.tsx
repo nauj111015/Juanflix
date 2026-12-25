@@ -38,6 +38,11 @@ const ProfilePicker = Platform.isTV
 const UpdatePrompt = Platform.isTV
   ? require("@/components/juanflix/TVUpdateCheck").TVUpdateCheck
   : require("@/components/juanflix/UpdatePrompt").UpdatePrompt;
+// Downloads are a phone feature.
+const WatchedDownloadsCleaner = Platform.isTV
+  ? () => null
+  : require("@/components/juanflix/WatchedDownloadsCleaner")
+      .WatchedDownloadsCleaner;
 
 // Catches a crash in this layout or a nested one before it reaches the root
 // boundary. The fallback replaces the whole navigator, tab bar included, and
@@ -239,6 +244,7 @@ function NativeTabsLayout() {
       {/* Last, so it covers the tab bar too. */}
       <ProfilePicker />
       <UpdatePrompt />
+      <WatchedDownloadsCleaner />
     </View>
   );
 }

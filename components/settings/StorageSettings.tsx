@@ -2,17 +2,20 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Platform, View } from "react-native";
 import { toast } from "sonner-native";
+import { SettingSwitch } from "@/components/common/SettingSwitch";
 import { Text } from "@/components/common/Text";
 import { Colors } from "@/constants/Colors";
 import { useConfirmDelete } from "@/hooks/useConfirmDelete";
 import { useHaptic } from "@/hooks/useHaptic";
 import { useDownload } from "@/providers/DownloadProvider";
+import { useSettings } from "@/utils/atoms/settings";
 import { ListGroup } from "../list/ListGroup";
 import { ListItem } from "../list/ListItem";
 
 export const StorageSettings = () => {
   const { deleteAllFiles, appSizeUsage } = useDownload();
   const { t } = useTranslation();
+  const { settings, updateSettings } = useSettings();
   const queryClient = useQueryClient();
   const confirmDelete = useConfirmDelete();
   const successHapticFeedback = useHaptic("success");
@@ -120,6 +123,17 @@ export const StorageSettings = () => {
       </View>
       {!Platform.isTV && (
         <ListGroup className='mt-4'>
+          <ListItem
+            title={t("juanflix.delete_watched_downloads")}
+            subtitle={t("juanflix.delete_watched_downloads_hint")}
+          >
+            <SettingSwitch
+              value={settings?.deleteWatchedDownloads === true}
+              onValueChange={(value) =>
+                updateSettings({ deleteWatchedDownloads: value })
+              }
+            />
+          </ListItem>
           <ListItem
             textColor='red'
             onPress={onDeleteClicked}

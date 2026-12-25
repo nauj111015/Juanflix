@@ -42,3 +42,12 @@ export const TV_UPDATE_CHECK_DELAY_MS = 5000;
  * app also checks again when it comes back to the front and on this timer.
  */
 export const UPDATE_RECHECK_INTERVAL_MS = 3 * 60 * 60 * 1000;
+
+/**
+ * A download watched to the end is deleted this long after it was last
+ * played, so the credits and the next-episode countdown still play from it.
+ */
+export const WATCHED_DOWNLOAD_GRACE_MS = 10 * 60 * 1000;
+
+/** MMKV key: downloads seen unwatched, the only ones the cleaner may delete. */
+export const UNWATCHED_DOWNLOADS_KEY = "juanflix.unwatchedDownloads";
