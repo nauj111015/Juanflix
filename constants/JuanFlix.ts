@@ -36,3 +36,9 @@ export const JUANFLIX_RELEASES_API =
  * lose its focus to the screen under it.
  */
 export const TV_UPDATE_CHECK_DELAY_MS = 5000;
+
+/**
+ * At most one release check this often. A TV box is never closed, so the
+ * app also checks again when it comes back to the front and on this timer.
+ */
+export const UPDATE_RECHECK_INTERVAL_MS = 3 * 60 * 60 * 1000;

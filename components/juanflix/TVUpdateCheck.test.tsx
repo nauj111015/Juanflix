@@ -23,7 +23,7 @@ jest.mock("@/modules/apk-updater", () => ({
 }));
 
 const mockFetchNewer = jest.fn();
-jest.mock("./UpdatePrompt", () => ({
+jest.mock("@/utils/juanflix/releases", () => ({
   fetchNewerRelease: () => mockFetchNewer(),
 }));
 
