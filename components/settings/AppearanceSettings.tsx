@@ -113,6 +113,12 @@ export const AppearanceSettings: React.FC = () => {
             }
           />
         </ListItem>
+        <ListItem title={t("juanflix.startup_sound")}>
+          <SettingSwitch
+            value={settings.startupSound !== false}
+            onValueChange={(value) => updateSettings({ startupSound: value })}
+          />
+        </ListItem>
         {Platform.OS === "ios" && !Platform.isTV && (
           <ListItem
             title={t("home.settings.appearance.download_live_activity")}

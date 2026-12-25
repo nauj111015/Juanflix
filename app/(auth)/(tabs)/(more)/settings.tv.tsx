@@ -905,6 +905,13 @@ export default function SettingsTV() {
             }
           />
 
+          {/* JuanFlix: the sound as the app opens */}
+          <TVSettingsToggle
+            label={t("juanflix.startup_sound")}
+            value={settings.startupSound !== false}
+            onToggle={(value) => updateSettings({ startupSound: value })}
+          />
+
           {/* Video Player Section */}
           <TVSectionHeader title={t("home.settings.video_player.title")} />
 

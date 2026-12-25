@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, View } from "react-native";
 import { SystemBars } from "react-native-edge-to-edge";
+import { StartupSound } from "@/components/juanflix/StartupSound";
 import { RouteErrorBoundary } from "@/components/RouteErrorBoundary";
 import { TabsIndexGate } from "@/components/TabsIndexGate";
 import type { TVNavBarTab } from "@/components/tv/TVNavBar";
@@ -245,6 +246,7 @@ function NativeTabsLayout() {
       <ProfilePicker />
       <UpdatePrompt />
       <WatchedDownloadsCleaner />
+      <StartupSound />
     </View>
   );
 }

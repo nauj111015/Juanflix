@@ -1737,6 +1737,7 @@
     "quality_max": "4K · Original",
     "trailer_close": "Close trailer",
     "delete_watched_downloads": "Delete watched downloads",
-    "delete_watched_downloads_hint": "A download watched to the end is deleted to free space."
+    "delete_watched_downloads_hint": "A download watched to the end is deleted to free space.",
+    "startup_sound": "Sound when opening JuanFlix"
   }
 }

@@ -51,3 +51,6 @@ export const WATCHED_DOWNLOAD_GRACE_MS = 10 * 60 * 1000;
 
 /** MMKV key: downloads seen unwatched, the only ones the cleaner may delete. */
 export const UNWATCHED_DOWNLOADS_KEY = "juanflix.unwatchedDownloads";
+
+/** The startup sound lasts under 3 s; its player is released after this. */
+export const STARTUP_SOUND_RELEASE_MS = 4000;

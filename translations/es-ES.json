@@ -1512,6 +1512,7 @@
     "quality_max": "4K · Original",
     "trailer_close": "Cerrar tráiler",
     "delete_watched_downloads": "Borrar descargas vistas",
-    "delete_watched_downloads_hint": "Una descarga vista hasta el final se borra para liberar espacio."
+    "delete_watched_downloads_hint": "Una descarga vista hasta el final se borra para liberar espacio.",
+    "startup_sound": "Sonido al abrir JuanFlix"
   }
 }
