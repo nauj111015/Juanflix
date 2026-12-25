@@ -19,7 +19,7 @@ jest.mock("react-i18next", () => ({
 
 describe("ItemActions trailer", () => {
   it("plays a YouTube trailer inside the app", async () => {
-    const open = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+    const open = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
     await render(
       <ItemActions
         item={{
@@ -39,7 +39,7 @@ describe("ItemActions trailer", () => {
   });
 
   it("still opens any other trailer link outside", async () => {
-    const open = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+    const open = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
     await render(
       <ItemActions
         item={{ RemoteTrailers: [{ Url: "https://vimeo.com/12345678" }] }}
