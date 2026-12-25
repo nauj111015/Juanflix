@@ -1,8 +1,11 @@
 package expo.modules.apkupdater
 
+import android.app.DownloadManager
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
 import android.provider.Settings
 import androidx.core.content.FileProvider
 import expo.modules.kotlin.Promise
@@ -17,6 +20,12 @@ import kotlin.concurrent.thread
  * JuanFlix updates itself: downloads the new APK and hands it to Android's
  * installer, which asks the user to confirm. Android lets no app outside the
  * Play Store install without that tap.
+ *
+ * The APK comes through Android's download service, not an HTTP read of our
+ * own: the service keeps going with the screen locked or the app in the
+ * background, resumes after a dropped connection, and shows its progress in
+ * the notification shade. Our own read stopped when the phone locked and
+ * started again from 0.
  */
 class ApkUpdaterModule : Module() {
   private val context
@@ -46,17 +55,123 @@ class ApkUpdaterModule : Module() {
     AsyncFunction("downloadAndInstall") { url: String, promise: Promise ->
       thread(name = "apk-updater") {
         try {
-          val file = download(url)
-          install(file)
+          val file = try {
+            download(url)
+          } catch (e: DownloadServiceMissing) {
+            downloadDirect(url)
+          }
+          installWhenInFront(file)
           promise.resolve(null)
         } catch (e: Exception) {
           promise.reject("ERR_APK_UPDATE", e.message ?: e.javaClass.simpleName, e)
         }
       }
     }
+
+    // Android 10+ refuses to open the installer from the background: an update
+    // that finished while the app was behind opens it when the app is back.
+    OnActivityEntersBackground { inFront = false }
+
+    OnActivityEntersForeground {
+      inFront = true
+      val file = pendingInstall ?: return@OnActivityEntersForeground
+      pendingInstall = null
+      install(file)
+    }
   }
 
+  @Volatile private var pendingInstall: File? = null
+
+  // Created while the app is on screen; the update prompt's own dialog window
+  // takes the focus, so window focus would not tell.
+  @Volatile private var inFront = true
+
+  private class DownloadServiceMissing : Exception()
+
+  private val downloads
+    get() = context.getSystemService(Context.DOWNLOAD_SERVICE) as? DownloadManager
+      ?: throw DownloadServiceMissing()
+
+  private val prefs
+    get() = context.getSharedPreferences("apk-updater", Context.MODE_PRIVATE)
+
   private fun download(address: String): File {
+    // No app storage the service can write to: the in-app read instead.
+    val dir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+      ?: throw DownloadServiceMissing()
+    val name = "juanflix-" + address.hashCode().toUInt().toString(16) + ".apk"
+    val target = File(dir, name)
+
+    // The same release asked again (the app was closed mid-download): follow
+    // the download Android already has instead of starting over.
+    var id = prefs.getLong("id", -1L)
+    val known = id >= 0 && prefs.getString("url", null) == address && status(id) != null
+    if (!known) {
+      if (id >= 0) downloads.remove(id)
+      dir.listFiles()?.forEach { it.delete() }
+      val request = DownloadManager.Request(Uri.parse(address))
+        .setTitle("JuanFlix")
+        .setDescription("Actualización")
+        .setMimeType("application/vnd.android.package-archive")
+        .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
+        .setAllowedOverMetered(true)
+        .setAllowedOverRoaming(true)
+        .setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, name)
+      id = try {
+        downloads.enqueue(request)
+      } catch (e: IllegalArgumentException) {
+        // The system's download app is disabled.
+        throw DownloadServiceMissing()
+      }
+      prefs.edit().putLong("id", id).putString("url", address).apply()
+    }
+
+    var lastPercent = -1
+    while (true) {
+      val state = status(id) ?: throw IllegalStateException("the download was cancelled")
+      when (state.status) {
+        DownloadManager.STATUS_SUCCESSFUL -> {
+          sendEvent("onProgress", mapOf("percent" to 100))
+          prefs.edit().clear().apply()
+          if (!target.exists()) throw IllegalStateException("could not save the update")
+          return target
+        }
+        DownloadManager.STATUS_FAILED -> {
+          downloads.remove(id)
+          prefs.edit().clear().apply()
+          throw IllegalStateException("download failed (${state.reason})")
+        }
+      }
+      if (state.total > 0) {
+        val percent = (state.done * 100 / state.total).toInt()
+        if (percent != lastPercent) {
+          lastPercent = percent
+          sendEvent("onProgress", mapOf("percent" to percent))
+        }
+      }
+      Thread.sleep(PROGRESS_POLL_MS)
+    }
+  }
+
+  private class State(val status: Int, val reason: Int, val done: Long, val total: Long)
+
+  /** The download's state, or null when Android no longer has it. */
+  private fun status(id: Long): State? =
+    downloads.query(DownloadManager.Query().setFilterById(id))?.use { c ->
+      if (!c.moveToFirst()) return@use null
+      State(
+        c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)),
+        c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON)),
+        c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)),
+        c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)),
+      )
+    }
+
+  /**
+   * The old in-app read, kept for a device whose download service is off or
+   * missing (some TV boxes): it stops when the screen locks.
+   */
+  private fun downloadDirect(address: String): File {
     val dir = File(context.cacheDir, "apk-updates").apply { mkdirs() }
     dir.listFiles()?.forEach { it.delete() }
     val target = File(dir, "juanflix.apk")
@@ -110,11 +225,20 @@ class ApkUpdaterModule : Module() {
     return target
   }
 
+  private fun installWhenInFront(file: File) {
+    if (inFront) install(file)
+    else pendingInstall = file
+  }
+
   private fun install(file: File) {
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.apkupdater", file)
     val intent = Intent(Intent.ACTION_VIEW)
       .setDataAndType(uri, "application/vnd.android.package-archive")
       .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
     context.startActivity(intent)
+  }
+
+  private companion object {
+    const val PROGRESS_POLL_MS = 500L
   }
 }

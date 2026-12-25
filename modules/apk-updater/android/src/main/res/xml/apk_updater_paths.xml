@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
   <cache-path name="updates" path="apk-updates/" />
+  <!-- Where Android's download service saves the update (no permission needed). -->
+  <external-files-path name="downloads" path="Download/" />
 </paths>
