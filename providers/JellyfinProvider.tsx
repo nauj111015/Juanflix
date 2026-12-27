@@ -50,6 +50,7 @@ import {
   migrateLegacyServerAddress,
 } from "@/utils/jellyfin/legacyServerAddress";
 import { endsSession } from "@/utils/jellyfin/sessionExpiry";
+import { currentServerUrl } from "@/utils/juanflix/serverAddress";
 import {
   logAndCaptureError,
   writeErrorLog,
@@ -1202,5 +1203,11 @@ export function getUserFromStorage(): UserDto | null {
 }
 
 export function getServerUrlFromStorage(): string | null {
-  return storage.getString("serverUrl") || null;
+  const stored = storage.getString("serverUrl");
+  if (!stored) return null;
+  // JuanFlix: a session signed in on the old DuckDNS name moves to
+  // juanflix.cl once; the token is the same server's, so it stays signed in.
+  const current = currentServerUrl(stored);
+  if (current !== stored) storage.set("serverUrl", current);
+  return current;
 }
