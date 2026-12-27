@@ -1738,6 +1738,7 @@
     "trailer_close": "Close trailer",
     "delete_watched_downloads": "Delete watched downloads",
     "delete_watched_downloads_hint": "A download watched to the end is deleted to free space.",
-    "startup_sound": "Sound when opening JuanFlix"
+    "startup_sound": "Sound when opening JuanFlix",
+    "audio_and_subtitles": "Audio & Subtitles"
   }
 }

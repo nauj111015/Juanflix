@@ -14,7 +14,6 @@ import androidx.compose.material.icons.filled.CastConnected
 import androidx.compose.material.icons.filled.ClosedCaption
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FormatListBulleted
-import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PictureInPicture
 import androidx.compose.material.icons.filled.Speed
@@ -175,35 +174,20 @@ fun PlayerTopBar(
             }
         }
 
-        // Audio Menu
-        if (viewModel.audioMenu.isNotEmpty()) {
-            AudioMenu(viewModel) { open ->
-                IconButton(
-                    onClick = open,
-                    modifier = Modifier.size(40.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.GraphicEq,
-                        contentDescription = viewModel.strings.get("audio", "Audio"),
-                        tint = Color.White
-                    )
-                }
-            }
-        }
-
-        // Subtitles Menu
-        if (viewModel.subtitleMenu.isNotEmpty()) {
-            SubtitleMenu(viewModel) { open ->
-                IconButton(
-                    onClick = open,
-                    modifier = Modifier.size(40.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.ClosedCaption,
-                        contentDescription = viewModel.strings.get("subtitles", "Subtitles"),
-                        tint = Color.White
-                    )
-                }
+        // JuanFlix: one button opens audio and subtitles together.
+        if (viewModel.audioMenu.isNotEmpty() || viewModel.subtitleMenu.isNotEmpty()) {
+            IconButton(
+                onClick = {
+                    viewModel.menuInteractionStarted()
+                    viewModel.showTrackPanel = true
+                },
+                modifier = Modifier.size(40.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ClosedCaption,
+                    contentDescription = viewModel.strings.get("audioAndSubtitles", "Audio & Subtitles"),
+                    tint = Color.White
+                )
             }
         }
 

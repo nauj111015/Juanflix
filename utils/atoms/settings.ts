@@ -781,7 +781,7 @@ export const defaultValues: Settings = {
   enableHoldToSpeed: true,
   holdToSpeedRate: 2.0,
   enablePinchToZoom: true,
-  enableDoubleTapToSeek: false,
+  enableDoubleTapToSeek: true,
   hideVolumeSlider: false,
   hideBrightnessSlider: false,
   usePopularPlugin: true,
@@ -969,6 +969,14 @@ const loadSettings = (): Partial<Settings> => {
     stored.defaultVideoOrientation =
       ScreenOrientation.OrientationLock.LANDSCAPE;
     juanflix.juanflixLandscapeDefault = true;
+    changed = true;
+  }
+
+  // JuanFlix: double tap to seek became the default; moved once, so a
+  // later choice to turn it off stays.
+  if (juanflix.juanflixDoubleTapDefault !== true) {
+    stored.enableDoubleTapToSeek = true;
+    juanflix.juanflixDoubleTapDefault = true;
     changed = true;
   }
 

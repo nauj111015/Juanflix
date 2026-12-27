@@ -1513,6 +1513,7 @@
     "trailer_close": "Cerrar tráiler",
     "delete_watched_downloads": "Borrar descargas vistas",
     "delete_watched_downloads_hint": "Una descarga vista hasta el final se borra para liberar espacio.",
-    "startup_sound": "Sonido al abrir JuanFlix"
+    "startup_sound": "Sonido al abrir JuanFlix",
+    "audio_and_subtitles": "Audio y subtítulos"
   }
 }

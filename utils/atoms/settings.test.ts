@@ -772,7 +772,27 @@ describe("loading the settings", () => {
     expect(JSON.parse(storage.getString(SETTINGS_KEY) ?? "{}")).toEqual({
       defaultVideoOrientation: 5,
       juanflixLandscapeDefault: true,
+      enableDoubleTapToSeek: true,
+      juanflixDoubleTapDefault: true,
     });
+  });
+
+  // JuanFlix: double tap to seek turned on once; a later "off" stays off.
+  test("leaves double tap off once the user turned it off", async () => {
+    storage.set(
+      SETTINGS_KEY,
+      JSON.stringify({
+        enableDoubleTapToSeek: false,
+        juanflixDoubleTapDefault: true,
+        juanflixLandscapeDefault: true,
+      }),
+    );
+
+    await renderHook(() => useSettings());
+
+    expect(
+      JSON.parse(storage.getString(SETTINGS_KEY) ?? "{}").enableDoubleTapToSeek,
+    ).toBe(false);
   });
 
   // JuanFlix named the caps by bitrate before naming them by resolution.
@@ -811,6 +831,8 @@ describe("loading the settings", () => {
 
     expect(JSON.parse(storage.getString(SETTINGS_KEY) ?? "{}")).toEqual({
       openSubtitlesApiKey: "my-key",
+      enableDoubleTapToSeek: true,
+      juanflixDoubleTapDefault: true,
     });
     expect(storage.get(PLUGIN_APPLIED_DEFAULTS_KEY)).toEqual({});
   });

@@ -163,6 +163,7 @@ export const buildNativePlayerStrings = (
   sleepTimer: t("player.sleep_timer"),
   sleepTimerOff: t("player.sleep_timer_off"),
   searchSubtitles: t("player.search_subtitles"),
+  audioAndSubtitles: t("juanflix.audio_and_subtitles"),
   searchFailed: t("player.search_failed"),
   noSubtitlesFound: t("player.no_subtitles_found"),
   nowPlaying: t("player.now_playing"),

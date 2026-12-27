@@ -254,6 +254,7 @@ export type NativePlayerStrings = Partial<
     | "sleepTimer"
     | "sleepTimerOff"
     | "searchSubtitles"
+    | "audioAndSubtitles"
     | "searchFailed"
     | "noSubtitlesFound"
     | "nowPlaying"

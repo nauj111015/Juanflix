@@ -298,6 +298,10 @@ fun PlayerScreen(
             )
         }
 
+        if (viewModel.showTrackPanel) {
+            TrackPanel(viewModel)
+        }
+
         if (viewModel.showSubtitleScaleOverlay) {
             SubtitleScaleOverlay(viewModel)
         }

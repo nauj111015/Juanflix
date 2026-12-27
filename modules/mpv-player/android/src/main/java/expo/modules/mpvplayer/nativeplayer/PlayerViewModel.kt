@@ -276,6 +276,8 @@ class PlayerViewModel : PlayerEngine.Delegate {
     var doubleTapSeekForward by mutableStateOf<Boolean?>(null)
     var showSubtitleSearch by mutableStateOf(false)
     var showSubtitleScaleOverlay by mutableStateOf(false)
+    /** JuanFlix: the audio and subtitles panel. */
+    var showTrackPanel by mutableStateOf(false)
     var subtitleScaleOverlayActivity by mutableIntStateOf(0)
     var seekFeedbackVisible by mutableStateOf(false)
     var showExitConfirmation by mutableStateOf(false)
@@ -699,7 +701,7 @@ class PlayerViewModel : PlayerEngine.Delegate {
     private fun canAutoHide(): Boolean {
         // JuanFlix: a buffering flag the engine never cleared kept the controls up
         // for the whole film; the spinner has its own layer, so they hide anyway.
-        return isPlaying && !isScrubbing && !showSyncPlayQueue && !showEpisodeList && !showTechnicalInfo && !showSubtitleSearch && tvMenuRoute.isEmpty() && !showExitConfirmation && errorMessage == null
+        return isPlaying && !isScrubbing && !showSyncPlayQueue && !showEpisodeList && !showTechnicalInfo && !showSubtitleSearch && !showTrackPanel && tvMenuRoute.isEmpty() && !showExitConfirmation && errorMessage == null
     }
 
     private fun revealUnlockButton() {
