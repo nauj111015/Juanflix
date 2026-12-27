@@ -10,6 +10,7 @@ import {
   type ViewProps,
 } from "react-native";
 import { useScaledTVTypography } from "@/constants/TVTypography";
+import { genreLabel } from "@/utils/juanflix/genreLabel";
 import { GlassSurface } from "./common/GlassSurface";
 import { Text } from "./common/Text";
 
@@ -113,7 +114,7 @@ export const Tags: React.FC<
 export const GenreTags: React.FC<{ genres?: string[] }> = ({ genres }) => {
   return (
     <View className='mt-2'>
-      <Tags tags={genres} />
+      <Tags tags={genres?.map(genreLabel)} />
     </View>
   );
 };

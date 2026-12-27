@@ -9,6 +9,7 @@ import {
   HOME_TOP_COUNT,
   PREFERRED_HOME_GENRES,
 } from "@/constants/JuanFlix";
+import { genreLabel } from "./genreLabel";
 
 /** A home row, in the shape both homes (phone and TV) already take. */
 export interface JuanflixSection {
@@ -119,7 +120,7 @@ export const juanflixHomeSections = (
   },
   ...genres.map<JuanflixSection>((genre) => ({
     type: "InfiniteScrollingCollectionList",
-    title: genre,
+    title: genreLabel(genre),
     queryKey: ["home", "juanflix", "genre", userId, genre],
     queryFn: async ({ pageParam = 0 }) =>
       (

@@ -23,6 +23,7 @@ import { usePlayMedia } from "@/hooks/usePlayMedia";
 import { apiAtom, userAtom } from "@/providers/JellyfinProvider";
 import { useSettings } from "@/utils/atoms/settings";
 import { getItemImageUrl } from "@/utils/jellyfin/image/getItemImageUrl";
+import { genreLabel } from "@/utils/juanflix/genreLabel";
 import { getSeriesPlaybackTarget } from "@/utils/seriesPlaybackTarget";
 
 const HERO_MARGIN = 16;
@@ -145,7 +146,7 @@ export const JuanFlixHero: React.FC = () => {
   if (!enabled || !item) return null;
 
   const resumable = (item.UserData?.PlaybackPositionTicks ?? 0) > 0;
-  const genres = (item.Genres ?? []).slice(0, MAX_GENRES);
+  const genres = (item.Genres ?? []).slice(0, MAX_GENRES).map(genreLabel);
 
   return (
     <View style={{ paddingHorizontal: HERO_MARGIN }}>
