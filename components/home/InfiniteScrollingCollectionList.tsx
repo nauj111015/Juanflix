@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import type { ViewProps } from "react-native";
 import { CardRow } from "@/components/cards/CardRow";
+import { RankBadge } from "@/components/juanflix/RankBadge";
 import { useSettings } from "@/utils/atoms/settings";
 
 interface Props extends ViewProps {
@@ -24,6 +25,8 @@ interface Props extends ViewProps {
   showParentTitle?: boolean;
   enabled?: boolean;
   onLoaded?: () => void;
+  /** JuanFlix: a Top 10 row, each poster with its place. */
+  ranked?: boolean;
 }
 
 export const InfiniteScrollingCollectionList: React.FC<Props> = ({
@@ -38,6 +41,7 @@ export const InfiniteScrollingCollectionList: React.FC<Props> = ({
   showParentTitle = false,
   enabled = true,
   onLoaded,
+  ranked = false,
   ...props
 }) => {
   const effectivePageSize = Math.max(1, pageSize);
@@ -116,6 +120,17 @@ export const InfiniteScrollingCollectionList: React.FC<Props> = ({
     return deduped;
   }, [data]);
 
+  const rankSlots = useMemo(() => {
+    if (!ranked) return undefined;
+    const places = new Map(allItems.map((item, i) => [item.Id, i + 1]));
+    return {
+      overlay: (card: { id: string }) => {
+        const place = places.get(card.id);
+        return place ? <RankBadge rank={place} /> : null;
+      },
+    };
+  }, [ranked, allItems]);
+
   if (disabled || !title) return null;
 
   const loadMore = () => {
@@ -137,6 +152,7 @@ export const InfiniteScrollingCollectionList: React.FC<Props> = ({
       loadingMore={isFetchingNextPage}
       onEndReached={loadMore}
       hideIfEmpty={hideIfEmpty}
+      slots={rankSlots}
       emptyText={t("home.no_items")}
       onPressSeeAll={onPressSeeAll}
       seeAllLabel={t("common.seeAll", { defaultValue: "See all" })}

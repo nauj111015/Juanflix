@@ -17,8 +17,10 @@ import {
 } from "react-native";
 import { Text } from "@/components/common/Text";
 import { getItemNavigation } from "@/components/common/TouchableItemRouter";
+import { RankBadge } from "@/components/juanflix/RankBadge";
 import { TVFocusablePoster } from "@/components/tv/TVFocusablePoster";
 import { TVPosterCard } from "@/components/tv/TVPosterCard";
+import { HOME_TOP_COUNT } from "@/constants/JuanFlix";
 import { useScaledTVPosterSizes } from "@/constants/TVPosterSizes";
 import { useScaledTVSizes } from "@/constants/TVSizes";
 import { useScaledTVTypography } from "@/constants/TVTypography";
@@ -46,6 +48,8 @@ interface Props extends ViewProps {
   onItemFocus?: (item: BaseItemDto) => void;
   parentId?: string;
   collectionType?: BaseItemDto["CollectionType"];
+  /** JuanFlix: a Top 10 row, each poster with its place. */
+  ranked?: boolean;
 }
 
 type Typography = ReturnType<typeof useScaledTVTypography>;
@@ -129,6 +133,7 @@ const InfiniteScrollingCollectionListComponent: React.FC<Props> = ({
   onItemFocus,
   parentId,
   collectionType,
+  ranked = false,
   ...props
 }) => {
   const typography = useScaledTVTypography();
@@ -258,10 +263,18 @@ const InfiniteScrollingCollectionListComponent: React.FC<Props> = ({
             preferEpisodeImage={preferEpisodeImage}
             displayShowName={displayShowName}
           />
+          {ranked && index < HOME_TOP_COUNT && (
+            <RankBadge
+              rank={index + 1}
+              size={typography.title * 1.6}
+              placement='top'
+            />
+          )}
         </View>
       );
     },
     [
+      ranked,
       orientation,
       isFirstSection,
       itemWidth,

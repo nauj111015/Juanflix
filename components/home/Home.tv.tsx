@@ -48,6 +48,10 @@ import {
 } from "@/providers/JellyfinProvider";
 import { type HomeSection, useSettings } from "@/utils/atoms/settings";
 import { fetchCustomHomeSection } from "@/utils/customHomeSection";
+import {
+  fetchHomeGenres,
+  juanflixHomeSections,
+} from "@/utils/juanflix/homeSections";
 import { scaleSize } from "@/utils/scaleSize";
 import { updateTVDiscovery } from "@/utils/tvDiscovery/sync";
 
@@ -140,6 +144,8 @@ type InfiniteScrollingCollectionListSection = {
   pageSize?: number;
   parentId?: string;
   collectionType?: BaseItemDto["CollectionType"];
+  /** JuanFlix: a Top 10 row. */
+  ranked?: boolean;
 };
 
 type Section = InfiniteScrollingCollectionListSection;
@@ -160,6 +166,13 @@ export const Home = () => {
   const { t } = useTranslation();
   const api = useAtomValue(apiAtom);
   const user = useAtomValue(userAtom);
+  // JuanFlix: the genres that get a row of their own.
+  const { data: homeGenres } = useQuery({
+    queryKey: ["home", "juanflix", "genres", user?.Id],
+    queryFn: () => fetchHomeGenres(api!, user!.Id!),
+    enabled: Boolean(api && user?.Id),
+    staleTime: 60 * 60 * 1000,
+  });
   const cacheVersion = useAtomValue(cacheVersionAtom);
   // Only the first Home of a sign-in may pull the focus off the tab bar, and
   // only its first content: clearing the cache rebuilds the content under the
@@ -487,6 +500,7 @@ export const Home = () => {
       ...firstSections,
       ...upcomingSections,
       ...latestMediaViews,
+      ...juanflixHomeSections(api, user.Id, homeGenres ?? [], t),
       ...(!settings?.streamyStatsMovieRecommendations
         ? [
             {
@@ -519,6 +533,7 @@ export const Home = () => {
     settings?.streamyStatsMovieRecommendations,
     settings.mergeNextUpAndContinueWatching,
     settings.showUpcomingOnHome,
+    homeGenres,
   ]);
 
   const customSections = useMemo(() => {
@@ -741,6 +756,7 @@ export const Home = () => {
             onItemFocus={onItemFocus}
             parentId={item.section.parentId}
             collectionType={item.section.collectionType}
+            ranked={item.section.ranked}
           />
         </View>
       );

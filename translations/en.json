@@ -1739,6 +1739,8 @@
     "delete_watched_downloads": "Delete watched downloads",
     "delete_watched_downloads_hint": "A download watched to the end is deleted to free space.",
     "startup_sound": "Sound when opening JuanFlix",
-    "audio_and_subtitles": "Audio & Subtitles"
+    "audio_and_subtitles": "Audio & Subtitles",
+    "home_my_list": "My list",
+    "home_top_10": "Top 10 on JuanFlix"
   }
 }

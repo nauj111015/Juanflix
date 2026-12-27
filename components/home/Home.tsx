@@ -48,6 +48,10 @@ import {
 import { useSettings } from "@/utils/atoms/settings";
 import { fetchCustomHomeSection } from "@/utils/customHomeSection";
 import { eventBus } from "@/utils/eventBus";
+import {
+  fetchHomeGenres,
+  juanflixHomeSections,
+} from "@/utils/juanflix/homeSections";
 import { recentlyAddedSeeAllParams } from "@/utils/library/seeAll";
 import { storage } from "@/utils/mmkv";
 
@@ -64,6 +68,8 @@ type InfiniteScrollingCollectionListSection = {
   priority?: 1 | 2; // 1 = high priority (loads first), 2 = low priority
   parentId?: string; // Library ID for "See All" navigation
   collectionType?: BaseItemDto["CollectionType"]; // Decides the "See All" sort
+  /** JuanFlix: a Top 10 row. */
+  ranked?: boolean;
   showParentTitle?: boolean;
 };
 
@@ -84,6 +90,13 @@ const HomeMobile = () => {
   const { t } = useTranslation();
   const api = useAtomValue(apiAtom);
   const user = useAtomValue(userAtom);
+  // JuanFlix: the genres that get a row of their own.
+  const { data: homeGenres } = useQuery({
+    queryKey: ["home", "juanflix", "genres", user?.Id],
+    queryFn: () => fetchHomeGenres(api!, user!.Id!),
+    enabled: Boolean(api && user?.Id),
+    staleTime: 60 * 60 * 1000,
+  });
   const insets = useSafeAreaInsets();
   const [loading, setLoading] = useState(false);
   const { settings, refreshStreamyfinPluginSettings } = useSettings();
@@ -403,6 +416,10 @@ const HomeMobile = () => {
       ...firstSections,
       ...upcomingSections,
       ...latestMediaViews.map((s) => ({ ...s, priority: 2 as const })),
+      ...juanflixHomeSections(api, user.Id, homeGenres ?? [], t).map((s) => ({
+        ...s,
+        priority: 2 as const,
+      })),
       // Only show Jellyfin suggested movies if StreamyStats recommendations are disabled
       ...(!settings?.streamyStatsMovieRecommendations
         ? [
@@ -436,6 +453,7 @@ const HomeMobile = () => {
     settings?.streamyStatsMovieRecommendations,
     settings.mergeNextUpAndContinueWatching,
     settings.showUpcomingOnHome,
+    homeGenres,
   ]);
 
   const customSections = useMemo(() => {
@@ -662,6 +680,7 @@ const HomeMobile = () => {
                   }
                   onPressSeeAll={handleSeeAll}
                   showParentTitle={section.showParentTitle}
+                  ranked={section.ranked}
                 />
                 {streamystatsSections}
               </View>

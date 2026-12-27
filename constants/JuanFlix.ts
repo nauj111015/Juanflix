@@ -54,3 +54,24 @@ export const UNWATCHED_DOWNLOADS_KEY = "juanflix.unwatchedDownloads";
 
 /** The startup sound lasts under 3 s; its player is released after this. */
 export const STARTUP_SOUND_RELEASE_MS = 4000;
+
+/** Posters per page in JuanFlix's own home rows. */
+export const HOME_ROW_SIZE = 16;
+
+/** The home's ranked row. */
+export const HOME_TOP_COUNT = 10;
+
+/** How many genres get a home row. */
+export const HOME_GENRE_ROWS = 5;
+
+/** Genres given a home row first, when the library has them (Spanish names). */
+export const PREFERRED_HOME_GENRES = [
+  "Acción",
+  "Comedia",
+  "Animación",
+  "Ciencia ficción",
+  "Terror",
+  "Aventura",
+  "Drama",
+  "Familia",
+];

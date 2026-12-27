@@ -32,6 +32,14 @@ import { updateTVDiscovery } from "@/utils/tvDiscovery/sync";
 import { Home } from "./Home.tv";
 import { resetHomeInitialFocus } from "./useHomeInitialFocus";
 
+// JuanFlix's own rows (My list, Top 10, genres) are covered in
+// utils/juanflix/homeSections.test.ts; left out here so the virtualized list
+// keeps the upstream rows these tests look for on screen.
+jest.mock("@/utils/juanflix/homeSections", () => ({
+  fetchHomeGenres: async () => [],
+  juanflixHomeSections: () => [],
+}));
+
 jest.mock(
   "@/hooks/useNetworkStatus",
   () => jest.requireActual("@/test-utils/appProviders").networkStatusModule,
