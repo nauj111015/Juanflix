@@ -8,15 +8,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.CastConnected
-import androidx.compose.material.icons.filled.ClosedCaption
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FormatListBulleted
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PictureInPicture
-import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -113,86 +109,11 @@ fun PlayerTopBar(
             }
         }
 
-        // PiP Button
-        if (onPipClick != null) {
-            IconButton(
-                onClick = { onPipClick() },
-                modifier = Modifier.size(40.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.PictureInPicture,
-                    contentDescription = viewModel.str("pictureInPicture", "Picture in picture"),
-                    tint = Color.White
-                )
-            }
-        }
-
-        // Zoom to fill button (if not compact)
-        if (!compact && viewModel.capabilities.zoom) {
-            IconButton(
-                onClick = { viewModel.toggleZoomToFill() },
-                modifier = Modifier.size(40.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.AspectRatio,
-                    contentDescription = viewModel.strings.get("zoomToFill", "Zoom to Fill"),
-                    tint = if (viewModel.isZoomedToFill) PlayerAccentColor else Color.White
-                )
-            }
-        }
-
-        // Episode list button
-        if (viewModel.episodeList.isNotEmpty() && !viewModel.syncPlayActive) {
-            IconButton(
-                onClick = {
-                    viewModel.showEpisodeList = true
-                    viewModel.scheduleAutoHide()
-                },
-                modifier = Modifier.size(40.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.FormatListBulleted,
-                    contentDescription = viewModel.strings.get("episodes", "Episodes"),
-                    tint = Color.White
-                )
-            }
-        }
-
-        // Speed Menu Button (if not compact)
-        if (!compact && viewModel.canChangeSpeed && viewModel.capabilities.speed) {
-            SpeedMenu(viewModel) { open ->
-                IconButton(
-                    onClick = open,
-                    modifier = Modifier.size(40.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Speed,
-                        contentDescription = viewModel.strings.get("speed", "Speed"),
-                        tint = Color.White
-                    )
-                }
-            }
-        }
-
-        // JuanFlix: one button opens audio and subtitles together.
-        if (viewModel.audioMenu.isNotEmpty() || viewModel.subtitleMenu.isNotEmpty()) {
-            IconButton(
-                onClick = {
-                    viewModel.menuInteractionStarted()
-                    viewModel.showTrackPanel = true
-                },
-                modifier = Modifier.size(40.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.ClosedCaption,
-                    contentDescription = viewModel.strings.get("audioAndSubtitles", "Audio & Subtitles"),
-                    tint = Color.White
-                )
-            }
-        }
-
+        // JuanFlix: speed, episodes and audio/subtitles moved to the labelled
+        // row under the timeline (PlayerActionRow); zoom and picture in picture
+        // sit in the More menu, so the top bar holds only the title.
         // More Menu
-        MoreMenu(viewModel, compact = compact) { open ->
+        MoreMenu(viewModel, compact = true, onPipClick = onPipClick) { open ->
             IconButton(
                 onClick = open,
                 modifier = Modifier.size(40.dp)

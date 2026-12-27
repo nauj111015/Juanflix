@@ -68,15 +68,23 @@ import kotlin.math.roundToInt
 @Composable
 fun PlayerBottomBar(
     viewModel: PlayerViewModel,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** The labelled actions under the timeline; the remote screen has its own rows. */
+    showActions: Boolean = true,
 ) {
+    val outerDirection = LocalLayoutDirection.current
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        BottomBarContent(viewModel, modifier)
+        BottomBarContent(viewModel, modifier, showActions, outerDirection)
     }
 }
 
 @Composable
-private fun BottomBarContent(viewModel: PlayerViewModel, modifier: Modifier) {
+private fun BottomBarContent(
+    viewModel: PlayerViewModel,
+    modifier: Modifier,
+    showActions: Boolean,
+    outerDirection: LayoutDirection,
+) {
     // A live stream has no timeline: the badge stands where a film has its
     // bar and its times.
     if (viewModel.isLive) {
@@ -166,6 +174,13 @@ private fun BottomBarContent(viewModel: PlayerViewModel, modifier: Modifier) {
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium
                 )
+            }
+        }
+
+        if (showActions) {
+            // The actions lay out by the reading direction, unlike the timeline.
+            CompositionLocalProvider(LocalLayoutDirection provides outerDirection) {
+                PlayerActionRow(viewModel)
             }
         }
     }

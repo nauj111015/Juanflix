@@ -340,6 +340,7 @@ fun SubtitleMenu(
 fun MoreMenu(
     viewModel: PlayerViewModel,
     compact: Boolean,
+    onPipClick: (() -> Unit)? = null,
     button: @Composable (open: () -> Unit) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -355,6 +356,15 @@ fun MoreMenu(
                 viewModel.scheduleAutoHide()
             }
         ) {
+            if (onPipClick != null) {
+                DropdownMenuItem(
+                    text = { Text(viewModel.strings.get("pictureInPicture", "Picture in picture")) },
+                    onClick = {
+                        expanded = false
+                        onPipClick()
+                    }
+                )
+            }
             if (compact && viewModel.capabilities.zoom) {
                 DropdownMenuItem(
                     text = { Text(viewModel.strings.get("zoomToFill", "Zoom to Fill")) },

@@ -57,6 +57,7 @@ import {
   getMpvAudioId,
 } from "@/utils/jellyfin/subtitleUtils";
 import { streamLanguageName } from "@/utils/jellyfin/trackLabel";
+import { friendlyTrackLabel } from "@/utils/juanflix/friendlyTrackLabel";
 import { logAndCaptureError } from "@/utils/log";
 import { COMMON_SUBTITLE_LANGUAGES } from "@/utils/opensubtitles/api";
 import { generateDeviceProfile } from "@/utils/profiles/native";
@@ -320,7 +321,11 @@ const ISO_639_2_T_TO_B: Record<string, string> = {
  */
 /** Native menu labels: DisplayTitle, else language, else the raw index. */
 const nativeLabel = (s: MediaStream) =>
-  s.DisplayTitle || streamLanguageName(s) || `#${s.Index}`;
+  // JuanFlix: a short Spanish name first ("Español (México) · Forzado").
+  friendlyTrackLabel(s) ||
+  s.DisplayTitle ||
+  streamLanguageName(s) ||
+  `#${s.Index}`;
 
 export const buildTrackMenus = (options: {
   mediaSource: MediaSourceInfo;

@@ -135,7 +135,7 @@ internal fun RemoteBar(viewModel: PlayerViewModel, modifier: Modifier = Modifier
                 SkipSegmentButton(viewModel = viewModel, segment = segment)
             }
         }
-        PlayerBottomBar(viewModel = viewModel)
+        PlayerBottomBar(viewModel = viewModel, showActions = false)
     }
 }
 

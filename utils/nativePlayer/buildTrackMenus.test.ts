@@ -55,7 +55,7 @@ describe("buildTrackMenus", () => {
     expect(audio[0].label).toBe("Japanese - AAC - Stereo - Original");
   });
 
-  test("falls back to the resolved language name when DisplayTitle is empty", () => {
+  test("names a known language in Spanish, else falls back to the resolved name", () => {
     // `??` used to keep an empty DisplayTitle, leaving a blank row.
     const { audio, subtitles } = menus([
       {
@@ -67,7 +67,8 @@ describe("buildTrackMenus", () => {
       },
       { Type: "Subtitle", Index: 2, Language: "swe" },
     ]);
-    expect(audio[0].label).toBe("Japanese");
+    // JuanFlix: a language it knows gets its short Spanish name.
+    expect(audio[0].label).toBe("Japonés");
     expect(subtitles.map((s) => s.label)).toEqual(["None", "swe"]);
   });
 

@@ -273,8 +273,8 @@ export const isExoPlayerSupported =
 
 /**
  * Whether the fully-native player is available on the current platform.
- * It ships for iPhone/iPad and Android mobile/tablet (not TV); on iOS it is
- * the default, on Android it is currently opt-in via settings.
+ * It ships for iPhone/iPad and Android mobile/tablet (not TV), where it is
+ * the default (JuanFlix made it so on Android too).
  */
 export const isNativePlayerSupported =
   (Platform.OS === "ios" || Platform.OS === "android") &&
@@ -360,9 +360,12 @@ export const getActiveVideoPlayer = (
   ) {
     return VideoPlayer.Native;
   }
+  // JuanFlix: the native chrome is the default on Android phones and tablets
+  // too (pinch to zoom, double tap, the audio and subtitles panel live there);
+  // an explicit MPV pick is still the opt-out.
   if (
     isNativePlayerSupported &&
-    ((Platform.OS === "ios" && settings?.videoPlayer === undefined) ||
+    (settings?.videoPlayer === undefined ||
       settings?.videoPlayer === VideoPlayer.Native)
   ) {
     return VideoPlayer.Native;
@@ -969,6 +972,21 @@ const loadSettings = (): Partial<Settings> => {
     stored.defaultVideoOrientation =
       ScreenOrientation.OrientationLock.LANDSCAPE;
     juanflix.juanflixLandscapeDefault = true;
+    changed = true;
+  }
+
+  // JuanFlix: the native chrome became the phone default. An install that
+  // stored the old MPV default is moved to it once, so a later pick stays.
+  if (
+    juanflix.juanflixNativeChromeDefault !== true &&
+    isNativePlayerSupported &&
+    stored.videoPlayer === VideoPlayer.MPV
+  ) {
+    delete stored.videoPlayer;
+    juanflix.juanflixNativeChromeDefault = true;
+    changed = true;
+  } else if (juanflix.juanflixNativeChromeDefault !== true) {
+    juanflix.juanflixNativeChromeDefault = true;
     changed = true;
   }
 

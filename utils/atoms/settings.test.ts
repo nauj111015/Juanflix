@@ -774,6 +774,7 @@ describe("loading the settings", () => {
       juanflixLandscapeDefault: true,
       enableDoubleTapToSeek: true,
       juanflixDoubleTapDefault: true,
+      juanflixNativeChromeDefault: true,
     });
   });
 
@@ -833,6 +834,7 @@ describe("loading the settings", () => {
       openSubtitlesApiKey: "my-key",
       enableDoubleTapToSeek: true,
       juanflixDoubleTapDefault: true,
+      juanflixNativeChromeDefault: true,
     });
     expect(storage.get(PLUGIN_APPLIED_DEFAULTS_KEY)).toEqual({});
   });

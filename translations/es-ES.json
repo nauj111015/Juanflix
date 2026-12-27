@@ -34,7 +34,10 @@
     "there_is_a_server_error": "Hay un error en el servidor",
     "an_unexpected_error_occurred_did_you_enter_the_correct_url": "Ha ocurrido un error inesperado. ¿Has introducido la URL correcta?",
     "too_old_server_text": "Servidor Jellyfin no soportado descubierto",
-    "too_old_server_description": "Por favor, actualiza Jellyfin a la última versión"
+    "too_old_server_description": "Por favor, actualiza Jellyfin a la última versión",
+    "login_with_browser": "Iniciar sesión con SSO / Passkey",
+    "browser_not_finished": "¿Aún no inicias sesión? Continúa en el navegador",
+    "server_changed": "Se eligió otro servidor antes de terminar este inicio de sesión. Inicia sesión otra vez."
   },
   "server": {
     "enter_url_to_jellyfin_server": "Introduce la URL de tu servidor Jellyfin",
@@ -252,7 +255,9 @@
         "mpv_note": "MPV en TV no transmite actualmente los metadatos HDR a la pantalla, por lo que el contenido HDR10/HDR10+ se convierte a SDR. Cambia a ExoPlayer para obtener salida HDR.",
         "native_tv": "Reproductor nativo (experimental)",
         "native_tv_note": "Usa el nuevo reproductor de Apple TV totalmente nativo. Desactívalo para volver al reproductor anterior si tienes problemas de reproducción.",
-        "native_android_tv_note": "Usa el nuevo reproductor de Android TV totalmente nativo con el mismo motor MPV o ExoPlayer que has seleccionado arriba. Desactívalo para volver al reproductor anterior si tienes problemas de reproducción."
+        "native_android_tv_note": "Usa el nuevo reproductor de Android TV totalmente nativo con el mismo motor MPV o ExoPlayer que has seleccionado arriba. Desactívalo para volver al reproductor anterior si tienes problemas de reproducción.",
+        "match_refresh_rate": "Igualar la frecuencia de la pantalla",
+        "match_refresh_rate_note": "Cambia la tele a una frecuencia que calce con los cuadros por segundo del video, por ejemplo 50 Hz para 25 fps, para que el movimiento se vea fluido y sin tirones. La pantalla parpadea un momento al cambiar. Solo Android TV."
       },
       "buffer": {
         "title": "Ajustes del búfer",
@@ -437,7 +442,10 @@
         "caching_description": "Almacena con antelación las próximas canciones de la cola. Las más antiguas se eliminan al alcanzar el límite de tamaño.",
         "lookahead_enabled": "Activar el look-Ahead Cache",
         "lookahead_count": "Canciones que precargar",
-        "max_cache_size": "Tamaño máximo del caché"
+        "max_cache_size": "Tamaño máximo del caché",
+        "lookahead_songs_one": "{{count}} canción",
+        "lookahead_songs_other": "{{count}} canciones",
+        "lookahead_songs": "{{count}} canciones"
       },
       "plugins": {
         "plugins_title": "Plugins",
@@ -648,6 +656,29 @@
           "help": "Para cada tipo de notificación, en los ajustes de Android"
         },
         "account_footer": "Estas preferencias siguen a tu cuenta en todos tus dispositivos."
+      },
+      "remote_quality": {
+        "title": "Calidad de reproducción remota",
+        "description": "La calidad con que reproduce un receptor. La calidad elegida en la ficha de un título se aplica solo a este dispositivo.",
+        "chromecast": "Chromecast",
+        "same_as_chromecast": "Igual que Chromecast",
+        "chromecast_stick_auto": "En un Chromecast stick, Auto no pasa de {{bitrate}}: el stick se congela con los videos más pesados que el servidor le enviaría sin convertir.",
+        "forget": "Olvidar este dispositivo"
+      },
+      "quality": {
+        "title": "Calidad",
+        "description": "Auto mide la conexión con el servidor antes de reproducir y pide una calidad que quepa en ella. Durante la reproducción baja si el video se traba, y vuelve a subir cuando la conexión lo permite. Las filas bajo la calidad por defecto ajustan cómo mide.",
+        "share": "Parte de la velocidad medida",
+        "remeasure_after": "Volver a medir después de",
+        "in_network_min": "Mínimo en la red del servidor",
+        "in_network_min_none": "Ninguno",
+        "adapt": "Ajustar durante la reproducción",
+        "last_measure": "Auto reproduce a",
+        "last_measure_none": "Aún no medido",
+        "last_measure_failed": "No se pudo medir: {{cause}}",
+        "last_measure_kept": "{{bitrate}}, la última medición falló: {{cause}}",
+        "measure_now": "Medir ahora",
+        "measuring": "Midiendo…"
       }
     },
     "sessions": {
@@ -709,6 +740,14 @@
         "could_not_get_download_url_for_item": "No se pudo obtener la URL de descarga para {{itemName}}",
         "no_media_source_to_download": "Este elemento no se puede descargar",
         "file_deleted": "{{item}} eliminado"
+      },
+      "stalled": "Esperando datos",
+      "failure": {
+        "conversion": "El servidor no pudo convertir {{item}} para descargar. Inténtalo de nuevo o descárgalo en calidad máxima.",
+        "refused": "El servidor se negó a enviar {{item}} (HTTP {{status}}).",
+        "no_space": "No hay espacio libre suficiente en este dispositivo para {{item}}.",
+        "connection": "Se cortó la conexión con el servidor mientras se descargaba {{item}}.",
+        "other": "Algo falló al descargar {{item}}. Los registros de la app tienen los detalles."
       }
     }
   },
@@ -779,7 +818,14 @@
     "tmdb_studio": "Estudio de TMDB",
     "tmdb_network": "Cadena de TMDB",
     "tmdb_movie_streaming_services": "Servicios de streaming de películas de TMDB",
-    "tmdb_tv_streaming_services": "Servicios de streaming de series de TMDB"
+    "tmdb_tv_streaming_services": "Servicios de streaming de series de TMDB",
+    "library_sort": {
+      "Relevance": "Relevancia",
+      "Name": "Nombre",
+      "CommunityRating": "Calificación",
+      "ProductionYear": "Año",
+      "DateCreated": "Fecha en que se agregó"
+    }
   },
   "library": {
     "no_results": "Sin resultados",
@@ -849,7 +895,8 @@
   },
   "custom_links": {
     "no_links": "Sin enlaces",
-    "could_not_open_link": "No se pudo abrir este enlace"
+    "could_not_open_link": "No se pudo abrir este enlace",
+    "load_failed": "No se pudieron cargar los enlaces"
   },
   "player": {
     "live": "EN DIRECTO",
@@ -950,7 +997,15 @@
     "segment_skipped_outro": "Créditos omitidos",
     "segment_skipped_recap": "Resumen omitido",
     "segment_skipped_commercial": "Anuncio omitido",
-    "segment_skipped_preview": "Avance omitido"
+    "segment_skipped_preview": "Avance omitido",
+    "chromecast_playback_request_failed": "Falló la solicitud de reproducción del Chromecast a tu servidor",
+    "play_on": "Reproducir en {{name}}",
+    "connecting_to": "Conectando con {{name}}…",
+    "play_here": "Reproducir aquí",
+    "download_plays_here": "Las descargas se reproducen en este dispositivo",
+    "play_downloaded_file": "Reproducir descargado",
+    "stream_file": "Ver en línea",
+    "picture_in_picture": "Imagen en imagen"
   },
   "chapters": {
     "title": "Capítulos",
@@ -1051,7 +1106,10 @@
     "resume_playback": "Reanudar la reproducción",
     "resume_playback_description": "¿Quieres continuar donde lo dejaste o empezar desde el principio?",
     "play_from_start": "Reproducir desde el principio",
-    "continue_from": "Continuar desde {{time}}"
+    "continue_from": "Continuar desde {{time}}",
+    "episode_number": "Episodio {{episode_number}}",
+    "episodes_load_failed": "No se pudieron cargar los capítulos.",
+    "quality_auto": "Auto"
   },
   "live_tv": {
     "title": "TV en directo",
@@ -1191,7 +1249,8 @@
       "required_season_requests_one": "Necesitas tener al menos {{count}} solicitud de temporada restante para enviar una solicitud de esta serie.",
       "required_season_requests_other": "Necesitas tener al menos {{count}} solicitudes de temporada restantes para enviar una solicitud de esta serie.",
       "required_season_requests": "Necesitas tener al menos {{count}} solicitudes de temporada restantes para enviar una solicitud de esta serie."
-    }
+    },
+    "no_tags": "Sin etiquetas"
   },
   "awards": {
     "won_oscar": "{{count}} Óscar ganado",
@@ -1208,7 +1267,11 @@
     "play_button": "Botón de reproducción",
     "play_hint": "Toca para reproducir el contenido",
     "toggle_orientation": "Cambiar orientación de la pantalla",
-    "toggle_orientation_hint": "Cambia la orientación de la pantalla entre vertical y horizontal"
+    "toggle_orientation_hint": "Cambia la orientación de la pantalla entre vertical y horizontal",
+    "cast_button": "Botón de transmitir",
+    "cast_connected": "Conectado",
+    "cast_not_connected": "Sin conectar",
+    "playback_position": "Posición de reproducción"
   },
   "not_found": {
     "title": "Esta pantalla no existe.",
@@ -1292,7 +1355,9 @@
       "title": "Ordenar por",
       "alphabetical": "Alfabéticamente",
       "date_created": "Fecha de creación"
-    }
+    },
+    "next_track": "Siguiente canción",
+    "pause": "Pausa"
   },
   "watchlists": {
     "title": "Listas de seguimiento",
@@ -1337,7 +1402,34 @@
     "remove_item_message": "¿Eliminar\"{{name}}\" de esta lista de seguimiento?",
     "loading": "Cargando listas de seguimiento...",
     "no_compatible_watchlists": "No hay listas de seguimiento compatibles",
-    "create_one_first": "Crear una lista vigilada que acepte este tipo de contenido"
+    "create_one_first": "Crear una lista vigilada que acepte este tipo de contenido",
+    "all_types": "Todos los tipos",
+    "movies_only": "Solo películas",
+    "series_only": "Solo series",
+    "episodes_only": "Solo capítulos",
+    "sort_custom": "Orden personalizado",
+    "sort_name": "Nombre",
+    "sort_date_added": "Fecha en que se agregó",
+    "sort_release_date": "Fecha de estreno",
+    "load_failed_title": "No se pudieron cargar tus listas",
+    "load_failed_description": "No se pudo llegar al servidor de Streamystats o respondió con un error. Inténtalo de nuevo.",
+    "item_count_one": "{{count}} título",
+    "item_count_other": "{{count}} títulos",
+    "item_count": "{{count}} títulos",
+    "toasts": {
+      "created": "Lista creada",
+      "updated": "Lista actualizada",
+      "deleted": "Lista borrada",
+      "added_to": "Agregado a {{name}}",
+      "added": "Agregado a la lista",
+      "removed_from": "Quitado de {{name}}",
+      "removed": "Quitado de la lista",
+      "create_failed": "No se pudo crear la lista",
+      "update_failed": "No se pudo guardar la lista",
+      "delete_failed": "No se pudo borrar la lista",
+      "add_failed": "No se pudo agregar a la lista",
+      "remove_failed": "No se pudo quitar de la lista"
+    }
   },
   "playback_speed": {
     "title": "Velocidad de reproducción",
@@ -1517,5 +1609,148 @@
     "audio_and_subtitles": "Audio y subtítulos",
     "home_my_list": "Mi lista",
     "home_top_10": "Top 10 en JuanFlix"
+  },
+  "cast": {
+    "output": {
+      "title": "Reproducir en",
+      "this_phone": "Este teléfono",
+      "this_tablet": "Esta tablet",
+      "this_iphone": "Este iPhone",
+      "this_ipad": "Este iPad",
+      "playing": "Reproduciendo",
+      "continue_here": "Seguir aquí",
+      "continue_here_failed": "Este video no pudo seguir aquí, así que continúa en el receptor.",
+      "continue_here_stopped": "Este video se detuvo en el receptor pero no pudo seguir aquí.",
+      "switch_failed_going_back": "No se pudo cambiar a esa tele, así que vuelve a {{name}}.",
+      "receiver_failed_title": "Se detuvo la reproducción en {{name}}",
+      "receiver_failed": "{{title}} no se pudo reproducir ahí.",
+      "receiver_failed_play_here": "Puedes verlo aquí desde donde quedó.",
+      "cast_caption": "Chromecast",
+      "searching": "Buscando dispositivos",
+      "no_devices": "No se encontraron dispositivos",
+      "play_services_missing": "Para transmitir se necesitan los servicios de Google Play",
+      "play_services_update": "Para transmitir hay que actualizar los servicios de Google Play",
+      "play_services_action": "Obtener",
+      "connecting": "Conectando",
+      "connected": "Chromecast, conectado",
+      "reconnecting": "Reconectando",
+      "change": "Cambiar",
+      "mute": "Silenciar",
+      "unmute": "Activar sonido",
+      "volume": "Volumen",
+      "remote": "Control remoto",
+      "disconnect": "Desconectar",
+      "device_gone": "Este dispositivo ya no está en la red",
+      "receiver_unavailable": "El receptor no pudo iniciarse en este dispositivo",
+      "network": "Se perdió la conexión con este dispositivo",
+      "failed": "Falló la conexión",
+      "airplay": "AirPlay…",
+      "airplay_caption": "Selector del sistema"
+    }
+  },
+  "more": {
+    "your_media": "Tu contenido"
+  },
+  "audiobooks": {
+    "title": "Audiolibros",
+    "tabs": {
+      "listen_now": "Escuchar ahora",
+      "books": "Libros",
+      "authors": "Autores"
+    },
+    "continue_listening": "Seguir escuchando",
+    "recently_added": "Agregados recientemente",
+    "downloaded": "Descargados",
+    "no_books": "No hay audiolibros en esta biblioteca",
+    "no_downloaded_books": "No hay audiolibros descargados. Descarga uno para escucharlo sin internet.",
+    "no_authors": "No se encontraron autores. Los autores vienen de la etiqueta de artista del álbum de los archivos.",
+    "failed_to_load_library": "No se pudo cargar la biblioteca",
+    "failed_to_load": "No se pudo cargar este libro",
+    "not_downloaded": "Este libro no está descargado",
+    "book_not_found": "Libro no encontrado",
+    "search_placeholder": "Buscar título, autor o narrador",
+    "sort": {
+      "title": "Ordenar por",
+      "by_title": "Título",
+      "by_author": "Autor",
+      "by_added": "Agregados recientemente",
+      "by_listened": "Escuchados recientemente"
+    },
+    "filter": {
+      "title": "Mostrar",
+      "all": "Todos los libros",
+      "unstarted": "Sin empezar",
+      "started": "En curso",
+      "finished": "Terminados"
+    },
+    "book_count": "{{count}} libros",
+    "book_count_one": "{{count}} libro",
+    "book_count_other": "{{count}} libros",
+    "chapter_count": "{{count}} capítulos",
+    "chapter_count_one": "{{count}} capítulo",
+    "chapter_count_other": "{{count}} capítulos",
+    "chapter_of": "{{current}} de {{total}}",
+    "length_hours": "{{hours}} h {{minutes}} min",
+    "length_minutes": "{{minutes}} min",
+    "time_left_hours": "Quedan {{hours}} h {{minutes}} min",
+    "time_left_minutes": "Quedan {{minutes}} min",
+    "book_left_percent": "{{left}} · {{percent}}%",
+    "read_by": "Narrado por {{names}}",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "resume": "Continuar",
+    "listen_again": "Escuchar de nuevo",
+    "play_from_start": "Reproducir desde el principio",
+    "finished": "Terminado",
+    "mark_finished": "Marcar como terminado",
+    "mark_unfinished": "Marcar como no terminado",
+    "download": "Descargar",
+    "cancel_download": "Cancelar descarga",
+    "delete_download": "Borrar descarga",
+    "download_unavailable": "Algunas partes solo se pueden ver en línea con conversión y no se descargaron",
+    "go_to_author": "Ir al autor",
+    "more": "Más",
+    "less": "Menos",
+    "now_playing": "Reproduciendo ahora",
+    "nothing_playing": "Ningún libro en reproducción",
+    "up_next": "A continuación",
+    "queue_empty": "No hay libros en cola. Agrega uno desde su menú.",
+    "previous_chapter": "Capítulo anterior",
+    "next_chapter": "Capítulo siguiente",
+    "skip_back_seconds": "Atrás {{seconds}} segundos",
+    "skip_forward_seconds": "Adelante {{seconds}} segundos",
+    "output": "Salida",
+    "bookmark": "Marcador",
+    "bookmarks": "Marcadores",
+    "add_bookmark": "Agregar un marcador aquí",
+    "bookmark_added": "Marcador agregado en {{time}}",
+    "no_bookmarks": "Aún no hay marcadores",
+    "sleep": {
+      "title": "Temporizador",
+      "off": "Apagado",
+      "minutes": "{{count}} minutos",
+      "minutes_one": "{{count}} minuto",
+      "minutes_other": "{{count}} minutos",
+      "end_of_chapter": "Fin del capítulo",
+      "chapter_short": "Capítulo"
+    },
+    "settings": {
+      "playback_title": "Reproducción",
+      "playback_description": "Los botones de saltar también fijan lo que saltan la pantalla de bloqueo y los audífonos.",
+      "skip_back": "Saltar atrás",
+      "skip_forward": "Saltar adelante",
+      "seconds": "{{count}} segundos",
+      "seconds_one": "{{count}} segundo",
+      "seconds_other": "{{count}} segundos",
+      "auto_rewind": "Retroceder al continuar",
+      "auto_rewind_hint": "Retrocede unos segundos después de una pausa, más mientras más larga fue.",
+      "storage_title": "Descargas y caché",
+      "storage_description": "La siguiente parte de un libro en varios archivos se trae por adelantado a la caché de audio compartida con la música.",
+      "cache_next_part": "Guardar en caché la siguiente parte",
+      "delete_downloads": "Borrar audiolibros descargados",
+      "delete_downloads_confirm": "¿Borrar todos los audiolibros descargados de este dispositivo?",
+      "downloads_deleted": "Audiolibros descargados borrados",
+      "delete_downloads_failed": "Algunos audiolibros descargados no se pudieron borrar"
+    }
   }
 }
