@@ -9,6 +9,11 @@ import {
 } from "@/constants/TVSizes";
 import { TVHomeBackdrop, type TVHomeBackdropRef } from "./TVHomeBackdrop";
 
+// The preview clip needs a native video view; covered in its own test.
+jest.mock("@/components/juanflix/PreviewVideo", () => ({
+  PreviewVideo: () => null,
+}));
+
 jest.mock(
   "@/providers/JellyfinProvider",
   () =>

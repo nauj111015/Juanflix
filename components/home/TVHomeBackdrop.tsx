@@ -12,6 +12,7 @@ import React, {
 } from "react";
 import { Animated, Easing, useWindowDimensions, View } from "react-native";
 import { Image, prefetchServerImage } from "@/components/common/ServerImage";
+import { PreviewVideo } from "@/components/juanflix/PreviewVideo";
 import {
   TV_BACKDROP_CROSSFADE_MS,
   TV_BACKDROP_DEBOUNCE_MS,
@@ -257,6 +258,8 @@ export const TVHomeBackdrop = React.memo(
             />
           )}
         </Animated.View>
+        {/* JuanFlix: a silent clip once the focus rests on a title */}
+        <PreviewVideo item={focusedItem} />
         {/* Gradient overlays for readability */}
         <LinearGradient
           colors={["rgba(0,0,0,0.3)", "rgba(0,0,0,0.7)", "rgba(0,0,0,0.95)"]}

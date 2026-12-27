@@ -624,9 +624,10 @@ export const Home = () => {
   // state row focus gets no handler and does no backdrop work. While waiting
   // for initial hero load, a temporary handler records user navigation so a
   // late hero does not steal focus.
-  const isBackdropVisible = Boolean(
-    !heroSlotActive && settings.showHomeBackdrop,
-  );
+  // JuanFlix: the backdrop also runs under the hero, where it is hidden
+  // until the focus moves down to the rows, so a resting focus there always
+  // gets its picture and its preview clip.
+  const isBackdropVisible = Boolean(settings.showHomeBackdrop);
   const backdropRef = useRef<TVHomeBackdropRef>(null);
   const handleItemFocus = useCallback((item: BaseItemDto) => {
     backdropRef.current?.handleItemFocus(item);
@@ -635,7 +636,7 @@ export const Home = () => {
     userFocusedDuringHeroWaitRef.current = true;
   }, []);
   let onItemFocus: ((item: BaseItemDto) => void) | undefined;
-  if (isBackdropVisible) {
+  if (isBackdropVisible && !showHeroSkeleton) {
     onItemFocus = handleItemFocus;
   } else if (
     initialFocusOwner.current === null &&

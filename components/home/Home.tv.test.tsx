@@ -32,6 +32,11 @@ import { updateTVDiscovery } from "@/utils/tvDiscovery/sync";
 import { Home } from "./Home.tv";
 import { resetHomeInitialFocus } from "./useHomeInitialFocus";
 
+// The preview clip needs a native video view; covered in its own test.
+jest.mock("@/components/juanflix/PreviewVideo", () => ({
+  PreviewVideo: () => null,
+}));
+
 // JuanFlix's own rows (My list, Top 10, genres) are covered in
 // utils/juanflix/homeSections.test.ts; left out here so the virtualized list
 // keeps the upstream rows these tests look for on screen.
@@ -1149,12 +1154,13 @@ describe("Home.tv behaviours", () => {
     );
   });
 
+  // JuanFlix: with the hero shown, a row's focus still loads its backdrop
+  // (and its preview clip) behind the rows; tested below.
   test.each([
     [
       "the backdrop is off",
       { showHeroCarousel: false, showHomeBackdrop: false },
     ],
-    ["the hero is shown", { showHeroCarousel: true, showHomeBackdrop: true }],
   ])(
     "a focus move in a row does no backdrop work when %s",
     async (_, settings) => {
@@ -1180,6 +1186,29 @@ describe("Home.tv behaviours", () => {
       );
     },
   );
+
+  test("JuanFlix: a row's focus loads its backdrop under the hero too", async () => {
+    withSettings({ showHeroCarousel: true, showHomeBackdrop: true });
+
+    await render(<Home />, { wrapper: Wrapper });
+    await screen.findByText("LatestMovie 0");
+    await act(async () => {
+      jest.advanceTimersByTime(PAST_BACKDROP);
+    });
+
+    await act(async () => {
+      fireEvent(card("LatestMovie-0"), "focus");
+    });
+    await act(async () => {
+      jest.advanceTimersByTime(PAST_BACKDROP);
+    });
+
+    expect(prefetchServerImage).toHaveBeenCalledWith(
+      expect.stringContaining("/Items/LatestMovie-0/Images/Backdrop"),
+      expect.anything(),
+      "disk",
+    );
+  });
 
   test("virtualizes vertical sections instead of eagerly mounting all 15 custom rows", async () => {
     const sections = Array.from({ length: 15 }, (_, index) => ({

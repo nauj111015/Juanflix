@@ -75,3 +75,18 @@ export const PREFERRED_HOME_GENRES = [
   "Drama",
   "Familia",
 ];
+
+/** How long the focus rests on a title before its preview starts. */
+export const PREVIEW_DELAY_MS = 2000;
+
+/** How long a preview plays before it fades back to the picture. */
+export const PREVIEW_DURATION_MS = 30_000;
+
+/** Previews are small: the server transcodes them down to this. */
+export const PREVIEW_MAX_BITRATE = 3_000_000;
+
+/** Where in the title a preview starts, as a share of its length... */
+export const PREVIEW_START_RATIO = 0.2;
+
+/** ...but never later than this, in seconds, so a long film skips its opening, not its plot. */
+export const PREVIEW_MAX_START_SEC = 600;
