@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,7 +37,10 @@ fun BrightnessSliderView(viewModel: PlayerViewModel, controller: BrightnessContr
     Box(
         modifier = Modifier
             .width(36.dp)
-            .height(180.dp)
+            // At most 180dp, less on a short landscape phone, so the slider
+            // never reaches the timeline under it.
+            .heightIn(max = 180.dp)
+            .fillMaxHeight()
             .clip(RoundedCornerShape(18.dp))
             .background(PlayerPillBackground),
         contentAlignment = Alignment.BottomCenter
@@ -72,7 +76,10 @@ fun VolumeSliderView(viewModel: PlayerViewModel, controller: SystemVolumeControl
     Box(
         modifier = Modifier
             .width(36.dp)
-            .height(180.dp)
+            // At most 180dp, less on a short landscape phone, so the slider
+            // never reaches the timeline under it.
+            .heightIn(max = 180.dp)
+            .fillMaxHeight()
             .clip(RoundedCornerShape(18.dp))
             .background(PlayerPillBackground),
         contentAlignment = Alignment.BottomCenter

@@ -1232,11 +1232,18 @@ class PlayerViewModel : PlayerEngine.Delegate {
 
         val remaining = duration - pos
         val countdownSecs = next.countdownSeconds
-        val shouldArm = countdownSecs > 0 && remaining <= countdownSecs && remaining > 0
+        val creditsStart = CreditsStart.find(
+            outroStarts = segments.filter { it.type == "Outro" }.map { it.startSec },
+            chapters = chapters.map { it.name to it.startSec },
+            duration = duration,
+        )
+        val inCredits = creditsStart != null && pos >= creditsStart
+        val shouldArm = countdownSecs > 0 && remaining > 0 &&
+            (remaining <= countdownSecs || inCredits)
 
         if (shouldArm) {
             if (countdownRemaining == null) {
-                startCountdown(remaining)
+                startCountdown(minOf(remaining, countdownSecs.toDouble()))
             }
         }
     }

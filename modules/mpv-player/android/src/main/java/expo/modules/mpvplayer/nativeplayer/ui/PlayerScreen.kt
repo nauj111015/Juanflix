@@ -137,7 +137,9 @@ fun PlayerScreen(
                 .windowInsetsPadding(
                     WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
                 )
-                .padding(horizontal = 20.dp),
+                // Keeps the sliders between the top bar and the bottom bar's
+                // chapter label, timeline and action row.
+                .padding(start = 20.dp, end = 20.dp, top = 64.dp, bottom = 150.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (viewModel.uiOptions.showBrightnessSlider && viewModel.capabilities.brightness &&
