@@ -118,8 +118,10 @@ jobs:
           target: google_apis
           emulator-boot-timeout: 900
           disable-animations: true
+          ram-size: 4096M
           script: |
             adb wait-for-device; for i in 1 2 3 4 5 6; do adb shell pm path android > /dev/null 2>&1 && break; sleep 10; done
+            sleep 30
             for i in 1 2 3; do adb install -r android/app/build/outputs/apk/release/app-release.apk && break; sleep 20; done
             adb reverse tcp:18096 tcp:18096
             mkdir -p capturas && cd capturas && python3 ../e2e/bench/maestro.py --flow ../e2e/suites/juanflix/flows/recorrido-celular.yml --timeout 900 --env USERNAME=syncplay-host --env PASSWORD=SyncPlay-local-2026
@@ -248,7 +250,7 @@ jobs:
         timeout-minutes: 25
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
-          api-level: 34
+          api-level: 31
           arch: x86
           target: android-tv
           emulator-boot-timeout: 900
@@ -258,6 +260,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 2048
           script: |
             adb wait-for-device; for i in 1 2 3 4 5 6; do adb shell pm path android > /dev/null 2>&1 && break; sleep 10; done
+            sleep 30
             for i in 1 2 3; do adb install -r android/app/build/outputs/apk/release/app-release.apk && break; sleep 20; done
             adb wait-for-device && adb devices
             adb reverse tcp:18096 tcp:18096
