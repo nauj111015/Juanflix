@@ -11,7 +11,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # contents: write only to push the screenshots to their own branch.
+  contents: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -119,6 +120,21 @@ jobs:
             adb install -r android/app/build/outputs/apk/release/app-release.apk
             adb reverse tcp:18096 tcp:18096
             mkdir -p capturas && cd capturas && python3 ../e2e/bench/maestro.py --flow ../e2e/suites/juanflix/flows/recorrido-celular.yml --timeout 900 --env USERNAME=syncplay-host --env PASSWORD=SyncPlay-local-2026
+
+      - name: 🖼️ Push the screenshots to their branch
+        # Kept on a branch of their own (capturas-<run>-<job>), which a session can fetch with git.
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIR: capturas
+        run: |
+          set -e
+          mkdir -p /tmp/shots && find "$DIR" ~/.maestro/tests -name '*.png' -exec cp {} /tmp/shots/ \; || true
+          cd /tmp/shots
+          git init -q && git checkout -q -b capturas
+          git config user.name "juanflix-ci" && git config user.email "ci@juanflix.cl"
+          git add -A && git commit -qm "Capturas ${{ github.run_id }} ${{ github.job }}" || exit 0
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" "capturas:capturas-${{ github.run_id }}-${{ github.job }}"
 
       - name: 📤 Upload the screenshots
         if: always()
@@ -235,6 +251,21 @@ jobs:
             adb install -r android/app/build/outputs/apk/release/app-release.apk
             adb reverse tcp:18096 tcp:18096
             mkdir -p capturas-tv && cd capturas-tv && python3 ../e2e/bench/maestro.py --flow ../e2e/suites/juanflix/flows/recorrido-tv.yml --timeout 900 --env USERNAME=syncplay-host --env PASSWORD=SyncPlay-local-2026
+
+      - name: 🖼️ Push the screenshots to their branch
+        # Kept on a branch of their own (capturas-<run>-<job>), which a session can fetch with git.
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIR: capturas-tv
+        run: |
+          set -e
+          mkdir -p /tmp/shots && find "$DIR" ~/.maestro/tests -name '*.png' -exec cp {} /tmp/shots/ \; || true
+          cd /tmp/shots
+          git init -q && git checkout -q -b capturas
+          git config user.name "juanflix-ci" && git config user.email "ci@juanflix.cl"
+          git add -A && git commit -qm "Capturas ${{ github.run_id }} ${{ github.job }}" || exit 0
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" "capturas:capturas-${{ github.run_id }}-${{ github.job }}"
 
       - name: 📤 Upload the screenshots
         if: always()

@@ -55,6 +55,7 @@ export const SeriesPlayButton: React.FC<Props> = ({ episodes, isOffline }) => {
 
   return (
     <Pressable
+      testID='series-play-button'
       onPress={onPress}
       accessibilityRole='button'
       accessibilityLabel={label}

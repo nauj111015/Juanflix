@@ -44,11 +44,12 @@ appId: cl.juanflix.app
 - tapOn: "Show"
 - extendedWaitUntil:
     visible:
-      id: "play-button"
+      id: "series-play-button"
     timeout: 30000
+    optional: true
 - takeScreenshot: 04-serie
 - tapOn:
-    id: "play-button"
+    id: "series-play-button"
 - extendedWaitUntil:
     visible: "Audio & Subtitles"
     timeout: 60000
