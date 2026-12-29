@@ -96,3 +96,10 @@ export const PREVIEW_MAX_START_SEC = 600;
 
 /** A screen this wide on its shorter side, in dp, is a tablet (Android's sw600dp). */
 export const TABLET_MIN_SHORT_SIDE_DP = 600;
+
+/** The TV side menu: its width folded (icons only) and opened (with labels). */
+export const TV_SIDE_NAV_FOLDED_WIDTH = 72;
+export const TV_SIDE_NAV_OPEN_WIDTH = 280;
+
+/** How long the TV side menu waits after the focus leaves it before folding. */
+export const TV_SIDE_NAV_FOLD_DELAY_MS = 120;

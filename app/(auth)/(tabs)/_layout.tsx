@@ -5,10 +5,10 @@ import { useTranslation } from "react-i18next";
 import { Platform, View } from "react-native";
 import { SystemBars } from "react-native-edge-to-edge";
 import { StartupSound } from "@/components/juanflix/StartupSound";
+import { TVSideNav } from "@/components/juanflix/TVSideNav";
 import { RouteErrorBoundary } from "@/components/RouteErrorBoundary";
 import { TabsIndexGate } from "@/components/TabsIndexGate";
 import type { TVNavBarTab } from "@/components/tv/TVNavBar";
-import { TVNavBar } from "@/components/tv/TVNavBar";
 import useRouter from "@/hooks/useAppRouter";
 import { useOrientation } from "@/hooks/useOrientation";
 import {
@@ -113,17 +113,11 @@ function TVTabLayout() {
     <View style={{ flex: 1 }}>
       <SystemBars hidden={false} style='light' />
       <Stack screenOptions={{ headerShown: false, animation: "none" }} />
-      <TVNavBar
+      {/* JuanFlix: the menu is a column of icons on the left, not a top bar. */}
+      <TVSideNav
         tabs={tabs}
         activeTabKey={activeTabKey}
         onTabChange={handleTabChange}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 1000,
-        }}
       />
     </View>
   );
