@@ -83,6 +83,8 @@ jobs:
           NODE_ENV: production
           # The test build signs in to the throwaway server below instead of juanflix.cl.
           EXPO_PUBLIC_JUANFLIX_SERVER_URL: http://127.0.0.1:18096
+          # Only the emulator's ABI: a smaller APK and a shorter build.
+          ORG_GRADLE_PROJECT_reactNativeArchitectures: x86_64
         run: bun run build:android:local
 
       - name: 🎬 Start and seed the throwaway Jellyfin
@@ -117,7 +119,8 @@ jobs:
           emulator-boot-timeout: 900
           disable-animations: true
           script: |
-            adb install -r android/app/build/outputs/apk/release/app-release.apk
+            adb wait-for-device; for i in 1 2 3 4 5 6; do adb shell pm path android > /dev/null 2>&1 && break; sleep 10; done
+            for i in 1 2 3; do adb install -r android/app/build/outputs/apk/release/app-release.apk && break; sleep 20; done
             adb reverse tcp:18096 tcp:18096
             mkdir -p capturas && cd capturas && python3 ../e2e/bench/maestro.py --flow ../e2e/suites/juanflix/flows/recorrido-celular.yml --timeout 900 --env USERNAME=syncplay-host --env PASSWORD=SyncPlay-local-2026
 
@@ -131,9 +134,11 @@ jobs:
           set -e
           mkdir -p /tmp/shots && find "$DIR" ~/.maestro/tests -name '*.png' -exec cp {} /tmp/shots/ \; || true
           cd /tmp/shots
+          [ -n "$(ls -A)" ] || { echo "No screenshots"; exit 0; }
           git init -q && git checkout -q -b capturas
           git config user.name "juanflix-ci" && git config user.email "ci@juanflix.cl"
-          git add -A && git commit -qm "Capturas ${{ github.run_id }} ${{ github.job }}" || exit 0
+          git add -A
+          git commit -qm "Capturas ${{ github.run_id }} ${{ github.job }}"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" "capturas:capturas-${{ github.run_id }}-${{ github.job }}"
 
       - name: 📤 Upload the screenshots
@@ -214,6 +219,7 @@ jobs:
           NODE_ENV: production
           # The test build signs in to the throwaway server below instead of juanflix.cl.
           EXPO_PUBLIC_JUANFLIX_SERVER_URL: http://127.0.0.1:18096
+          ORG_GRADLE_PROJECT_reactNativeArchitectures: x86
         run: bun run build:android:local
 
       - name: 🎬 Start and seed the throwaway Jellyfin
@@ -248,7 +254,8 @@ jobs:
           emulator-boot-timeout: 900
           disable-animations: true
           script: |
-            adb install -r android/app/build/outputs/apk/release/app-release.apk
+            adb wait-for-device; for i in 1 2 3 4 5 6; do adb shell pm path android > /dev/null 2>&1 && break; sleep 10; done
+            for i in 1 2 3; do adb install -r android/app/build/outputs/apk/release/app-release.apk && break; sleep 20; done
             adb reverse tcp:18096 tcp:18096
             mkdir -p capturas-tv && cd capturas-tv && python3 ../e2e/bench/maestro.py --flow ../e2e/suites/juanflix/flows/recorrido-tv.yml --timeout 900 --env USERNAME=syncplay-host --env PASSWORD=SyncPlay-local-2026
 
@@ -262,9 +269,11 @@ jobs:
           set -e
           mkdir -p /tmp/shots && find "$DIR" ~/.maestro/tests -name '*.png' -exec cp {} /tmp/shots/ \; || true
           cd /tmp/shots
+          [ -n "$(ls -A)" ] || { echo "No screenshots"; exit 0; }
           git init -q && git checkout -q -b capturas
           git config user.name "juanflix-ci" && git config user.email "ci@juanflix.cl"
-          git add -A && git commit -qm "Capturas ${{ github.run_id }} ${{ github.job }}" || exit 0
+          git add -A
+          git commit -qm "Capturas ${{ github.run_id }} ${{ github.job }}"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" "capturas:capturas-${{ github.run_id }}-${{ github.job }}"
 
       - name: 📤 Upload the screenshots

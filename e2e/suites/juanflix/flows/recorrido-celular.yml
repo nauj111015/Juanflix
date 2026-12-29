@@ -21,17 +21,20 @@ appId: cl.juanflix.app
 - pressKey: Enter
 - tapOn:
     id: "login-submit"
-- runFlow:
-    when:
-      visible:
-        id: "intro-done"
-    commands:
-      - scrollUntilVisible:
-          element:
-            id: "intro-done"
-          timeout: 30000
-      - tapOn:
-          id: "intro-done"
+# The intro opens over Home a moment after the first sign in; its button is at the end of its list.
+- scrollUntilVisible:
+    element:
+      id: "intro-done"
+    timeout: 30000
+    optional: true
+- tapOn:
+    id: "intro-done"
+    optional: true
+- extendedWaitUntil:
+    notVisible:
+      id: "intro-done"
+    timeout: 15000
+    optional: true
 - extendedWaitUntil:
     visible: "Show"
     timeout: 60000
