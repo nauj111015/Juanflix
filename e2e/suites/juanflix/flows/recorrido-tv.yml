@@ -1,0 +1,68 @@
+# JuanFlix: a walk through the TV app on an Android TV emulator, driven with the remote's
+# arrows, with a screenshot at each step (.github/workflows/juanflix-e2e.yml). Signs in to
+# the throwaway server, looks at Home, opens the side menu, rests on a poster for its
+# preview, and opens a series. Steps the screen may not offer are optional: the screenshots
+# are what a person looks at.
+appId: cl.juanflix.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Username"
+    timeout: 120000
+    optional: true
+- takeScreenshot: tv-01-login
+- tapOn:
+    text: "Username"
+    optional: true
+- inputText: ${USERNAME}
+- pressKey: Enter
+- tapOn:
+    text: "Password"
+    optional: true
+- inputText: ${PASSWORD}
+- pressKey: Enter
+- takeScreenshot: tv-02-login-lleno
+- tapOn:
+    text: "Log in"
+    optional: true
+- extendedWaitUntil:
+    visible: "Show"
+    timeout: 90000
+    optional: true
+- takeScreenshot: tv-03-inicio
+- pressKey: Remote Dpad Down
+- pressKey: Remote Dpad Down
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 4000
+    optional: true
+- takeScreenshot: tv-04-poster-enfocado
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 6000
+    optional: true
+- takeScreenshot: tv-05-vista-previa
+- pressKey: Remote Dpad Left
+- pressKey: Remote Dpad Left
+- pressKey: Remote Dpad Left
+- pressKey: Remote Dpad Left
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 1500
+    optional: true
+- takeScreenshot: tv-06-menu-lateral
+- pressKey: Remote Dpad Down
+- takeScreenshot: tv-07-menu-bajando
+- pressKey: Remote Dpad Right
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 1500
+    optional: true
+- takeScreenshot: tv-08-vuelta-al-contenido
+- pressKey: Remote Dpad Center
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 5000
+    optional: true
+- takeScreenshot: tv-09-ficha
