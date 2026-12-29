@@ -1,0 +1,128 @@
+# JuanFlix: a walk through the phone app on the cloud emulator, with a screenshot at each step
+# for a person to look at before a release (.github/workflows/juanflix-e2e.yml). Signs in to the
+# throwaway server of e2e/suites/syncplay/setup.py, seeded by seed.py ("Show", 12 episodes), opens
+# the series, plays it, opens the audio and subtitles panel, asks for the next episode and closes
+# the player. The device speaks English, so the native player's labels are matched in English.
+appId: cl.juanflix.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "login-username"
+    timeout: 90000
+- takeScreenshot: 01-login
+- tapOn:
+    id: "login-username"
+- inputText: ${USERNAME}
+- tapOn:
+    id: "login-password"
+- inputText: ${PASSWORD}
+- pressKey: Enter
+- tapOn:
+    id: "login-submit"
+- runFlow:
+    when:
+      visible:
+        id: "intro-done"
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: "intro-done"
+          timeout: 30000
+      - tapOn:
+          id: "intro-done"
+- extendedWaitUntil:
+    visible: "Show"
+    timeout: 60000
+- takeScreenshot: 02-inicio
+- scrollUntilVisible:
+    element: "Top 10 on JuanFlix"
+    timeout: 20000
+    optional: true
+- takeScreenshot: 03-inicio-filas
+- tapOn: "Show"
+- extendedWaitUntil:
+    visible:
+      id: "play-button"
+    timeout: 30000
+- takeScreenshot: 04-serie
+- tapOn:
+    id: "play-button"
+- extendedWaitUntil:
+    visible: "Audio & Subtitles"
+    timeout: 60000
+    optional: true
+- takeScreenshot: 05-reproductor
+- tapOn:
+    point: "50%,30%"
+    optional: true
+- takeScreenshot: 06-controles
+- tapOn:
+    text: "Audio & Subtitles"
+    optional: true
+- takeScreenshot: 07-audio-subtitulos
+- tapOn:
+    text: "Close"
+    optional: true
+- tapOn:
+    point: "50%,30%"
+    optional: true
+- tapOn:
+    text: "Next episode"
+    optional: true
+- takeScreenshot: 08-siguiente-0s
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 2000
+    optional: true
+- takeScreenshot: 09-siguiente-02s
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 2000
+    optional: true
+- takeScreenshot: 09-siguiente-04s
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 2000
+    optional: true
+- takeScreenshot: 09-siguiente-06s
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 2000
+    optional: true
+- takeScreenshot: 09-siguiente-08s
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 2000
+    optional: true
+- takeScreenshot: 09-siguiente-10s
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 5000
+    optional: true
+- takeScreenshot: 09-siguiente-15s
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 5000
+    optional: true
+- takeScreenshot: 09-siguiente-20s
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 10000
+    optional: true
+- takeScreenshot: 09-siguiente-30s
+- tapOn:
+    point: "50%,30%"
+    optional: true
+- tapOn:
+    text: "Close"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 11-despues-de-cerrar
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 3000
+    optional: true
+- takeScreenshot: 12-despues-de-cerrar-3s

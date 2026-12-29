@@ -3,7 +3,10 @@
  * family only types a user name and a password; the server list stays
  * reachable through "change server" for anything else.
  */
-export const DEFAULT_SERVER_URL = "https://juanflix.cl";
+// A test build (the cloud emulator's, .github/workflows/juanflix-e2e.yml) points at a
+// throwaway server instead; every other build is juanflix.cl.
+export const DEFAULT_SERVER_URL =
+  process.env.EXPO_PUBLIC_JUANFLIX_SERVER_URL || "https://juanflix.cl";
 
 /** The opening animation, step by step (components/JuanFlixIntro.tsx). */
 export const INTRO_FADE_IN_MS = 450;

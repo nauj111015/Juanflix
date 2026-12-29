@@ -541,6 +541,7 @@ export const PlayButton: React.FC<Props> = ({
   return (
     <View className='flex-1'>
       <TouchableOpacity
+        testID='play-button'
         disabled={!item || !!disabled}
         accessibilityLabel={t("accessibility.play_button")}
         accessibilityHint={t("accessibility.play_hint")}
