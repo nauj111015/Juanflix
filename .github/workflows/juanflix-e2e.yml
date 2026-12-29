@@ -253,9 +253,13 @@ jobs:
           target: android-tv
           emulator-boot-timeout: 900
           disable-animations: true
+          # The 32-bit TV image dropped off adb right after the install with the default memory.
+          ram-size: 2048M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 2048
           script: |
             adb wait-for-device; for i in 1 2 3 4 5 6; do adb shell pm path android > /dev/null 2>&1 && break; sleep 10; done
             for i in 1 2 3; do adb install -r android/app/build/outputs/apk/release/app-release.apk && break; sleep 20; done
+            adb wait-for-device && adb devices
             adb reverse tcp:18096 tcp:18096
             mkdir -p capturas-tv && cd capturas-tv && python3 ../e2e/bench/maestro.py --flow ../e2e/suites/juanflix/flows/recorrido-tv.yml --timeout 900 --env USERNAME=syncplay-host --env PASSWORD=SyncPlay-local-2026
 
