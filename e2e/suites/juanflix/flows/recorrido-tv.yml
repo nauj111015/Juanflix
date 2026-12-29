@@ -13,19 +13,14 @@ appId: cl.juanflix.app
     optional: true
 - takeScreenshot: tv-01-login
 - tapOn:
-    text: "Username"
-    optional: true
+    id: "tv-login-username"
 - inputText: ${USERNAME}
-- pressKey: Enter
 - tapOn:
-    text: "Password"
-    optional: true
+    id: "tv-login-password"
 - inputText: ${PASSWORD}
-- pressKey: Enter
+- hideKeyboard
 - takeScreenshot: tv-02-login-lleno
-- tapOn:
-    text: "Log in"
-    optional: true
+- tapOn: "Log in"
 - extendedWaitUntil:
     visible: "Show"
     timeout: 90000

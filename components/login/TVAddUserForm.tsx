@@ -110,6 +110,7 @@ export const TVAddUserForm: React.FC<TVAddUserFormProps> = ({
           }}
         >
           <TVInput
+            testID='tv-login-username'
             placeholder={t("login.username_placeholder")}
             value={credentials.username}
             onChangeText={(text) =>
@@ -131,6 +132,7 @@ export const TVAddUserForm: React.FC<TVAddUserFormProps> = ({
           }}
         >
           <TVInput
+            testID='tv-login-password'
             placeholder={t("login.password_placeholder")}
             value={credentials.password}
             onChangeText={(text) =>
