@@ -36,14 +36,20 @@ appId: cl.juanflix.app
     timeout: 15000
     optional: true
 - extendedWaitUntil:
-    visible: "Show"
+    visible: "Play"
     timeout: 60000
+    optional: true
 - takeScreenshot: 02-inicio
 - scrollUntilVisible:
     element: "Top 10 on JuanFlix"
     timeout: 20000
     optional: true
 - takeScreenshot: 03-inicio-filas
+# The seeded series is named "Show"; its poster is in a row further down.
+- scrollUntilVisible:
+    element: "Show"
+    timeout: 40000
+- takeScreenshot: 03b-serie-en-inicio
 - tapOn: "Show"
 - extendedWaitUntil:
     visible:
