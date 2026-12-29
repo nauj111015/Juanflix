@@ -9,6 +9,7 @@ import {
   OrientationLock,
   unlockAsync,
 } from "@/packages/expo-screen-orientation";
+import { isTabletScreen } from "@/utils/juanflix/screenForm";
 import { Orientation } from "../packages/expo-screen-orientation.tv";
 
 /**
@@ -84,9 +85,13 @@ export const useOrientation = () => {
     [],
   );
 
+  // JuanFlix: what the app returns to once the player lets go. A phone goes
+  // back to portrait, as streaming apps do, whatever way it was held; a tablet
+  // turns freely.
   const unlockOrientation = useCallback(async () => {
     if (Platform.isTV) return;
-    await unlockAsync();
+    if (isTabletScreen()) await unlockAsync();
+    else await lockAsync(OrientationLock.PORTRAIT_UP);
   }, []);
 
   return {

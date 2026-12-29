@@ -93,3 +93,6 @@ export const PREVIEW_START_RATIO = 0.2;
 
 /** ...but never later than this, in seconds, so a long film skips its opening, not its plot. */
 export const PREVIEW_MAX_START_SEC = 600;
+
+/** A screen this wide on its shorter side, in dp, is a tablet (Android's sw600dp). */
+export const TABLET_MIN_SHORT_SIDE_DP = 600;

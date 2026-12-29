@@ -3,6 +3,8 @@ import { Dimensions } from "react-native";
 import { useOrientation } from "./useOrientation";
 
 const mockGetOrientationAsync = jest.fn();
+const mockLockAsync = jest.fn(async (_lock: number) => {});
+const mockUnlockAsync = jest.fn(async () => {});
 
 jest.mock("@/packages/expo-screen-orientation", () => {
   const actual = jest.requireActual("expo-screen-orientation");
@@ -11,8 +13,8 @@ jest.mock("@/packages/expo-screen-orientation", () => {
     OrientationLock: actual.OrientationLock,
     getOrientationAsync: () => mockGetOrientationAsync(),
     addOrientationChangeListener: () => ({ remove: () => {} }),
-    lockAsync: async () => {},
-    unlockAsync: async () => {},
+    lockAsync: (lock: number) => mockLockAsync(lock),
+    unlockAsync: () => mockUnlockAsync(),
   };
 });
 
@@ -78,5 +80,26 @@ describe("useOrientation", () => {
     await waitFor(() =>
       expect(result.current.orientation).toBe(OrientationLock.LANDSCAPE_LEFT),
     );
+  });
+
+  // JuanFlix: once the player lets go, a phone goes back to portrait and a
+  // tablet turns freely.
+  test.each([
+    ["a phone", { width: 393, height: 851 }, "portrait"],
+    ["a tablet", { width: 1280, height: 800 }, "free"],
+  ])("unlockOrientation on %s", async (_name, screen, expected) => {
+    mockGetOrientationAsync.mockResolvedValue(Orientation.PORTRAIT_UP);
+    windowSpy.mockReturnValue({ ...screen, scale: 2, fontScale: 1 });
+    mockLockAsync.mockClear();
+    mockUnlockAsync.mockClear();
+    const { result } = await renderHook(() => useOrientation());
+    await result.current.unlockOrientation();
+    if (expected === "portrait") {
+      expect(mockLockAsync).toHaveBeenCalledWith(OrientationLock.PORTRAIT_UP);
+      expect(mockUnlockAsync).not.toHaveBeenCalled();
+    } else {
+      expect(mockUnlockAsync).toHaveBeenCalled();
+      expect(mockLockAsync).not.toHaveBeenCalled();
+    }
   });
 });

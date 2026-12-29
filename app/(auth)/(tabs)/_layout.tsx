@@ -10,6 +10,7 @@ import { TabsIndexGate } from "@/components/TabsIndexGate";
 import type { TVNavBarTab } from "@/components/tv/TVNavBar";
 import { TVNavBar } from "@/components/tv/TVNavBar";
 import useRouter from "@/hooks/useAppRouter";
+import { useOrientation } from "@/hooks/useOrientation";
 import {
   isAtTabRoot,
   isTabRoute,
@@ -140,6 +141,13 @@ function NativeTabsLayout() {
   const { t } = useTranslation();
   const { settings } = useSettings();
   const watchlists = showsWatchlists(settings);
+
+  // JuanFlix: the app opens in portrait on a phone, and turns freely on a
+  // tablet; the player locks its own orientation while it is open.
+  const { unlockOrientation } = useOrientation();
+  useEffect(() => {
+    void unlockOrientation();
+  }, [unlockOrientation]);
 
   return (
     <View style={{ flex: 1 }}>
