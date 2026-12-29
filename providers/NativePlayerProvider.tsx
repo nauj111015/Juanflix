@@ -1553,7 +1553,12 @@ const NativePlayerProviderInner: React.FC<{
           // Close the OLD server session only now that the new stream is
           // fully negotiated — a config-build failure above must leave the
           // old session playing and reportable.
-          await reportPlaybackStopped(previous);
+          // JuanFlix: a downloaded episode negotiated nothing with the
+          // server, so the next one does not wait for this report: on a slow
+          // link (a phone at work on mobile data) it held the swap until the
+          // report's timeout. The report queue still sends it first.
+          const stoppedReport = reportPlaybackStopped(previous);
+          if (!previous.offline) await stoppedReport;
           releaseLiveStream(previous);
           // A newer request started during that round trip: yield to it, as
           // the token check above does, so the newest request still wins.

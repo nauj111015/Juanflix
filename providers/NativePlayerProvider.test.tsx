@@ -197,6 +197,8 @@ const mockSeed = {
   extraSubtitleIndices: [] as number[],
   /** `file://` DeliveryUrls the mocked streams carry (sidecars on disk). */
   subtitleDeliveryUrls: {} as Record<number, string>,
+  /** The stream is a downloaded file (JuanFlix: offline swaps). */
+  offline: false,
 };
 /** Undelivered sidecars the mocked config build reports. */
 const mockDeliveryPlan: { remoteUrls: Record<number, string> } = {
@@ -246,7 +248,7 @@ jest.mock("@/utils/nativePlayer/buildNativePlayerConfig", () => ({
             ? { Type: "TvChannel" }
             : { Type: "Episode", SeriesId: "series-1" }),
         },
-        offline: false,
+        offline: mockSeed.offline,
         downloadedItem: null,
         stream: {
           url,
@@ -648,6 +650,7 @@ beforeEach(() => {
   mockSeed.subtitleIndex = -1;
   mockSeed.extraSubtitleIndices = [];
   mockSeed.subtitleDeliveryUrls = {};
+  mockSeed.offline = false;
   mockDeliveryPlan.remoteUrls = {};
   fakeFiles.clear();
   nativePlayerMock.nativePlayerAddExternalSubtitle.mockClear();
@@ -3305,5 +3308,64 @@ describe("the inactivity sign-out", () => {
     );
 
     expect(mockInactivity.pauseInactivityTimer).toHaveBeenCalledTimes(1);
+  });
+});
+
+// JuanFlix: at work on a slow mobile link, a downloaded episode waited for
+// the stop report of the one before it (up to its 15 s timeout) before the
+// next one loaded. A streamed episode still waits: its server session must
+// be closed before the next starts.
+describe("the next episode while the stop report hangs", () => {
+  const holdStops = () => {
+    const pending: Array<() => void> = [];
+    api.mock.resetHandlers();
+    api.mock
+      .onPost("https://jellyfin.example.com/Sessions/Playing/Stopped")
+      .reply(
+        () =>
+          new Promise((resolve) => {
+            pending.push(() => resolve([200, {}]));
+          }),
+      );
+    api.mock.onAny().reply(200, {});
+    return async () => {
+      await act(async () => {
+        for (const release of pending.splice(0)) release();
+      });
+      await settle();
+    };
+  };
+  const next = async () => {
+    await act(async () =>
+      mockNative.emit("onNextEpisodeRequested", {
+        reason: "userTap",
+        positionSec: 1790,
+      }),
+    );
+    await settle();
+  };
+
+  test("loads at once from a download", async () => {
+    mockSeed.offline = true;
+    await mount();
+    await open("item-1");
+    const release = holdStops();
+
+    await next();
+
+    expect(mockNative.loaded).toHaveLength(1);
+    await release();
+  });
+
+  test("waits for it when streamed", async () => {
+    await mount();
+    await open("item-1");
+    const release = holdStops();
+
+    await next();
+    expect(mockNative.loaded).toHaveLength(0);
+
+    await release();
+    expect(mockNative.loaded).toHaveLength(1);
   });
 });
