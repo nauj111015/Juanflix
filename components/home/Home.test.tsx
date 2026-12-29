@@ -41,6 +41,9 @@ jest.mock(
 jest.mock("@/components/juanflix/JuanFlixHero", () => ({
   JuanFlixHero: () => null,
 }));
+jest.mock("@/components/home/HomeHeroCarousel", () => ({
+  HomeHeroCarousel: () => null,
+}));
 jest.mock("@/providers/IntroSheetProvider", () => ({
   useIntroSheet: () => ({ showIntro: () => {} }),
 }));
