@@ -26,6 +26,15 @@ appId: cl.juanflix.app
     timeout: 90000
     optional: true
 - takeScreenshot: tv-03-inicio
+# Built as release 1, so the update prompt must come up within seconds.
+- extendedWaitUntil:
+    visible: "A new version of JuanFlix"
+    timeout: 30000
+    optional: true
+- takeScreenshot: tv-03b-aviso-actualizacion
+- tapOn:
+    text: "Not now"
+    optional: true
 - pressKey: Remote Dpad Down
 - pressKey: Remote Dpad Down
 - extendedWaitUntil:

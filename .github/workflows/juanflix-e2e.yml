@@ -221,6 +221,8 @@ jobs:
           NODE_ENV: production
           # The test build signs in to the throwaway server below instead of juanflix.cl.
           EXPO_PUBLIC_JUANFLIX_SERVER_URL: http://127.0.0.1:18096
+          # An old release number, so the TV offers the newest one and the walk sees the prompt.
+          EXPO_PUBLIC_GIT_RUN_NUMBER: "1"
           ORG_GRADLE_PROJECT_reactNativeArchitectures: x86
         run: bun run build:android:local
 
