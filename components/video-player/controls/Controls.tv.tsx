@@ -67,6 +67,7 @@ import {
 import { isLiveTvItem } from "@/utils/jellyfin/media/isLiveTvItem";
 import { getPlayingRunTimeTicks } from "@/utils/jellyfin/mediaSourceVersion";
 import { streamLanguageName } from "@/utils/jellyfin/trackLabel";
+import { creditsStartMs } from "@/utils/juanflix/creditsStart";
 import { requestTVFocus } from "@/utils/requestTVFocus";
 import { useSegments } from "@/utils/segments";
 import { rememberSeriesTrackFromRow } from "@/utils/seriesTrackMemory";
@@ -561,8 +562,27 @@ export const Controls: FC<Props> = ({
     // An episode has a next item when the series does; anything else only
     // when a play queue holds it, and a queue continues whatever it plays.
     if (!nextItem) return false;
-    return remainingTime > 0 && remainingTime <= NEXT_EPISODE_COUNTDOWN_MS;
-  }, [nextItem, remainingTime]);
+    if (!(remainingTime > 0)) return false;
+    if (remainingTime <= NEXT_EPISODE_COUNTDOWN_MS) return true;
+    // JuanFlix: from the start of the credits, as Netflix does, unless a
+    // scene follows them.
+    const credits = creditsStartMs(
+      (segments?.creditSegments ?? []).map((c) => c.startTime * 1000),
+      item.Chapters ?? [],
+      maxMs,
+    );
+    return (
+      credits !== undefined && currentTime >= credits && !hasContentAfterCredits
+    );
+  }, [
+    nextItem,
+    remainingTime,
+    segments,
+    item.Chapters,
+    maxMs,
+    currentTime,
+    hasContentAfterCredits,
+  ]);
 
   // Simple boolean - when skip cards or countdown are visible, they have focus
   const isSkipOrCountdownVisible = useMemo(() => {
