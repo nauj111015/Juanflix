@@ -116,4 +116,23 @@ describe("tv tab index screens", () => {
     expect(options.headerShown).toBe(false);
     expect(options.headerTransparent).toBe(true);
   });
+
+  test("stackScreenOptions fades a TV page in over black", () => {
+    const options = requireOnPlatform(
+      { OS: "android", isTV: true },
+      () =>
+        require("@/components/stacks/NestedTabPageStack").stackScreenOptions,
+    );
+    expect(options.animation).toBe("fade");
+    expect(options.contentStyle).toEqual({ backgroundColor: "black" });
+  });
+
+  test("stackScreenOptions keeps the platform animation on phones", () => {
+    const options = requireOnPlatform(
+      { OS: "android", isTV: false },
+      () =>
+        require("@/components/stacks/NestedTabPageStack").stackScreenOptions,
+    );
+    expect(options.animation).toBeUndefined();
+  });
 });

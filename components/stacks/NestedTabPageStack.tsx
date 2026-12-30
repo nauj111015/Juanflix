@@ -3,6 +3,7 @@ import type { TFunction } from "i18next";
 import type { ComponentProps } from "react";
 import { Platform } from "react-native";
 import { HeaderGradient } from "@/components/common/HeaderGradient";
+import { TV_SCREEN_FADE_MS } from "@/constants/JuanFlix";
 
 type ICommonScreenOptions = ComponentProps<typeof Stack.Screen>["options"];
 
@@ -27,7 +28,15 @@ export const stackScreenOptions: ICommonScreenOptions = {
   // frames the stack at the bar's 104pt height, then relayouts full-screen,
   // which is the visible upward jump on tab mount.
   ...(Platform.isTV
-    ? { headerShown: false, headerTransparent: Platform.OS === "ios" }
+    ? {
+        headerShown: false,
+        headerTransparent: Platform.OS === "ios",
+        // JuanFlix: a title page fades in over black, Netflix style, instead
+        // of the platform's quick slide, which reads as a jolt on a TV.
+        animation: "fade",
+        animationDuration: TV_SCREEN_FADE_MS,
+        contentStyle: { backgroundColor: "black" },
+      }
     : {}),
   headerBackground:
     Platform.OS === "ios" && !Platform.isTV
