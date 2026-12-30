@@ -96,23 +96,14 @@ export default function TVUpdateModalPage() {
             </View>
           ) : (
             <View style={styles.buttons}>
-              <TVButton
-                onPress={update}
-                hasTVPreferredFocus
-                variant='primary'
-                style={styles.button}
-              >
+              <TVButton onPress={update} hasTVPreferredFocus variant='primary'>
                 <Text
                   style={[styles.nowLabel, { fontSize: typography.callout }]}
                 >
                   {t("juanflix.update_now")}
                 </Text>
               </TVButton>
-              <TVButton
-                onPress={close}
-                variant='secondary'
-                style={styles.button}
-              >
+              <TVButton onPress={close} variant='secondary'>
                 <Text
                   style={[styles.laterLabel, { fontSize: typography.callout }]}
                 >
@@ -143,7 +134,6 @@ const styles = StyleSheet.create({
   title: { color: "#fff", fontWeight: "700", marginBottom: 16 },
   body: { color: "rgba(255,255,255,0.75)", marginBottom: 40 },
   buttons: { flexDirection: "row", gap: 24 },
-  button: { flex: 1 },
   nowLabel: { color: "#000", fontWeight: "700", textAlign: "center" },
   laterLabel: { color: "#fff", fontWeight: "600", textAlign: "center" },
   track: {
