@@ -40,8 +40,10 @@ const buildMeta = {
   // GitHub Actions run number (#2098) — lets anyone map a sideloaded CI build back
   // to its Actions run (artifacts + logs) without Expo access. Null outside CI.
   runNumber:
-    process.env.GITHUB_RUN_NUMBER ||
+    // The explicit number first: the e2e walk builds as an old release to
+    // see the update prompt, and the release build sets both the same.
     process.env.EXPO_PUBLIC_GIT_RUN_NUMBER ||
+    process.env.GITHUB_RUN_NUMBER ||
     null,
   builtAt: new Date().toISOString(),
 };
