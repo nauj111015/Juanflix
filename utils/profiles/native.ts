@@ -5,6 +5,10 @@
  */
 import type { DeviceProfile } from "@jellyfin/sdk/lib/generated-client/models";
 import { Platform } from "react-native";
+import {
+  tvVideoHeightCap,
+  withVideoHeightCap,
+} from "@/utils/juanflix/displayCap";
 import MediaTypes from "../../constants/MediaTypes";
 import {
   supportsAv1HardwareDecode,
@@ -42,6 +46,8 @@ export interface ProfileOptions {
    * explicitly only for tests.
    */
   supportsDolbyVision?: boolean;
+  /** Tallest video to direct play; taller is scaled down. Read from the screen when unset. */
+  maxVideoHeight?: number;
 }
 
 /**
@@ -243,7 +249,14 @@ const getMpvVideoCodecs = (supportsAv1: boolean) => {
 /**
  * Generates a device profile for Jellyfin playback.
  */
-export const generateDeviceProfile = (options: ProfileOptions = {}) => {
+export const generateDeviceProfile = (options: ProfileOptions = {}) =>
+  // JuanFlix: a TV whose screen is not 4K gets 4K files scaled down on the server.
+  withVideoHeightCap(
+    generateBaseDeviceProfile(options),
+    options.maxVideoHeight ?? tvVideoHeightCap(),
+  );
+
+const generateBaseDeviceProfile = (options: ProfileOptions = {}) => {
   const platform = (options.platform || Platform.OS) as PlatformType;
   const audioMode = options.audioMode || "auto";
   const player = options.player || "mpv";

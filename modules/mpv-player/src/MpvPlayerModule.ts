@@ -13,6 +13,8 @@ declare class MpvPlayerModule extends NativeModule<MpvPlayerModuleEvents> {
    * older-binary cases.
    */
   supportsAv1HardwareDecode(): boolean;
+  /** Android: the tallest mode the screen accepts in pixels, -1 if unknown. */
+  maxDisplayHeight?(): number;
 }
 
 // This call loads the native module object from the JSI.

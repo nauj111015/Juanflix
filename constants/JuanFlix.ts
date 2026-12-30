@@ -106,3 +106,6 @@ export const TV_SIDE_NAV_FOLD_DELAY_MS = 120;
 
 /** How long a TV title page takes to fade in when opened. */
 export const TV_SCREEN_FADE_MS = 350;
+
+/** The smallest screen height counted as 4K (2160 lines). */
+export const UHD_MIN_HEIGHT = 2160;

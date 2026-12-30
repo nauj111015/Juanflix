@@ -33,6 +33,20 @@ class MpvPlayerModule : Module() {
             hasHardwareAv1Decoder()
         }
 
+        // JuanFlix: the tallest mode the connected screen accepts, in pixels
+        // (-1 when unknown). A TV that cannot show 4K gets 4K files scaled down
+        // on the server instead of decoding them on the box.
+        Function("maxDisplayHeight") {
+            val activity = appContext.currentActivity
+            val display = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                activity?.display
+            } else {
+                @Suppress("DEPRECATION")
+                activity?.windowManager?.defaultDisplay
+            }
+            display?.supportedModes?.maxOfOrNull { minOf(it.physicalWidth, it.physicalHeight) } ?: -1
+        }
+
         // Enables the module to be used as a native view.
         View(MpvPlayerView::class) {
             // All video load options are passed via a single "source" prop
