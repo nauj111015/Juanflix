@@ -26,7 +26,6 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AwardsBadge } from "@/components/AwardsBadge";
 import { type Bitrate, bitrateOptions } from "@/components/BitrateSelector";
-import { ItemImage } from "@/components/common/ItemImage";
 import { Image } from "@/components/common/ServerImage";
 import { Text } from "@/components/common/Text";
 import { getItemNavigation } from "@/components/common/TouchableItemRouter";
@@ -53,10 +52,8 @@ import { useTVCast } from "@/components/tv/useTVCast";
 import type { Track } from "@/components/video-player/controls/types";
 import { LOGO_HEIGHT } from "@/constants/Images";
 import {
-  TV_DETAIL_EPISODE_WIDTH_RATIO,
   TV_DETAIL_HEADER_MIN_HEIGHT_RATIO,
   TV_DETAIL_OVERVIEW_MAX_WIDTH_RATIO,
-  TV_DETAIL_POSTER_WIDTH_RATIO,
 } from "@/constants/TVDetailLayout";
 import { useScaledTVSizes } from "@/constants/TVSizes";
 import { useScaledTVTypography } from "@/constants/TVTypography";
@@ -121,15 +118,6 @@ export const ItemContentTV: React.FC<ItemContentTVProps> = React.memo(
     const typography = useScaledTVTypography();
     const sizes = useScaledTVSizes();
     const { width: windowWidth, height: windowHeight } = useWindowDimensions();
-    // The box the page draws the item's picture in, see the right-hand column.
-    const detailImageWidth =
-      item?.Type === "Episode"
-        ? windowWidth * TV_DETAIL_EPISODE_WIDTH_RATIO
-        : windowWidth * TV_DETAIL_POSTER_WIDTH_RATIO;
-    const detailImageHeight =
-      item?.Type === "Episode"
-        ? (detailImageWidth * 9) / 16
-        : (detailImageWidth * 3) / 2;
     const [api] = useAtom(apiAtom);
     const [user] = useAtom(userAtom);
     const isOffline = useOfflineMode();
@@ -628,27 +616,6 @@ export const ItemContentTV: React.FC<ItemContentTVProps> = React.memo(
       [api, item, sizes.posters.poster],
     );
 
-    // Prefer the episode's still unless showSeriesPosterOnEpisode selects the
-    // series-first landscape chain.
-    const episodeImageUrl = useMemo(
-      () =>
-        item?.Type === "Episode"
-          ? getItemImageUrl(
-              api,
-              item,
-              settings.showSeriesPosterOnEpisode ? "wide" : "primary",
-              { width: detailImageWidth, height: detailImageHeight },
-            )
-          : null,
-      [
-        api,
-        item,
-        settings.showSeriesPosterOnEpisode,
-        detailImageWidth,
-        detailImageHeight,
-      ],
-    );
-
     // Navigation handlers
     const handleActorPress = useCallback(
       (personId: string) => {
@@ -993,54 +960,8 @@ export const ItemContentTV: React.FC<ItemContentTVProps> = React.memo(
               )}
             </View>
 
-            {/* Right side - Poster */}
-            <View
-              style={{
-                width: detailImageWidth,
-                marginLeft: scaleSize(50),
-              }}
-            >
-              <View
-                style={{
-                  aspectRatio: item.Type === "Episode" ? 16 / 9 : 2 / 3,
-                  borderRadius: scaleSize(16),
-                  overflow: "hidden",
-                  shadowColor: "#000",
-                  shadowOffset: { width: 0, height: 10 },
-                  shadowOpacity: 0.5,
-                  shadowRadius: 20,
-                }}
-              >
-                {item.Type === "Episode" ? (
-                  episodeImageUrl ? (
-                    <Image
-                      source={{ uri: episodeImageUrl }}
-                      style={{ width: "100%", height: "100%" }}
-                      contentFit='cover'
-                    />
-                  ) : (
-                    <View
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        backgroundColor: "rgba(255,255,255,0.1)",
-                      }}
-                    />
-                  )
-                ) : (
-                  <ItemImage
-                    kind='primary'
-                    item={item}
-                    width={detailImageWidth}
-                    height={detailImageHeight}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                    }}
-                  />
-                )}
-              </View>
-            </View>
+            {/* JuanFlix: no poster box on the right, the backdrop behind
+                the page already shows the title, as Netflix does. */}
           </View>
 
           {/* Additional info section */}

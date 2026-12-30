@@ -1,9 +1,6 @@
 import { render } from "@testing-library/react-native";
 import type { TestInstance } from "test-renderer";
-import {
-  TV_DETAIL_OVERVIEW_MAX_WIDTH_RATIO,
-  TV_DETAIL_POSTER_WIDTH_RATIO,
-} from "@/constants/TVDetailLayout";
+import { TV_DETAIL_OVERVIEW_MAX_WIDTH_RATIO } from "@/constants/TVDetailLayout";
 import { ItemContentSkeletonTV } from "./ItemContentSkeleton.tv";
 
 let mockWindowWidth = 1920;
@@ -25,19 +22,6 @@ const overviewMaxWidth = (root: TestInstance | null) => {
   return overview.props.style.maxWidth;
 };
 
-const posterWidth = (root: TestInstance | null) => {
-  const [poster] = root!.queryAll(
-    (node) =>
-      node.props?.style?.width !== undefined &&
-      node.children.some(
-        (child) =>
-          typeof child !== "string" &&
-          child?.props?.style?.aspectRatio === 2 / 3,
-      ),
-  );
-  return poster.props.style.width;
-};
-
 describe("ItemContentSkeletonTV", () => {
   test("resizes the placeholders when the window width changes", async () => {
     const { root, rerender } = await render(<ItemContentSkeletonTV />);
@@ -45,7 +29,6 @@ describe("ItemContentSkeletonTV", () => {
     expect(overviewMaxWidth(root)).toBe(
       1920 * TV_DETAIL_OVERVIEW_MAX_WIDTH_RATIO,
     );
-    expect(posterWidth(root)).toBe(1920 * TV_DETAIL_POSTER_WIDTH_RATIO);
 
     mockWindowWidth = 1280;
     await rerender(<ItemContentSkeletonTV />);
@@ -53,6 +36,13 @@ describe("ItemContentSkeletonTV", () => {
     expect(overviewMaxWidth(root)).toBe(
       1280 * TV_DETAIL_OVERVIEW_MAX_WIDTH_RATIO,
     );
-    expect(posterWidth(root)).toBe(1280 * TV_DETAIL_POSTER_WIDTH_RATIO);
+  });
+
+  test("draws no poster placeholder, as the loaded page has none", async () => {
+    const { root } = await render(<ItemContentSkeletonTV />);
+    const posters = root!.queryAll(
+      (node) => node.props?.style?.aspectRatio === 2 / 3,
+    );
+    expect(posters).toHaveLength(0);
   });
 });

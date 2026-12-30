@@ -1,10 +1,7 @@
 import React from "react";
 import { useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import {
-  TV_DETAIL_OVERVIEW_MAX_WIDTH_RATIO,
-  TV_DETAIL_POSTER_WIDTH_RATIO,
-} from "@/constants/TVDetailLayout";
+import { TV_DETAIL_OVERVIEW_MAX_WIDTH_RATIO } from "@/constants/TVDetailLayout";
 import { scaleSize } from "@/utils/scaleSize";
 
 export const ItemContentSkeletonTV: React.FC = () => {
@@ -162,22 +159,6 @@ export const ItemContentSkeletonTV: React.FC = () => {
             }}
           />
         </View>
-      </View>
-
-      {/* Right side - Poster placeholder */}
-      <View
-        style={{
-          width: windowWidth * TV_DETAIL_POSTER_WIDTH_RATIO,
-          marginLeft: scaleSize(50),
-        }}
-      >
-        <View
-          style={{
-            aspectRatio: 2 / 3,
-            borderRadius: scaleSize(16),
-            backgroundColor: "#1a1a1a",
-          }}
-        />
       </View>
     </View>
   );

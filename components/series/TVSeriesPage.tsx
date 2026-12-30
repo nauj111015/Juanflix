@@ -34,10 +34,7 @@ import { TVSimilarItems } from "@/components/TVSimilarItems";
 import { TVButton } from "@/components/tv/TVButton";
 import { TVCastCrewText } from "@/components/tv/TVCastCrewText";
 import { TVFavoriteButton } from "@/components/tv/TVFavoriteButton";
-import {
-  TV_DETAIL_HEADER_MIN_HEIGHT_RATIO,
-  TV_DETAIL_POSTER_WIDTH_RATIO,
-} from "@/constants/TVDetailLayout";
+import { TV_DETAIL_HEADER_MIN_HEIGHT_RATIO } from "@/constants/TVDetailLayout";
 import { useScaledTVTypography } from "@/constants/TVTypography";
 import useRouter from "@/hooks/useAppRouter";
 import { useSeerrSeriesRequest } from "@/hooks/useSeerrSeriesRequest";
@@ -573,33 +570,7 @@ export const TVSeriesPage: React.FC<TVSeriesPageProps> = ({
             </View>
           </View>
 
-          {/* Right side - Poster */}
-          <View
-            style={{
-              width: windowWidth * TV_DETAIL_POSTER_WIDTH_RATIO,
-              marginLeft: scaleSize(50),
-            }}
-          >
-            <View
-              style={{
-                aspectRatio: 2 / 3,
-                borderRadius: scaleSize(16),
-                overflow: "hidden",
-                shadowColor: "#000",
-                shadowOffset: { width: 0, height: 10 },
-                shadowOpacity: 0.5,
-                shadowRadius: 20,
-              }}
-            >
-              <ItemImage
-                kind='primary'
-                item={item}
-                width={windowWidth * TV_DETAIL_POSTER_WIDTH_RATIO}
-                height={windowWidth * TV_DETAIL_POSTER_WIDTH_RATIO * 1.5}
-                style={{ width: "100%", height: "100%" }}
-              />
-            </View>
-          </View>
+          {/* JuanFlix: no poster box, the backdrop shows the series. */}
         </View>
 
         {/* Episodes section */}
