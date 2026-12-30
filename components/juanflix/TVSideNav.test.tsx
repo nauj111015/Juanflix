@@ -33,10 +33,29 @@ it("shows the labels while focused and folds after the focus leaves", async () =
   );
   expect(screen.queryByText("Inicio")).toBeNull();
   await fireEvent(screen.getByTestId("tv-nav-home"), "focus");
+  await act(async () => {
+    jest.advanceTimersByTime(500);
+  });
   expect(screen.getByText("Inicio")).toBeTruthy();
   await fireEvent(screen.getByTestId("tv-nav-home"), "blur");
   await act(async () => {
     jest.advanceTimersByTime(500);
+  });
+  expect(screen.queryByText("Inicio")).toBeNull();
+});
+
+it("stays folded when the focus only passes through", async () => {
+  await render(
+    <TVSideNav tabs={tabs} activeTabKey='(home)' onTabChange={() => {}} />,
+  );
+  await fireEvent(screen.getByTestId("tv-nav-home"), "focus");
+  await act(async () => {
+    jest.advanceTimersByTime(50);
+  });
+  expect(screen.queryByText("Inicio")).toBeNull();
+  await fireEvent(screen.getByTestId("tv-nav-home"), "blur");
+  await act(async () => {
+    jest.advanceTimersByTime(1000);
   });
   expect(screen.queryByText("Inicio")).toBeNull();
 });

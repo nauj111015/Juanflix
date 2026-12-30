@@ -1,6 +1,8 @@
 import { createAudioPlayer } from "expo-audio";
+import { useAtomValue } from "jotai";
 import { useEffect } from "react";
 import { STARTUP_SOUND_RELEASE_MS } from "@/constants/JuanFlix";
+import { tvHomeReadyAtom } from "@/utils/atoms/homeReady";
 import { useSettings } from "@/utils/atoms/settings";
 import { writeErrorLog } from "@/utils/log";
 
@@ -14,13 +16,18 @@ export const resetStartupSound = () => {
 };
 
 /** JuanFlix: its own short sound as the app opens, like a studio intro. */
-export const StartupSound: React.FC = () => {
+export const StartupSound: React.FC<{
+  /** Hold the sound until the screen has something on it (the TV Home). */
+  waitForTVHome?: boolean;
+}> = ({ waitForTVHome = false }) => {
   const { settings } = useSettings();
   const enabled = settings ? settings.startupSound !== false : null;
+  const homeReady = useAtomValue(tvHomeReadyAtom);
 
   useEffect(() => {
     // Wait for the settings to load before deciding.
     if (enabled === null || playedThisLaunch) return;
+    if (waitForTVHome && !homeReady) return;
     playedThisLaunch = true;
     if (!enabled) return;
     try {
@@ -33,7 +40,7 @@ export const StartupSound: React.FC = () => {
     } catch (e) {
       writeErrorLog("JuanFlix startup sound failed", e);
     }
-  }, [enabled]);
+  }, [enabled, waitForTVHome, homeReady]);
 
   return null;
 };

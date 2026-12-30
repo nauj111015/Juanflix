@@ -46,6 +46,7 @@ import {
   cacheVersionAtom,
   userAtom,
 } from "@/providers/JellyfinProvider";
+import { tvHomeReadyAtom } from "@/utils/atoms/homeReady";
 import { type HomeSection, useSettings } from "@/utils/atoms/settings";
 import { fetchCustomHomeSection } from "@/utils/customHomeSection";
 import {
@@ -53,6 +54,7 @@ import {
   juanflixHomeSections,
 } from "@/utils/juanflix/homeSections";
 import { scaleSize } from "@/utils/scaleSize";
+import { store } from "@/utils/store";
 import { updateTVDiscovery } from "@/utils/tvDiscovery/sync";
 
 const HORIZONTAL_PADDING = scaleSize(60);
@@ -288,6 +290,11 @@ export const Home = () => {
     staleTime: 60 * 1000,
     refetchInterval: 60 * 1000,
   });
+
+  // JuanFlix: the opening sound waits for this (components/juanflix/StartupSound.tsx).
+  useEffect(() => {
+    if (!l1 && !heroLoading) store.set(tvHomeReadyAtom, true);
+  }, [l1, heroLoading]);
   const heroItems = heroData?.items;
 
   useEffect(() => {

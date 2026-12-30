@@ -123,7 +123,7 @@ function TVTabLayout() {
           update check and the opening sound have to live here too; without
           them a TV never offered a new release. */}
       <UpdatePrompt />
-      <StartupSound />
+      <StartupSound waitForTVHome />
     </View>
   );
 }

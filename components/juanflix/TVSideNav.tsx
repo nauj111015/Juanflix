@@ -8,6 +8,7 @@ import type { TVNavBarProps } from "@/components/tv/TVNavBar";
 import {
   TV_SIDE_NAV_FOLD_DELAY_MS,
   TV_SIDE_NAV_FOLDED_WIDTH,
+  TV_SIDE_NAV_OPEN_DELAY_MS,
   TV_SIDE_NAV_OPEN_WIDTH,
 } from "@/constants/JuanFlix";
 import { useScaledTVTypography } from "@/constants/TVTypography";
@@ -114,6 +115,7 @@ export const TVSideNav: React.FC<TVNavBarProps> = ({
     new Animated.Value(scaleSize(TV_SIDE_NAV_FOLDED_WIDTH)),
   ).current;
   const foldTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   React.useEffect(() => {
     Animated.timing(width, {
@@ -128,6 +130,7 @@ export const TVSideNav: React.FC<TVNavBarProps> = ({
   React.useEffect(
     () => () => {
       if (foldTimer.current) clearTimeout(foldTimer.current);
+      if (openTimer.current) clearTimeout(openTimer.current);
     },
     [],
   );
@@ -135,9 +138,16 @@ export const TVSideNav: React.FC<TVNavBarProps> = ({
   const handleFocus = React.useCallback(() => {
     // Moving from one item to the next blurs one before focusing the other.
     if (foldTimer.current) clearTimeout(foldTimer.current);
-    setOpen(true);
+    if (openTimer.current) clearTimeout(openTimer.current);
+    // Opening a title hands the focus to the rail for an instant while the
+    // new page mounts; open only when it stays, or the rail flashes open.
+    openTimer.current = setTimeout(
+      () => setOpen(true),
+      TV_SIDE_NAV_OPEN_DELAY_MS,
+    );
   }, []);
   const handleBlur = React.useCallback(() => {
+    if (openTimer.current) clearTimeout(openTimer.current);
     if (foldTimer.current) clearTimeout(foldTimer.current);
     foldTimer.current = setTimeout(
       () => setOpen(false),
