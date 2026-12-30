@@ -913,6 +913,15 @@ export default function SettingsTV() {
             onToggle={(value) => updateSettings({ startupSound: value })}
           />
 
+          {/* JuanFlix: 4K files direct play only when this is on */}
+          {isAndroidTv && (
+            <TVSettingsToggle
+              label={t("juanflix.tv_allow_4k")}
+              value={settings.tvAllow4k === true}
+              onToggle={(value) => updateSettings({ tvAllow4k: value })}
+            />
+          )}
+
           {/* Video Player Section */}
           <TVSectionHeader title={t("home.settings.video_player.title")} />
 

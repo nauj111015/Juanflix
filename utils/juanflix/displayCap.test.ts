@@ -10,30 +10,35 @@ const setPlatform = (os: string, isTV: boolean) => {
 describe("tvVideoHeightCap", () => {
   afterEach(() => setPlatform("ios", false));
 
-  test("caps an Android TV wired to a 1080p screen", () => {
-    setPlatform("android", true);
-    expect(tvVideoHeightCap(() => ({ maxDisplayHeight: () => 1080 }))).toBe(
-      1080,
-    );
+  const screen = (height: number) => () => ({
+    maxDisplayHeight: () => height,
   });
 
-  test("leaves a 4K screen alone", () => {
+  test("caps a TV at 1080p by default, even when the box lists 4K", () => {
     setPlatform("android", true);
+    expect(tvVideoHeightCap(screen(2160), () => false)).toBe(1080);
     expect(
-      tvVideoHeightCap(() => ({ maxDisplayHeight: () => 2160 })),
-    ).toBeUndefined();
+      tvVideoHeightCap(
+        () => null,
+        () => false,
+      ),
+    ).toBe(1080);
   });
 
-  test("leaves phones and unknown screens alone", () => {
+  test("a 720p screen caps lower", () => {
+    setPlatform("android", true);
+    expect(tvVideoHeightCap(screen(720), () => false)).toBe(720);
+  });
+
+  test("with 4K allowed, only a screen below 4K caps", () => {
+    setPlatform("android", true);
+    expect(tvVideoHeightCap(screen(2160), () => true)).toBeUndefined();
+    expect(tvVideoHeightCap(screen(1440), () => true)).toBe(1440);
+  });
+
+  test("leaves phones alone", () => {
     setPlatform("android", false);
-    expect(
-      tvVideoHeightCap(() => ({ maxDisplayHeight: () => 1080 })),
-    ).toBeUndefined();
-    setPlatform("android", true);
-    expect(
-      tvVideoHeightCap(() => ({ maxDisplayHeight: () => -1 })),
-    ).toBeUndefined();
-    expect(tvVideoHeightCap(() => null)).toBeUndefined();
+    expect(tvVideoHeightCap(screen(1080), () => false)).toBeUndefined();
   });
 });
 

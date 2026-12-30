@@ -474,6 +474,8 @@ export type Settings = {
   deleteWatchedDownloads?: boolean;
   /** JuanFlix: play the JuanFlix sound as the app opens. */
   startupSound?: boolean;
+  /** JuanFlix, Android TV: direct play 4K files; off, they are scaled to 1080p by the server. */
+  tvAllow4k?: boolean;
   /** iOS only: show a Lock Screen / Dynamic Island Live Activity while a download runs. */
   showDownloadLiveActivity: boolean;
   defaultBitrate?: Bitrate;

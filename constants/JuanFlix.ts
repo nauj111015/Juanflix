@@ -109,3 +109,6 @@ export const TV_SCREEN_FADE_MS = 350;
 
 /** The smallest screen height counted as 4K (2160 lines). */
 export const UHD_MIN_HEIGHT = 2160;
+
+/** The tallest picture a TV gets unless "Allow 4K" is on. */
+export const TV_DEFAULT_MAX_HEIGHT = 1080;

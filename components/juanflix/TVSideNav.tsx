@@ -150,7 +150,11 @@ export const TVSideNav: React.FC<TVNavBarProps> = ({
   return (
     <Animated.View
       testID='tv-side-nav'
-      style={[styles.rail, { width, paddingTop: insets.top + scaleSize(40) }]}
+      // Items sit in the middle of the screen height, as HBO Max and Netflix do.
+      style={[
+        styles.rail,
+        { width, paddingTop: insets.top, justifyContent: "center" },
+      ]}
     >
       <LinearGradient
         pointerEvents='none'
