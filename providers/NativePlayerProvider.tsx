@@ -986,7 +986,7 @@ const NativePlayerProviderInner: React.FC<{
   const buildNextEpisodePayload = useCallback(
     (session: NativeSession, next: BaseItemDto): NativePlayerNextEpisode => {
       const currentSettings = settingsRef.current;
-      const autoplayWanted = currentSettings?.autoPlayNextEpisode ?? false;
+      const autoplayWanted = currentSettings?.autoPlayNextEpisode !== false;
       // The swap attaches sidecars already in the cache at config time and
       // fetches the rest after the player is up; warming now means the next
       // episode's subtitle shows from its first frame instead of a few seconds
@@ -2758,7 +2758,7 @@ const NativePlayerProviderInner: React.FC<{
           countdownAdvancedRef.current.add(session);
           // Native only counts down on a payload that allowed autoplay, so
           // the prompt has had its say; only autoplay itself may refuse.
-          if (!(currentSettings?.autoPlayNextEpisode ?? false)) {
+          if (currentSettings?.autoPlayNextEpisode === false) {
             void dismissNativePlayer();
             return;
           }

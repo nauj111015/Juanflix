@@ -1029,6 +1029,14 @@ export default function SettingsTV() {
             }
           />
 
+          {/* JuanFlix: the TV had no switch for this */}
+          <TVSettingsToggle
+            disabledByAdmin={pluginSettings?.autoPlayNextEpisode?.locked}
+            label={t("home.settings.other.auto_play_next_episode")}
+            value={settings.autoPlayNextEpisode !== false}
+            onToggle={(value) => updateSettings({ autoPlayNextEpisode: value })}
+          />
+
           {/* Only the native TV players ask "Still watching?", and only
               instead of an autoplay */}
           {isNativeChromeActive(settings) && settings.autoPlayNextEpisode && (

@@ -999,6 +999,14 @@ const loadSettings = (): Partial<Settings> => {
     changed = true;
   }
 
+  // JuanFlix: the next episode starts by itself, as on Netflix. A stored
+  // "off" (the TV had no switch for it) is turned on once; a later choice stays.
+  if (juanflix.juanflixAutoplayDefault !== true) {
+    stored.autoPlayNextEpisode = true;
+    juanflix.juanflixAutoplayDefault = true;
+    changed = true;
+  }
+
   // JuanFlix: the caps are named by resolution now; a stored one keeps its
   // place by bitrate (constants/Playback.ts).
   const storedBitrate = stored.defaultBitrate as Bitrate | undefined;

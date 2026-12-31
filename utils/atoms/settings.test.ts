@@ -775,7 +775,30 @@ describe("loading the settings", () => {
       enableDoubleTapToSeek: true,
       juanflixDoubleTapDefault: true,
       juanflixNativeChromeDefault: true,
+      autoPlayNextEpisode: true,
+      juanflixAutoplayDefault: true,
     });
+  });
+
+  // JuanFlix: the next episode starts by itself once; a later "off" stays off.
+  test("turns autoplay on once and keeps a later off", async () => {
+    storage.set(SETTINGS_KEY, JSON.stringify({ autoPlayNextEpisode: false }));
+    await renderHook(() => useSettings());
+    expect(
+      JSON.parse(storage.getString(SETTINGS_KEY) ?? "{}").autoPlayNextEpisode,
+    ).toBe(true);
+
+    storage.set(
+      SETTINGS_KEY,
+      JSON.stringify({
+        autoPlayNextEpisode: false,
+        juanflixAutoplayDefault: true,
+      }),
+    );
+    await renderHook(() => useSettings());
+    expect(
+      JSON.parse(storage.getString(SETTINGS_KEY) ?? "{}").autoPlayNextEpisode,
+    ).toBe(false);
   });
 
   // JuanFlix: double tap to seek turned on once; a later "off" stays off.
@@ -835,6 +858,8 @@ describe("loading the settings", () => {
       enableDoubleTapToSeek: true,
       juanflixDoubleTapDefault: true,
       juanflixNativeChromeDefault: true,
+      autoPlayNextEpisode: true,
+      juanflixAutoplayDefault: true,
     });
     expect(storage.get(PLUGIN_APPLIED_DEFAULTS_KEY)).toEqual({});
   });
