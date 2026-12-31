@@ -454,7 +454,7 @@ export const TVSeriesPage: React.FC<TVSeriesPageProps> = ({
           }}
         >
           {/* Left side - Content */}
-          <View style={{ flex: 1, justifyContent: "center" }}>
+          <View style={{ flex: 1, justifyContent: "flex-start" }}>
             <TVSeriesHeader item={item} />
 
             {/* Action buttons */}

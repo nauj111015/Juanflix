@@ -687,8 +687,9 @@ export const ItemContentTV: React.FC<ItemContentTVProps> = React.memo(
               minHeight: windowHeight * TV_DETAIL_HEADER_MIN_HEIGHT_RATIO,
             }}
           >
-            {/* Left side - Content */}
-            <View style={{ flex: 1, justifyContent: "center" }}>
+            {/* Left side - Content. JuanFlix: top-aligned like the loading
+                skeleton; centred, the whole block dropped as the page loaded. */}
+            <View style={{ flex: 1, justifyContent: "flex-start" }}>
               {/* Logo or Title */}
               {logoUrl ? (
                 <Image
