@@ -970,24 +970,7 @@ export default function SettingsTV() {
             </>
           )}
 
-          {/* Native Android TV player opt-in — Android TV, default off */}
-          {isAndroidTv && (
-            <>
-              <TVSettingsToggle
-                disabledByAdmin={
-                  pluginSettings?.nativeVideoPlayerAndroidTV?.locked
-                }
-                label={t("home.settings.video_player.native_tv")}
-                value={settings.nativeVideoPlayerAndroidTV === true}
-                onToggle={(value) =>
-                  updateSettings({ nativeVideoPlayerAndroidTV: value })
-                }
-              />
-              <Text style={playerNoteStyle}>
-                {t("home.settings.video_player.native_android_tv_note")}
-              </Text>
-            </>
-          )}
+          {/* JuanFlix: no native player toggle on Android TV, it is always on */}
 
           <TVSettingsOptionButton
             disabledByAdmin={pluginSettings?.defaultBitrate?.locked}

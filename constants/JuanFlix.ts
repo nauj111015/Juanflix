@@ -105,6 +105,8 @@ export const TV_SIDE_NAV_OPEN_WIDTH = 280;
 export const TV_SIDE_NAV_FOLD_DELAY_MS = 120;
 /** How long the focus must stay on the TV menu before it opens. */
 export const TV_SIDE_NAV_OPEN_DELAY_MS = 250;
+/** After a page opens or closes, the TV menu ignores the focus this long. */
+export const TV_SIDE_NAV_PAGE_CHANGE_QUIET_MS = 1500;
 
 /** How long a TV title page takes to fade in when opened. */
 export const TV_SCREEN_FADE_MS = 350;

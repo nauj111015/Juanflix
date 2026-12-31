@@ -92,13 +92,22 @@ function TVTabLayout() {
       if (key === "(home)") eventBus.emit("scrollToTop");
       if (key === "(search)") eventBus.emit("searchTabPressed");
 
-      router.replace(`/(auth)/(tabs)/${key}`);
+      // JuanFlix: Home stays mounted under the other sections, so going back
+      // to it is instant instead of rebuilding every row (slow on a Fire TV).
+      // The stack never holds more than Home and one other section.
+      if (key === "(home)") {
+        router.dismissTo("/(auth)/(tabs)/(home)");
+      } else if (currentTab === "(home)") {
+        router.push(`/(auth)/(tabs)/${key}`);
+      } else {
+        router.replace(`/(auth)/(tabs)/${key}`);
+      }
     },
     [currentTab, router],
   );
 
   const navigateHome = useCallback(() => {
-    router.replace("/(auth)/(tabs)/(home)");
+    router.dismissTo("/(auth)/(tabs)/(home)");
   }, [router]);
   useTVTabRootBackHandler(navigateHome, atTabRoot, currentTab);
 

@@ -161,51 +161,14 @@ fun TvControlsRow(
         wasLive = isLive
     }
 
+    // JuanFlix: Netflix's TV row — play and pause, then a few labelled
+    // buttons. Seeking is left and right on the bar; previous episode,
+    // chapters, quality, speed and mute moved into More.
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // --- Left Transport Cluster ---
-        if (showPrevious) {
-            TvIconButton(
-                control = TvControl.PREV_EPISODE,
-                icon = Icons.Filled.SkipPrevious,
-                contentDescription = if (viewModel.syncPlayActive) viewModel.syncStr("previous", "Previous") else "Previous Episode",
-                focusRequester = focusRequesters.getValue(TvControl.PREV_EPISODE),
-                onFocused = onControlFocused,
-                onClick = { viewModel.playPreviousEpisode() }
-            )
-        }
-
-        if (canSkip) {
-            TvIconButton(
-                control = TvControl.SKIP_BACK,
-                focusRequester = focusRequesters.getValue(TvControl.SKIP_BACK),
-                onFocused = onControlFocused,
-                onClick = { viewModel.seekBy(-viewModel.uiOptions.seekBackwardSec) }
-            ) {
-                SeekIcon(
-                    forward = false,
-                    seconds = viewModel.uiOptions.seekBackwardSec,
-                    tint = LocalContentColor.current,
-                    contentDescription = "Skip Back",
-                    modifier = Modifier.size(TvMetrics.ICON_SIZE)
-                )
-            }
-        }
-
-        if (hasChapters) {
-            TvIconButton(
-                control = TvControl.PREV_CHAPTER,
-                icon = Icons.Filled.FastRewind,
-                contentDescription = "Previous Chapter",
-                focusRequester = focusRequesters.getValue(TvControl.PREV_CHAPTER),
-                onFocused = onControlFocused,
-                onClick = { viewModel.goToPreviousChapter() }
-            )
-        }
-
         TvIconButton(
             control = TvControl.PLAY_PAUSE,
             icon = if (viewModel.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
@@ -215,169 +178,71 @@ fun TvControlsRow(
             onClick = { viewModel.togglePlayPause() }
         )
 
-        if (hasChapters) {
-            TvIconButton(
-                control = TvControl.NEXT_CHAPTER,
-                icon = Icons.Filled.FastForward,
-                contentDescription = "Next Chapter",
-                focusRequester = focusRequesters.getValue(TvControl.NEXT_CHAPTER),
-                onFocused = onControlFocused,
-                onClick = { viewModel.goToNextChapter() }
-            )
-        }
-
-        if (canSkip) {
-            TvIconButton(
-                control = TvControl.SKIP_FORWARD,
-                focusRequester = focusRequesters.getValue(TvControl.SKIP_FORWARD),
-                onFocused = onControlFocused,
-                onClick = { viewModel.seekBy(viewModel.uiOptions.seekForwardSec) }
-            ) {
-                SeekIcon(
-                    forward = true,
-                    seconds = viewModel.uiOptions.seekForwardSec,
-                    tint = LocalContentColor.current,
-                    contentDescription = "Skip Forward",
-                    modifier = Modifier.size(TvMetrics.ICON_SIZE)
-                )
-            }
-        }
-
-        if (showNext) {
-            TvIconButton(
-                control = TvControl.NEXT_EPISODE,
-                icon = Icons.Filled.SkipNext,
-                contentDescription = if (viewModel.syncPlayActive) viewModel.syncStr("next", "Next") else "Next Episode",
-                focusRequester = focusRequesters.getValue(TvControl.NEXT_EPISODE),
-                onFocused = onControlFocused,
-                onClick = { viewModel.playNextEpisode() }
-            )
-        }
-
-        // Grouped with the transport controls rather than the track selectors:
-        // it acts on playback, and the audio-track button on the right already
-        // carries a speaker icon. On a TV the output volume belongs to the
-        // display or the receiver over HDMI-CEC, so the app never sees it —
-        // this mutes mpv itself, which is also what drives the automatic
-        // subtitles.
-        TvIconButton(
-            control = TvControl.MUTE,
-            icon = if (viewModel.isMuted) Icons.Filled.VolumeOff else Icons.Filled.VolumeUp,
-            contentDescription = if (viewModel.isMuted) "Unmute" else "Mute",
-            focusRequester = focusRequesters.getValue(TvControl.MUTE),
-            onFocused = onControlFocused,
-            onClick = { viewModel.toggleMute() }
-        )
-
         if (activeSegment != null) {
-            val segmentLabel = viewModel.skipLabel(activeSegment.type)
-            Button(
-                onClick = { viewModel.skipActiveSegment() },
-                modifier = Modifier
-                    .focusRequester(focusRequesters.getValue(TvControl.SKIP_SEGMENT))
-                    .onFocusChanged {
-                        if (it.isFocused) {
-                            onControlFocused(TvControl.SKIP_SEGMENT)
-                            viewModel.scheduleAutoHide()
-                        }
-                    },
-                colors = ButtonDefaults.colors(
-                    containerColor = TvPalette.SurfaceGlass,
-                    focusedContainerColor = TvPalette.FocusFill,
-                    contentColor = TvPalette.OnSurface,
-                    focusedContentColor = TvPalette.OnFocus
-                ),
-                border = ButtonDefaults.border(
-                    border = Border(
-                        border = BorderStroke(1.dp, TvPalette.Hairline)
-                    )
-                )
-            ) {
-                Text(
-                    text = segmentLabel,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-            }
+            TvLabelButton(
+                control = TvControl.SKIP_SEGMENT,
+                label = viewModel.skipLabel(activeSegment.type),
+                focusRequester = focusRequesters.getValue(TvControl.SKIP_SEGMENT),
+                onFocused = {
+                    onControlFocused(it)
+                    viewModel.scheduleAutoHide()
+                },
+                onClick = { viewModel.skipActiveSegment() }
+            )
         }
 
         Spacer(modifier = Modifier.weight(1f))
 
-        // --- Right Options Cluster ---
         if (viewModel.syncPlayActive) {
-            TvIconButton(
+            TvLabelButton(
                 control = TvControl.SYNCPLAY_QUEUE,
                 icon = Icons.Filled.FormatListBulleted,
-                contentDescription = viewModel.syncStr("queue", "Queue"),
+                label = viewModel.syncStr("queue", "Queue"),
                 focusRequester = focusRequesters.getValue(TvControl.SYNCPLAY_QUEUE),
                 onFocused = onControlFocused,
                 onClick = { viewModel.openSyncPlayQueue() }
             )
         }
         if (hasEpisodes) {
-            TvIconButton(
+            TvLabelButton(
                 control = TvControl.EPISODES,
                 icon = Icons.Filled.VideoLibrary,
-                contentDescription = "Episodes",
+                label = viewModel.str("episodes", "Episodes"),
                 focusRequester = focusRequesters.getValue(TvControl.EPISODES),
                 onFocused = onControlFocused,
                 onClick = { viewModel.showEpisodeList = true }
             )
         }
-
-        if (hasChapters) {
-            TvIconButton(
-                control = TvControl.CHAPTERS,
-                icon = Icons.Filled.Bookmark,
-                contentDescription = "Chapters",
-                focusRequester = focusRequesters.getValue(TvControl.CHAPTERS),
-                onFocused = onControlFocused,
-                onClick = { viewModel.openTvMenu(TvMenuScreen.CHAPTERS) }
-            )
-        }
-
-        if (hasQuality) {
-            TvIconButton(
-                control = TvControl.QUALITY,
-                icon = Icons.Filled.Speed,
-                contentDescription = "Quality",
-                focusRequester = focusRequesters.getValue(TvControl.QUALITY),
-                onFocused = onControlFocused,
-                onClick = { viewModel.openTvMenu(TvMenuScreen.QUALITY) }
-            )
-        }
-
         if (hasAudio) {
-            TvIconButton(
+            TvLabelButton(
                 control = TvControl.AUDIO,
                 icon = Icons.Filled.VolumeUp,
-                contentDescription = "Audio",
+                label = viewModel.str("audio", "Audio"),
                 focusRequester = focusRequesters.getValue(TvControl.AUDIO),
                 onFocused = onControlFocused,
                 onClick = { viewModel.openTvMenu(TvMenuScreen.AUDIO_ROOT) }
             )
         }
-
         if (hasSubtitles) {
-            TvIconButton(
+            TvLabelButton(
                 control = TvControl.SUBTITLES,
                 icon = Icons.Filled.ClosedCaption,
-                contentDescription = "Subtitles",
+                label = viewModel.str("subtitles", "Subtitles"),
                 focusRequester = focusRequesters.getValue(TvControl.SUBTITLES),
                 onFocused = onControlFocused,
                 onClick = { viewModel.openTvMenu(TvMenuScreen.SUBTITLES_ROOT) }
             )
         }
-
-        if (viewModel.canChangeSpeed) TvIconButton(
-            control = TvControl.SPEED,
-            icon = Icons.Filled.Timer,
-            contentDescription = "Speed",
-            focusRequester = focusRequesters.getValue(TvControl.SPEED),
-            onFocused = onControlFocused,
-            onClick = { viewModel.openTvMenu(TvMenuScreen.SPEED) }
-        )
-
+        if (showNext) {
+            TvLabelButton(
+                control = TvControl.NEXT_EPISODE,
+                icon = Icons.Filled.SkipNext,
+                label = if (viewModel.syncPlayActive) viewModel.syncStr("next", "Next") else viewModel.str("nextEpisode", "Next Episode"),
+                focusRequester = focusRequesters.getValue(TvControl.NEXT_EPISODE),
+                onFocused = onControlFocused,
+                onClick = { viewModel.playNextEpisode() }
+            )
+        }
         TvIconButton(
             control = TvControl.MORE,
             icon = Icons.Filled.MoreHoriz,
@@ -386,6 +251,40 @@ fun TvControlsRow(
             onFocused = onControlFocused,
             onClick = { viewModel.openTvMenu(TvMenuScreen.MORE) }
         )
+    }
+}
+
+/** JuanFlix: a flat labelled button that turns into a white pill on focus, as on Netflix. */
+@Composable
+private fun TvLabelButton(
+    control: TvControl,
+    label: String,
+    focusRequester: FocusRequester,
+    onFocused: (TvControl) -> Unit,
+    onClick: () -> Unit,
+    icon: ImageVector? = null,
+) {
+    Button(
+        onClick = onClick,
+        modifier = Modifier
+            .focusRequester(focusRequester)
+            .onFocusChanged { if (it.isFocused) onFocused(control) },
+        colors = ButtonDefaults.colors(
+            containerColor = Color.Transparent,
+            focusedContainerColor = TvPalette.FocusFill,
+            contentColor = TvPalette.OnSurface,
+            focusedContentColor = TvPalette.OnFocus
+        )
+    ) {
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier.size(22.dp)
+            )
+            Spacer(modifier = Modifier.size(8.dp))
+        }
+        Text(text = label, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 

@@ -946,6 +946,7 @@
     "chromecast_did_not_start": "El Chromecast no empezó a reproducir. Asegúrate de que puede conectar con tu servidor Jellyfin.",
     "message_from_server": "Mensaje del servidor: {{message}}",
     "next_episode": "Siguiente episodio",
+    "previous_episode": "Episodio anterior",
     "up_next": "A continuación",
     "continue_watching": "Continuar viendo",
     "go_back": "Volver",

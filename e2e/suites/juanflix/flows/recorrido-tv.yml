@@ -70,3 +70,24 @@ appId: cl.juanflix.app
     timeout: 5000
     optional: true
 - takeScreenshot: tv-09-ficha
+# The native player: Play is focused on the title page.
+- pressKey: Remote Dpad Center
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 8000
+    optional: true
+- takeScreenshot: tv-10-reproduciendo
+- pressKey: Remote Dpad Center
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 1500
+    optional: true
+- takeScreenshot: tv-11-controles
+- pressKey: Remote Dpad Down
+- takeScreenshot: tv-12-controles-abajo
+- pressKey: back
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 3000
+    optional: true
+- takeScreenshot: tv-13-tras-cerrar

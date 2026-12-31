@@ -218,6 +218,8 @@ export type NativePlayerStrings = Partial<
     | "segmentSkippedCommercial"
     | "segmentSkippedPreview"
     | "nextEpisode"
+    | "previousEpisode"
+    | "mute"
     | "playNow"
     | "cancel"
     | "episodes"

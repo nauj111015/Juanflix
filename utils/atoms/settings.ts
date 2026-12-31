@@ -354,10 +354,9 @@ export const getActiveVideoPlayer = (
   if (isNativePlayerSupportedTV && settings?.nativeVideoPlayerTV !== false) {
     return VideoPlayer.Native;
   }
-  if (
-    isNativePlayerSupportedAndroidTV &&
-    settings?.nativeVideoPlayerAndroidTV === true
-  ) {
+  // JuanFlix: Android TV always plays in the native chrome, the one Juan
+  // picked; the old JS controls are no longer offered there.
+  if (isNativePlayerSupportedAndroidTV) {
     return VideoPlayer.Native;
   }
   // JuanFlix: the native chrome is the default on Android phones and tablets

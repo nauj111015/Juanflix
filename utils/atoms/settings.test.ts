@@ -95,13 +95,13 @@ describe("engine vs chrome resolution on Android TV", () => {
     expect(getActiveVideoPlayerEngine(s)).toBe(VideoPlayer.ExoPlayer);
   });
 
-  test("exo engine with the chrome off renders the exo JS view", () => {
+  test("JuanFlix: the native chrome stays on even with the old toggle off", () => {
     const s = {
       videoPlayer: VideoPlayer.ExoPlayer,
       nativeVideoPlayerAndroidTV: false,
     };
-    expect(isNativeChromeActive(s)).toBe(false);
-    expect(getActiveVideoPlayer(s)).toBe(VideoPlayer.ExoPlayer);
+    expect(isNativeChromeActive(s)).toBe(true);
+    expect(getActiveVideoPlayer(s)).toBe(VideoPlayer.Native);
     expect(getActivePlayerType(s)).toBe("exoplayer");
   });
 
@@ -109,7 +109,7 @@ describe("engine vs chrome resolution on Android TV", () => {
     const s = { nativeVideoPlayerAndroidTV: true };
     expect(isNativeChromeActive(s)).toBe(true);
     expect(getActivePlayerType(s)).toBe("mpv");
-    expect(getActiveVideoPlayer({})).toBe(VideoPlayer.MPV);
+    expect(getActiveVideoPlayer({})).toBe(VideoPlayer.Native);
     expect(getActiveVideoPlayerEngine({})).toBe(VideoPlayer.MPV);
   });
 

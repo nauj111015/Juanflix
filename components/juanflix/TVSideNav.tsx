@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import { usePathname } from "expo-router";
 import React from "react";
 import { Animated, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -10,6 +11,7 @@ import {
   TV_SIDE_NAV_FOLDED_WIDTH,
   TV_SIDE_NAV_OPEN_DELAY_MS,
   TV_SIDE_NAV_OPEN_WIDTH,
+  TV_SIDE_NAV_PAGE_CHANGE_QUIET_MS,
 } from "@/constants/JuanFlix";
 import { useScaledTVTypography } from "@/constants/TVTypography";
 import { scaleSize } from "@/utils/scaleSize";
@@ -116,6 +118,13 @@ export const TVSideNav: React.FC<TVNavBarProps> = ({
   ).current;
   const foldTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const openTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  // A page that opens or closes hands the focus to the rail while it fades;
+  // that is not the user going to the menu.
+  const pathname = usePathname();
+  const lastPageChange = React.useRef(0);
+  React.useEffect(() => {
+    lastPageChange.current = Date.now();
+  }, [pathname]);
 
   React.useEffect(() => {
     Animated.timing(width, {
@@ -139,6 +148,12 @@ export const TVSideNav: React.FC<TVNavBarProps> = ({
     // Moving from one item to the next blurs one before focusing the other.
     if (foldTimer.current) clearTimeout(foldTimer.current);
     if (openTimer.current) clearTimeout(openTimer.current);
+    if (
+      Date.now() - lastPageChange.current <
+      TV_SIDE_NAV_PAGE_CHANGE_QUIET_MS
+    ) {
+      return;
+    }
     // Opening a title hands the focus to the rail for an instant while the
     // new page mounts; open only when it stays, or the rail flashes open.
     openTimer.current = setTimeout(

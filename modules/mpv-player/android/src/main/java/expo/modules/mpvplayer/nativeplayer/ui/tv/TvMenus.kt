@@ -491,6 +491,50 @@ private fun MoreMenu(viewModel: PlayerViewModel) {
             )
         }
 
+        // JuanFlix: what left the player's row lives here.
+        if (viewModel.metadata?.isEpisode == true && !viewModel.syncPlayActive) {
+            item {
+                TvSubmenuRow(
+                    label = viewModel.str("previousEpisode", "Previous episode"),
+                    onClick = {
+                        viewModel.closeTvMenu()
+                        viewModel.playPreviousEpisode()
+                    }
+                )
+            }
+        }
+        if (viewModel.qualityMenu.isNotEmpty()) {
+            item {
+                TvSubmenuRow(
+                    label = viewModel.str("quality", "Quality"),
+                    onClick = { viewModel.pushTvMenu(TvMenuScreen.QUALITY) }
+                )
+            }
+        }
+        if (viewModel.canChangeSpeed) {
+            item {
+                TvSubmenuRow(
+                    label = viewModel.str("speed", "Speed"),
+                    onClick = { viewModel.pushTvMenu(TvMenuScreen.SPEED) }
+                )
+            }
+        }
+        if (viewModel.chapters.isNotEmpty()) {
+            item {
+                TvSubmenuRow(
+                    label = viewModel.str("chapters", "Chapters"),
+                    onClick = { viewModel.pushTvMenu(TvMenuScreen.CHAPTERS) }
+                )
+            }
+        }
+        item {
+            TvMenuRow(
+                label = viewModel.str("mute", "Mute"),
+                selected = viewModel.isMuted,
+                onClick = { viewModel.toggleMute() }
+            )
+        }
+
         item {
             TvMenuRow(
                 label = viewModel.str("technicalInfo", "Technical info"),
