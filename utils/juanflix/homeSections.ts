@@ -63,6 +63,37 @@ export const fetchHomeGenres = async (
   );
 };
 
+/** A ranked Top 10 of one kind, by rating, then the newest. */
+const topTen = (
+  api: Api,
+  userId: string,
+  kind: "Movie" | "Series",
+  title: string,
+): JuanflixSection => ({
+  type: "InfiniteScrollingCollectionList",
+  title,
+  queryKey: ["home", "juanflix", "top10", kind, userId],
+  queryFn: async ({ pageParam = 0 }) => {
+    if (pageParam > 0) return [];
+    return (
+      (
+        await getLibraryApi(api).getItems({
+          ...POSTER_FIELDS,
+          includeItemTypes: [kind],
+          enableImageTypes: [...POSTER_FIELDS.enableImageTypes],
+          userId,
+          sortBy: ["CommunityRating", "PremiereDate"],
+          sortOrder: ["Descending", "Descending"],
+          limit: HOME_TOP_COUNT,
+        })
+      ).data.Items ?? []
+    );
+  },
+  orientation: "vertical",
+  pageSize: HOME_TOP_COUNT + 1,
+  ranked: true,
+});
+
 /**
  * JuanFlix's own home rows: My list, the Top 10 and one row per genre,
  * placed by the homes after "Recently added".
@@ -94,30 +125,9 @@ export const juanflixHomeSections = (
     orientation: "vertical",
     pageSize: HOME_ROW_SIZE,
   },
-  {
-    type: "InfiniteScrollingCollectionList",
-    title: t("juanflix.home_top_10"),
-    queryKey: ["home", "juanflix", "top10", userId],
-    queryFn: async ({ pageParam = 0 }) => {
-      if (pageParam > 0) return [];
-      return (
-        (
-          await getLibraryApi(api).getItems({
-            ...POSTER_FIELDS,
-            includeItemTypes: [...POSTER_FIELDS.includeItemTypes],
-            enableImageTypes: [...POSTER_FIELDS.enableImageTypes],
-            userId,
-            sortBy: ["CommunityRating", "PremiereDate"],
-            sortOrder: ["Descending", "Descending"],
-            limit: HOME_TOP_COUNT,
-          })
-        ).data.Items ?? []
-      );
-    },
-    orientation: "vertical",
-    pageSize: HOME_TOP_COUNT + 1,
-    ranked: true,
-  },
+  // Netflix keeps one Top 10 for movies and one for series.
+  topTen(api, userId, "Movie", t("juanflix.home_top_10_movies")),
+  topTen(api, userId, "Series", t("juanflix.home_top_10_series")),
   ...genres.map<JuanflixSection>((genre) => ({
     type: "InfiniteScrollingCollectionList",
     title: genreLabel(genre),

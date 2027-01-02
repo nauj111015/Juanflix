@@ -9,8 +9,10 @@ import { useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import type { ViewProps } from "react-native";
 import { CardRow } from "@/components/cards/CardRow";
+import { NewBadge } from "@/components/juanflix/NewBadge";
 import { RankBadge } from "@/components/juanflix/RankBadge";
 import { useSettings } from "@/utils/atoms/settings";
+import { isRecentlyAdded } from "@/utils/juanflix/isRecentlyAdded";
 
 interface Props extends ViewProps {
   title?: string | null;
@@ -120,13 +122,26 @@ export const InfiniteScrollingCollectionList: React.FC<Props> = ({
     return deduped;
   }, [data]);
 
+  // JuanFlix: the Top 10 place and Netflix's "Recently added" tag.
   const rankSlots = useMemo(() => {
-    if (!ranked) return undefined;
-    const places = new Map(allItems.map((item, i) => [item.Id, i + 1]));
+    const places = ranked
+      ? new Map(allItems.map((item, i) => [item.Id, i + 1]))
+      : undefined;
+    const fresh = new Set(
+      allItems.filter((item) => isRecentlyAdded(item)).map((item) => item.Id),
+    );
+    if (!places && fresh.size === 0) return undefined;
     return {
       overlay: (card: { id: string }) => {
-        const place = places.get(card.id);
-        return place ? <RankBadge rank={place} /> : null;
+        const place = places?.get(card.id);
+        const isNew = fresh.has(card.id);
+        if (!place && !isNew) return null;
+        return (
+          <>
+            {place ? <RankBadge rank={place} /> : null}
+            {isNew ? <NewBadge /> : null}
+          </>
+        );
       },
     };
   }, [ranked, allItems]);

@@ -1613,7 +1613,10 @@
     "tv_allow_4k": "Ver películas 4K en 4K (solo con tele 4K y TV box potente)",
     "audio_and_subtitles": "Audio y subtítulos",
     "home_my_list": "Mi lista",
-    "home_top_10": "Top 10 en JuanFlix"
+    "home_top_10": "Top 10 en JuanFlix",
+    "recently_added_badge": "NUEVO",
+    "home_top_10_movies": "Top 10 películas en JuanFlix",
+    "home_top_10_series": "Top 10 series en JuanFlix"
   },
   "cast": {
     "output": {

@@ -1746,6 +1746,9 @@
     "tv_allow_4k": "Play 4K files in 4K (only on a 4K TV with a strong box)",
     "audio_and_subtitles": "Audio & Subtitles",
     "home_my_list": "My list",
-    "home_top_10": "Top 10 on JuanFlix"
+    "home_top_10": "Top 10 on JuanFlix",
+    "recently_added_badge": "NEW",
+    "home_top_10_movies": "Top 10 movies on JuanFlix",
+    "home_top_10_series": "Top 10 series on JuanFlix"
   }
 }

@@ -116,3 +116,6 @@ export const UHD_MIN_HEIGHT = 2160;
 
 /** The tallest picture a TV gets unless "Allow 4K" is on. */
 export const TV_DEFAULT_MAX_HEIGHT = 1080;
+
+/** A title added this many days ago or less wears the "Recently added" tag. */
+export const NEW_BADGE_DAYS = 14;

@@ -17,6 +17,7 @@ import {
 } from "react-native";
 import { Text } from "@/components/common/Text";
 import { getItemNavigation } from "@/components/common/TouchableItemRouter";
+import { NewBadge } from "@/components/juanflix/NewBadge";
 import { RankBadge } from "@/components/juanflix/RankBadge";
 import { TVFocusablePoster } from "@/components/tv/TVFocusablePoster";
 import { TVPosterCard } from "@/components/tv/TVPosterCard";
@@ -27,6 +28,7 @@ import { useScaledTVTypography } from "@/constants/TVTypography";
 import useRouter from "@/hooks/useAppRouter";
 import { useTVItemActionModal } from "@/hooks/useTVItemActionModal";
 import { useSettings } from "@/utils/atoms/settings";
+import { isRecentlyAdded } from "@/utils/juanflix/isRecentlyAdded";
 import { recentlyAddedSeeAllParams } from "@/utils/library/seeAll";
 import { scaleSize } from "@/utils/scaleSize";
 
@@ -269,6 +271,9 @@ const InfiniteScrollingCollectionListComponent: React.FC<Props> = ({
               size={typography.title * 1.6}
               placement='top'
             />
+          )}
+          {isRecentlyAdded(item) && (
+            <NewBadge fontSize={typography.callout * 0.7} />
           )}
         </View>
       );

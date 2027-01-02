@@ -20,11 +20,12 @@ describe("juanflixHomeSections", () => {
   const t = ((key: string) => key) as never;
   const api = {} as never;
 
-  it("gives My list, the ranked Top 10, then a row per genre", () => {
+  it("gives My list, a ranked Top 10 of movies and of series, then a row per genre", () => {
     const sections = juanflixHomeSections(api, "u1", ["Acción", "Terror"], t);
     expect(sections.map((s) => [s.title, Boolean(s.ranked)])).toEqual([
       ["juanflix.home_my_list", false],
-      ["juanflix.home_top_10", true],
+      ["juanflix.home_top_10_movies", true],
+      ["juanflix.home_top_10_series", true],
       ["Acción", false],
       ["Terror", false],
     ]);

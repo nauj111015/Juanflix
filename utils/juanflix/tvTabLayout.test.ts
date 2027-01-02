@@ -14,5 +14,5 @@ test("the Android TV layout mounts the update check and the opening sound", () =
   const end = source.indexOf("function NativeTabsLayout()");
   const tvLayout = source.slice(start, end);
   expect(tvLayout).toContain("<UpdatePrompt />");
-  expect(tvLayout).toContain("<StartupSound />");
+  expect(tvLayout).toContain("<StartupSound waitForTVHome />");
 });
