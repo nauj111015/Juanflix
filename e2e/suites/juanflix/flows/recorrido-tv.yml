@@ -70,8 +70,28 @@ appId: cl.juanflix.app
     timeout: 5000
     optional: true
 - takeScreenshot: tv-09-ficha
-# The native player: Play is focused on the title page.
-- pressKey: Remote Dpad Center
+# The native player, on a movie found through Search so the walk always
+# reaches one (the title opened above is whatever Home focused).
+- pressKey: back
+- tapOn:
+    id: "tv-nav-search"
+    optional: true
+- inputText: "Phantom"
+- extendedWaitUntil:
+    visible: "The Phantom of the Opera"
+    timeout: 20000
+    optional: true
+- tapOn:
+    text: "The Phantom of the Opera"
+    optional: true
+- extendedWaitUntil:
+    visible: "Play"
+    timeout: 20000
+    optional: true
+- takeScreenshot: tv-09b-pelicula
+- tapOn:
+    text: "Play"
+    optional: true
 - extendedWaitUntil:
     visible: "zz-pausa-de-la-prueba"
     timeout: 8000
