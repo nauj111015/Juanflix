@@ -13,7 +13,6 @@ export const NewBadge: React.FC<{ fontSize?: number }> = ({
     <View pointerEvents='none' style={styles.corner}>
       <Text
         style={[styles.label, { fontSize }]}
-        numberOfLines={1}
         accessibilityElementsHidden
         importantForAccessibility='no'
       >
@@ -33,5 +32,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 2,
   },
-  label: { color: "white", fontWeight: "800" },
+  // Android cut "NUEVO" at weight 800 on one line; bold measures right.
+  label: { color: "white", fontWeight: "bold", letterSpacing: 0.5 },
 });
