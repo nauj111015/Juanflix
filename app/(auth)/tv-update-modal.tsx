@@ -2,7 +2,13 @@ import { BlurView } from "expo-blur";
 import { useAtomValue } from "jotai";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AppState, StyleSheet, TVFocusGuideView, View } from "react-native";
+import {
+  AppState,
+  Platform,
+  StyleSheet,
+  TVFocusGuideView,
+  View,
+} from "react-native";
 import { Text } from "@/components/common/Text";
 import { TVButton } from "@/components/tv/TVButton";
 import { tvSheetBacking } from "@/components/tv/tvSheetBacking";
@@ -21,6 +27,15 @@ import { createSubmission } from "@/utils/submission";
 // JuanFlix: the TV face of components/juanflix/UpdatePrompt.tsx, opened by
 // TVUpdateCheck. Spec: components/juanflix/TVUpdateCheck.test.tsx, since a
 // file under app/ becomes a route.
+// Fire OS keeps the switch under its developer options; every other Android
+// TV (Google TV, Xiaomi, generic boxes) opens the per-app screen directly.
+const isFireTv = () =>
+  /amazon/i.test(
+    String(
+      (Platform.constants as { Manufacturer?: string }).Manufacturer ?? "",
+    ),
+  );
+
 export default function TVUpdateModalPage() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -104,7 +119,11 @@ export default function TVUpdateModalPage() {
           </Text>
           <Text style={[styles.body, { fontSize: typography.callout }]}>
             {needsPermission
-              ? t("juanflix.update_permission")
+              ? t(
+                  isFireTv()
+                    ? "juanflix.update_permission_fire"
+                    : "juanflix.update_permission",
+                )
               : failed
                 ? t("juanflix.update_failed")
                 : downloading
