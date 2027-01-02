@@ -86,9 +86,10 @@ appId: cl.juanflix.app
     visible: "The Phantom of the Opera"
     timeout: 20000
     optional: true
-- tapOn:
-    text: "The Phantom of the Opera"
-    optional: true
+- hideKeyboard
+- pressKey: Remote Dpad Down
+- pressKey: Remote Dpad Down
+- pressKey: Remote Dpad Center
 - extendedWaitUntil:
     visible: "Play"
     timeout: 20000
