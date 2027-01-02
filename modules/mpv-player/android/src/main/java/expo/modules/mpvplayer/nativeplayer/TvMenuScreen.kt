@@ -10,5 +10,7 @@ enum class TvMenuScreen {
     SUBTITLE_SIZE,
     SUBTITLE_SYNC,
     SPEED,
-    MORE
+    MORE,
+    /** JuanFlix: Netflix's bottom panel, audio and subtitles side by side. */
+    AUDIO_SUBTITLES
 }

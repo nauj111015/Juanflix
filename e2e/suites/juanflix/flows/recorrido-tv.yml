@@ -85,6 +85,15 @@ appId: cl.juanflix.app
 - takeScreenshot: tv-11-controles
 - pressKey: Remote Dpad Down
 - takeScreenshot: tv-12-controles-abajo
+# Right of Play is "Audio & Subtitles" on a movie: Netflix's bottom panel.
+- pressKey: Remote Dpad Right
+- pressKey: Remote Dpad Center
+- extendedWaitUntil:
+    visible: "zz-pausa-de-la-prueba"
+    timeout: 1500
+    optional: true
+- takeScreenshot: tv-12b-audio-subtitulos
+- pressKey: back
 - pressKey: back
 - extendedWaitUntil:
     visible: "zz-pausa-de-la-prueba"

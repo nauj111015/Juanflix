@@ -96,19 +96,18 @@ fun TvControlsRow(
     // A live stream has nowhere to skip to.
     val canSkip = !viewModel.isLive
 
+    // JuanFlix: only what the Netflix-like row draws; the rest lives in More.
     fun isAvailable(control: TvControl): Boolean = when (control) {
-        TvControl.PREV_EPISODE -> showPrevious
         TvControl.NEXT_EPISODE -> showNext
         TvControl.SYNCPLAY_QUEUE -> viewModel.syncPlayActive
-        TvControl.SPEED -> viewModel.canChangeSpeed
-        TvControl.PREV_CHAPTER, TvControl.NEXT_CHAPTER, TvControl.CHAPTERS -> hasChapters
         TvControl.EPISODES -> hasEpisodes
-        TvControl.QUALITY -> hasQuality
-        TvControl.AUDIO -> hasAudio
-        TvControl.SUBTITLES -> hasSubtitles
+        TvControl.AUDIO -> hasAudio || hasSubtitles
         TvControl.SKIP_SEGMENT -> activeSegment != null
-        TvControl.SKIP_BACK, TvControl.SKIP_FORWARD -> canSkip
-        TvControl.MUTE, TvControl.PLAY_PAUSE, TvControl.MORE -> true
+        TvControl.PLAY_PAUSE, TvControl.MORE -> true
+        TvControl.PREV_EPISODE, TvControl.SPEED, TvControl.PREV_CHAPTER,
+        TvControl.NEXT_CHAPTER, TvControl.CHAPTERS, TvControl.QUALITY,
+        TvControl.SUBTITLES, TvControl.SKIP_BACK, TvControl.SKIP_FORWARD,
+        TvControl.MUTE -> false
     }
 
     val defaultFocusTarget = if (lastFocused != null && isAvailable(lastFocused)) {
@@ -191,8 +190,7 @@ fun TvControlsRow(
             )
         }
 
-        Spacer(modifier = Modifier.weight(1f))
-
+        // JuanFlix: every button sits in one cluster at the bottom left.
         if (viewModel.syncPlayActive) {
             TvLabelButton(
                 control = TvControl.SYNCPLAY_QUEUE,
@@ -213,24 +211,14 @@ fun TvControlsRow(
                 onClick = { viewModel.showEpisodeList = true }
             )
         }
-        if (hasAudio) {
+        if (hasAudio || hasSubtitles) {
             TvLabelButton(
                 control = TvControl.AUDIO,
-                icon = Icons.Filled.VolumeUp,
-                label = viewModel.str("audio", "Audio"),
+                icon = Icons.Filled.ClosedCaption,
+                label = viewModel.str("audioAndSubtitles", "Audio & Subtitles"),
                 focusRequester = focusRequesters.getValue(TvControl.AUDIO),
                 onFocused = onControlFocused,
-                onClick = { viewModel.openTvMenu(TvMenuScreen.AUDIO_ROOT) }
-            )
-        }
-        if (hasSubtitles) {
-            TvLabelButton(
-                control = TvControl.SUBTITLES,
-                icon = Icons.Filled.ClosedCaption,
-                label = viewModel.str("subtitles", "Subtitles"),
-                focusRequester = focusRequesters.getValue(TvControl.SUBTITLES),
-                onFocused = onControlFocused,
-                onClick = { viewModel.openTvMenu(TvMenuScreen.SUBTITLES_ROOT) }
+                onClick = { viewModel.openTvMenu(TvMenuScreen.AUDIO_SUBTITLES) }
             )
         }
         if (showNext) {

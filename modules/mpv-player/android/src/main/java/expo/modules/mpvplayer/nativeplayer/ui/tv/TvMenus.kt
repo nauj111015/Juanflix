@@ -75,6 +75,11 @@ fun TvMenuPanel(
 ) {
     val currentScreen = viewModel.tvMenuRoute.lastOrNull() ?: return
 
+    if (currentScreen == TvMenuScreen.AUDIO_SUBTITLES) {
+        AudioSubtitlesPanel(viewModel = viewModel, modifier = modifier)
+        return
+    }
+
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -109,6 +114,7 @@ fun TvMenuPanel(
                     TvMenuScreen.SUBTITLE_SYNC -> viewModel.str("subtitleSync", "Subtitle sync")
                     TvMenuScreen.SPEED -> viewModel.str("speed", "Speed")
                     TvMenuScreen.MORE -> viewModel.str("playback_options", "More")
+                    TvMenuScreen.AUDIO_SUBTITLES -> viewModel.str("audioAndSubtitles", "Audio & Subtitles")
                 }
 
                 Text(
@@ -132,6 +138,7 @@ fun TvMenuPanel(
                     TvMenuScreen.SUBTITLE_SYNC -> SubtitleSyncMenu(viewModel)
                     TvMenuScreen.SPEED -> SpeedMenu(viewModel)
                     TvMenuScreen.MORE -> MoreMenu(viewModel)
+                    TvMenuScreen.AUDIO_SUBTITLES -> Unit
                 }
             }
         }
@@ -614,4 +621,109 @@ private fun TvSubmenuRow(
         ),
         modifier = modifier
     )
+}
+
+/**
+ * JuanFlix: Netflix's TV audio and subtitles menu. One panel across the
+ * bottom, the picture still playing above it, audio on the left and
+ * subtitles on the right; the finer settings stay one row away.
+ */
+@Composable
+private fun AudioSubtitlesPanel(
+    viewModel: PlayerViewModel,
+    modifier: Modifier = Modifier
+) {
+    val firstFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        try { firstFocus.requestFocus() } catch (_: Exception) {}
+    }
+
+    Box(modifier = modifier.fillMaxSize()) {
+        Surface(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .fillMaxHeight(0.5f),
+            colors = SurfaceDefaults.colors(
+                containerColor = TvPalette.SurfaceGlassStrong
+            ),
+            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 48.dp, vertical = 28.dp),
+                horizontalArrangement = Arrangement.spacedBy(48.dp)
+            ) {
+                TrackColumn(
+                    title = viewModel.str("audio", "Audio"),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    itemsIndexed(viewModel.audioMenu) { index, item ->
+                        TvMenuRow(
+                            label = item.label,
+                            selected = item.selected,
+                            onClick = { viewModel.selectAudio(item) },
+                            modifier = if (index == 0) Modifier.focusRequester(firstFocus) else Modifier
+                        )
+                    }
+                    if (viewModel.isMpvEngine) {
+                        item {
+                            TvSubmenuRow(
+                                label = viewModel.str("playback_options", "More"),
+                                onClick = { viewModel.pushTvMenu(TvMenuScreen.AUDIO_ROOT) }
+                            )
+                        }
+                    }
+                }
+                TrackColumn(
+                    title = viewModel.str("subtitles", "Subtitles"),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    itemsIndexed(viewModel.subtitleMenu) { index, item ->
+                        TvMenuRow(
+                            label = item.label,
+                            selected = item.selected,
+                            onClick = { viewModel.selectSubtitle(item) },
+                            modifier = if (index == 0 && viewModel.audioMenu.isEmpty()) {
+                                Modifier.focusRequester(firstFocus)
+                            } else {
+                                Modifier
+                            }
+                        )
+                    }
+                    item {
+                        TvSubmenuRow(
+                            label = viewModel.str("playback_options", "More"),
+                            onClick = { viewModel.pushTvMenu(TvMenuScreen.SUBTITLES_ROOT) }
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TrackColumn(
+    title: String,
+    modifier: Modifier = Modifier,
+    content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit
+) {
+    Column(modifier = modifier.fillMaxHeight()) {
+        Text(
+            text = title,
+            color = Color.White,
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            contentPadding = PaddingValues(bottom = 16.dp),
+            content = content
+        )
+    }
 }
