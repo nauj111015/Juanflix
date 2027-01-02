@@ -76,7 +76,12 @@ appId: cl.juanflix.app
 - tapOn:
     id: "tv-nav-search"
     optional: true
+- pressKey: Remote Dpad Right
+- tapOn:
+    point: "50%,24%"
+    optional: true
 - inputText: "Phantom"
+- pressKey: Enter
 - extendedWaitUntil:
     visible: "The Phantom of the Opera"
     timeout: 20000
