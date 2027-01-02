@@ -2,13 +2,17 @@ import { BlurView } from "expo-blur";
 import { useAtomValue } from "jotai";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { StyleSheet, TVFocusGuideView, View } from "react-native";
+import { AppState, StyleSheet, TVFocusGuideView, View } from "react-native";
 import { Text } from "@/components/common/Text";
 import { TVButton } from "@/components/tv/TVButton";
 import { tvSheetBacking } from "@/components/tv/tvSheetBacking";
 import { useScaledTVTypography } from "@/constants/TVTypography";
 import useRouter from "@/hooks/useAppRouter";
-import { downloadAndInstall } from "@/modules/apk-updater";
+import {
+  canInstallUpdates,
+  downloadAndInstall,
+  openInstallPermission,
+} from "@/modules/apk-updater";
 import { tvUpdateModalAtom } from "@/utils/atoms/tvUpdateModal";
 import { writeErrorLog } from "@/utils/log";
 import { store } from "@/utils/store";
@@ -24,6 +28,16 @@ export default function TVUpdateModalPage() {
   const release = useAtomValue(tvUpdateModalAtom);
   const [percent, setPercent] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
+  // Without "install unknown apps" for JuanFlix, Android's installer never
+  // opened: the download finished and nothing changed (Juan's Fire TV).
+  const [needsPermission, setNeedsPermission] = useState(false);
+  useEffect(() => {
+    if (!needsPermission) return;
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active" && canInstallUpdates()) setNeedsPermission(false);
+    });
+    return () => sub.remove();
+  }, [needsPermission]);
   // Android TV can deliver one remote select twice in the same JS batch:
   // close once, or the second router.back() pops the screen under the modal.
   const submission = useRef(createSubmission()).current;
@@ -43,7 +57,12 @@ export default function TVUpdateModalPage() {
   };
 
   const update = async () => {
-    if (!release || !submission.start()) return;
+    if (!release) return;
+    if (!canInstallUpdates()) {
+      setNeedsPermission(true);
+      return;
+    }
+    if (!submission.start()) return;
     setFailed(false);
     setPercent(0);
     try {
@@ -84,11 +103,13 @@ export default function TVUpdateModalPage() {
             {t("juanflix.update_title")}
           </Text>
           <Text style={[styles.body, { fontSize: typography.callout }]}>
-            {failed
-              ? t("juanflix.update_failed")
-              : downloading
-                ? t("juanflix.update_downloading", { percent })
-                : t("juanflix.update_body")}
+            {needsPermission
+              ? t("juanflix.update_permission")
+              : failed
+                ? t("juanflix.update_failed")
+                : downloading
+                  ? t("juanflix.update_downloading", { percent })
+                  : t("juanflix.update_body")}
           </Text>
           {downloading ? (
             <View style={styles.track}>
@@ -96,11 +117,19 @@ export default function TVUpdateModalPage() {
             </View>
           ) : (
             <View style={styles.buttons}>
-              <TVButton onPress={update} hasTVPreferredFocus variant='primary'>
+              <TVButton
+                onPress={
+                  needsPermission ? () => openInstallPermission() : update
+                }
+                hasTVPreferredFocus
+                variant='primary'
+              >
                 <Text
                   style={[styles.nowLabel, { fontSize: typography.callout }]}
                 >
-                  {t("juanflix.update_now")}
+                  {needsPermission
+                    ? t("juanflix.update_open_settings")
+                    : t("juanflix.update_now")}
                 </Text>
               </TVButton>
               <TVButton onPress={close} variant='secondary'>

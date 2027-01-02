@@ -43,13 +43,31 @@ class ApkUpdaterModule : Module() {
 
     /** Opens the "install unknown apps" switch for this app. */
     Function("openInstallPermission") {
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        val intent = Intent(
-          Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-          Uri.parse("package:${context.packageName}"),
-        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        context.startActivity(intent)
+      // Fire OS has no per-app screen for this: its switch lives under the
+      // developer options, and the general settings are the last resort.
+      val screens = buildList {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+          add(
+            Intent(
+              Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+              Uri.parse("package:${context.packageName}"),
+            )
+          )
+        }
+        add(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+        add(Intent(Settings.ACTION_SETTINGS))
       }
+      for (screen in screens) {
+        screen.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (screen.resolveActivity(context.packageManager) == null) continue
+        try {
+          context.startActivity(screen)
+          return@Function true
+        } catch (e: Exception) {
+          // The next screen.
+        }
+      }
+      false
     }
 
     AsyncFunction("downloadAndInstall") { url: String, promise: Promise ->
@@ -76,7 +94,11 @@ class ApkUpdaterModule : Module() {
       inFront = true
       val file = pendingInstall ?: return@OnActivityEntersForeground
       pendingInstall = null
-      install(file)
+      try {
+        install(file)
+      } catch (e: Exception) {
+        // No installer: nothing to open, the prompt asks again next launch.
+      }
     }
   }
 
@@ -232,10 +254,22 @@ class ApkUpdaterModule : Module() {
 
   private fun install(file: File) {
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.apkupdater", file)
-    val intent = Intent(Intent.ACTION_VIEW)
-      .setDataAndType(uri, "application/vnd.android.package-archive")
-      .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-    context.startActivity(intent)
+    // The installer action first: Fire OS ignores a plain "view" of an APK.
+    @Suppress("DEPRECATION")
+    val candidates = listOf(
+      Intent(Intent.ACTION_INSTALL_PACKAGE)
+        .setDataAndType(uri, "application/vnd.android.package-archive")
+        .putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true),
+      Intent(Intent.ACTION_VIEW)
+        .setDataAndType(uri, "application/vnd.android.package-archive"),
+    )
+    for (intent in candidates) {
+      intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+      if (intent.resolveActivity(context.packageManager) == null) continue
+      context.startActivity(intent)
+      return
+    }
+    throw IllegalStateException("no installer on this device")
   }
 
   private companion object {

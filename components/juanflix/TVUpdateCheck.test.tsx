@@ -17,9 +17,13 @@ jest.mock("@/hooks/useAppRouter", () => ({
 }));
 
 const mockDownload = jest.fn();
+let mockCanInstall = true;
+const mockOpenPermission = jest.fn();
 jest.mock("@/modules/apk-updater", () => ({
   downloadAndInstall: (...args: unknown[]) => mockDownload(...args),
   isApkUpdaterAvailable: () => true,
+  canInstallUpdates: () => mockCanInstall,
+  openInstallPermission: () => mockOpenPermission(),
 }));
 
 const mockFetchNewer = jest.fn();
@@ -116,6 +120,26 @@ describe("tv-update-modal", () => {
     });
     expect(screen.getByText("juanflix.update_failed")).toBeTruthy();
     expect(mockRouter.back).not.toHaveBeenCalled();
+  });
+
+  it("asks for the install permission before downloading", async () => {
+    mockCanInstall = false;
+    store.set(tvUpdateModalAtom, release);
+    await render(
+      <Provider store={store}>
+        <TVUpdateModalPage />
+      </Provider>,
+    );
+    await act(async () => {
+      fireEvent.press(screen.getByText("juanflix.update_now"));
+    });
+    expect(mockDownload).not.toHaveBeenCalled();
+    expect(screen.getByText("juanflix.update_permission")).toBeTruthy();
+    await act(async () => {
+      fireEvent.press(screen.getByText("juanflix.update_open_settings"));
+    });
+    expect(mockOpenPermission).toHaveBeenCalledTimes(1);
+    mockCanInstall = true;
   });
 
   it("closes on Ahora no and forgets the release", async () => {

@@ -2,7 +2,7 @@ import { Platform, requireNativeModule } from "expo-modules-core";
 
 interface ApkUpdaterNative {
   canInstall(): boolean;
-  openInstallPermission(): void;
+  openInstallPermission(): boolean;
   downloadAndInstall(url: string): Promise<void>;
   addListener(
     event: "onProgress",

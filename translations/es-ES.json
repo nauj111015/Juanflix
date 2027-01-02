@@ -1602,6 +1602,8 @@
     "update_later": "Ahora no",
     "update_downloading": "Descargando… {{percent}}%",
     "update_failed": "No se pudo descargar la actualización. Inténtalo más tarde.",
+    "update_permission": "Para actualizarse sola, JuanFlix necesita permiso para instalar apps. Activa \"Instalar apps desconocidas\" para JuanFlix (en Fire TV: Configuración → Mi Fire TV → Opciones para desarrolladores) y vuelve a tocar Actualizar.",
+    "update_open_settings": "Abrir ajustes",
     "quality_max": "4K · Original",
     "trailer_close": "Cerrar tráiler",
     "delete_watched_downloads": "Borrar descargas vistas",
